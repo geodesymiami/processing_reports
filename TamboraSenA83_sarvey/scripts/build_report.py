@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""Write ../README.md of the TamboraSenA83 SARvey report from the run table below and the images present."""
+import argparse
+import os
+import re
+
+EPILOG = """Examples:
+  build_report.py
+  build_report.py --sarvey-dir /scratch/05861/tg851601/TamboraSenA83/sarvey
+"""
+HOST = "http://149.165.153.50"
+OPTS = ("flyToDatasetCenter=false&refPointLat=-8.23451&refPointLon=117.95983&autoColorScale=false"
+        "&minScale=-1.5&maxScale=1.5&pixelSize=3&contours=true")
+VIEW = {"small": "-8.2385/117.9760/14.1", "large": "-8.2455/117.9935/13.1"}
+PIC = "http://149.165.154.65/data/HDF5EOS/TamboraSenA83/sarvey/outputs_%s/pic"
+
+# tag: (what changed, first-order points, final points, noise mm, wall min, verdict)
+RUNS = {
+    "small_ps_sb3_c80_g0_p1":           ("PS baseline", "11,103", "11,103", "8.8", "6", "good"),
+    "small_ps_sb3_c90_g0_p1":           ("`coherence_p1` 0.9", "1,901", "1,901", "8.7", "2", "bad: block offsets"),
+    "small_ps_sb3_c70_g0_p1":           ("`coherence_p1` 0.7", "22,838", "22,838", "8.9", "24", "good, slow"),
+    "small_ps_sb3_c80_g200_p1":         ("`grid_size` 200 m", "46", "46", "9.1", "1", "unusable"),
+    "small_ps_star_c80_g0_p1":          ("star network", "9,052", "9,052", "12.4", "3", "good, noisier"),
+    "small_ds_sb3_c50_g0_mpl80s20_p1":  ("DS, mask PL coherence ≥ 0.8", "8,900", "8,900", "9.0", "4", "bad: block offset"),
+    "small_ds_sb3_c50_g0_mpl70s20_p1":  ("DS, mask PL coherence ≥ 0.7", "24,433", "24,433", "8.5", "11", "good"),
+    "small_ds_sb3_c50_g0_mpl60s20_p1":  ("DS, mask PL coherence ≥ 0.6", "45,466", "45,466", "8.6", "19", "good"),
+    "small_ds_sb3_c95_g0_p1":           ("DS, no mask, `coherence_p1` 0.95", "38,527", "38,527", "8.0", "16", "good, mixed selection"),
+    "small_ps_sb3_c80_g0_p2c80_aps":    ("steps 3–4, `coherence_p2` 0.8", "11,103", "11,507", "6.0", "10", "good, few extra points"),
+    "small_ps_sb3_c80_g0_p2c80pl_aps":  ("+ phase linking", "11,103", "20,422", "5.2", "8", "good"),
+    "small_ps_sb3_c80_g0_p2c70pl_aps":  ("+ phase linking, `coherence_p2` 0.7", "11,103", "53,865", "5.8", "14", "**best (small)**"),
+    "small_ps_sb3_c80_g0_p2c70pl_noaps": ("same, no atmospheric filter", "11,103", "53,955", "11.6", "15", "noise doubled"),
+    "small_ps_sb5_c80_g0_p2c70pl_aps":  ("same with `num_ifgs` 5", "11,145", "53,514", "5.6", "16", "no gain"),
+    "large_ps_sb3_c80_g0_p1":           ("PS baseline", "39,696", "39,696", "15.4", "33", "good"),
+    "large_ps_sb3_c90_g0_p1":           ("`coherence_p1` 0.9", "7,696", "7,696", "12.4", "7", "sparse; 7% differ > 5 mm/yr"),
+    "large_ps_star_c80_g0_p1":          ("star network", "40,216", "40,216", "13.8", "21", "good"),
+    "large_ds_sb3_c50_g0_mpl80s20_p1":  ("DS, mask PL coherence ≥ 0.8", "49,134", "49,134", "8.1", "30", "bad: block offsets"),
+    "large_ds_sb3_c50_g0_mpl70s20_p1":  ("DS, mask PL coherence ≥ 0.7", "116,583", "116,583", "7.1", "85", "mostly good, slow; NE flank differs"),
+    "large_ps_sb3_c80_g0_p2c80_aps":    ("steps 3–4, `coherence_p2` 0.8", "39,696", "41,207", "6.1", "47", "good, few extra points"),
+    "large_ps_sb3_c80_g0_p2c80pl_aps":  ("+ phase linking", "39,696", "90,009", "7.9", "53", "good"),
+    "large_ps_sb3_c80_g0_p2c70pl_aps":  ("+ phase linking, `coherence_p2` 0.7", "39,696", "208,610", "7.4", "64", "**best (large)**"),
+    "large_ps_sb3_c80_g0_p2c70pl_noaps": ("same, no atmospheric filter", "39,696", "pending", "pending", "pending", "running"),
+}
+
+INTRO = """# SARvey parameter tests — TamboraSenA83 (Sentinel-1 ascending track 83)
+
+Date: 2026-12-08. Status: {n_done} of {n_all} runs finished and ingested; {pending}.
+
+## Assessment
+
+**Recommended settings** (both areas): PS first-order points with `coherence_p1: 0.8` and `grid_size: 0`, small-baseline network with `num_ifgs: 3`, then steps 3–4 with phase-linking results, `coherence_p2: 0.7` and the atmospheric filter on.
+
+| Parameter | Recommended | Why |
+|---|---|---|
+| `consistency_check.grid_size` | 0 | The 200 m default leaves 46 points on the small area; nothing else matters until this is 0. |
+| `consistency_check.coherence_p1` | 0.8 | 0.9 is too sparse and gives block offsets of 5–35 mm/yr. 0.7 adds points that agree to 1 mm/yr but takes 4 times longer and discards 27% of its candidates. |
+| `preparation.ifg_network_type`, `num_ifgs` | `sb`, 3 | `num_ifgs: 5` changed nothing. `star` gives the same velocities and is a third faster on the large area; its step 1–2 time series are noisier on the small area (12 against 9 mm). |
+| Steps 3–4 | run them | Final noise falls from 9–15 mm to 5–8 mm and the point count doubles or more. |
+| `phase_linking.use_phase_linking_results` | true | Small: 11,507 → 20,422 points. Large: 41,207 → 90,009. Velocities at the shared pixels are unchanged (0.8 mm/yr). |
+| `filtering.coherence_p2` | 0.7 | Small: 53,865 points against 20,422 at 0.8. Large: 208,610 against 90,009. In both areas the 0.7 run agrees with the 0.8 run to under 1 mm/yr at the shared pixels, with none beyond 5 mm/yr. |
+| `filtering.apply_aps_filtering` | true | Without it the noise doubles (5.8 → 11.6 mm); the velocities are the same. |
+| DS-only first-order runs (rebuilt phase-linked stack) | not needed | They work with a mask at phase-linking coherence ≥ 0.7, but the large run takes 85 min and steps 3–4 reach the same pixels faster. |
+
+**Best datasets:** `small_ps_sb3_c80_g0_p2c70pl_aps` and `large_ps_sb3_c80_g0_p2c70pl_aps`.
+
+**Caveats**
+
+- Agreement between runs shows consistency, not accuracy. Nothing here is checked against the descending track or MiaplPy.
+- On the large area the cluster on the north-east outer flank differs between `large_ds_sb3_c50_g0_mpl70s20_p1` (about −0.5 cm/yr) and `large_ps_sb3_c80_g0_p2c80pl_aps` (about −1.2 cm/yr; `p2c70pl` is closer to the latter, −0.5 to −1 cm/yr). It is weakly connected to the rest of the network; which value is right is open. Over all 48,786 shared pixels these two runs differ by 2.5 mm/yr (std), 5.9% by more than 5 mm/yr.
+- The strong signal (to −27 mm/yr) lies on the inner caldera walls and floor deposits, with sharp boundaries. Whether all of it is real motion or partly unwrapping offsets between clusters is not settled.
+
+## Images
+
+Insarmaps screenshots, all with the same settings: reference point −8.23451, 117.95983 (pin), color scale −1.5 to 1.5 cm/yr, elevation contours, pixel size 3. Click an image for full size. "live" opens the dataset in insarmaps with these settings; "pic" is the uploaded SARvey plot directory; "SARvey" is SARvey's own velocity plot in radar coordinates.
+
+"""
+
+TAIL = """## Agreement between runs
+
+Velocity difference at common pixels, median difference removed.
+
+### Small
+
+| Pair | Common pixels | Std (mm/yr) | Differ by > 5 mm/yr |
+|---|---|---|---|
+| PS c80 vs PS c70 | 11,063 | 1.1 | 1.2% |
+| PS c80 sb3 vs star | 6,080 | 0.8 | 0.0% |
+| DS mpl60 vs DS mpl70 | 24,426 | 1.3 | 0.3% |
+| DS c95 vs PS c80 | 906 | 1.0 | 0.0% |
+| PS c80 vs PS c90 | 1,896 | 6.4 | 21.5% |
+| DS mpl70 vs DS mpl80 | 8,899 | 3.2 | 27.3% |
+| PS c80 vs PS c80 g200 | 45 | 34.2 | 71.1% |
+| steps 3–4 runs, each other and vs PS c80 p1 | all | 0.4–1.0 | 0.0% |
+| steps 3–4 runs vs DS mpl70 | | 1.2–1.4 | up to 2% |
+
+### Large
+
+| Pair | Common pixels | Std (mm/yr) | Differ by > 5 mm/yr |
+|---|---|---|---|
+| PS c80 sb3 vs star | 25,621 | 1.9 | 1.7% |
+| PS c80 vs PS c90 | 7,685 | 2.1 | 7.0% |
+| DS mpl70 vs DS mpl80 | 49,116 | 3.5 | 21.3% |
+| DS mpl70 vs PS c80 | 181 | 1.4 | 0.6% |
+| p2c80 vs p2c80pl | 41,207 | 0.8 | 0.0% |
+| p2c80 vs PS c80 p1 | 39,696 | 1.3 | 2.9% |
+| p2c80pl vs DS mpl70 | 48,786 | 2.5 | 5.9% |
+| p2c70pl vs p2c80pl | 90,009 | 0.9 | 0.0% |
+| p2c70pl vs PS c80 p1 | 39,696 | 1.3 | 0.2% |
+| p2c70pl vs DS mpl70 | 109,766 | 1.9 | 7.3% |
+
+## What the two areas have in common, and what differs
+
+- **Sparse first-order sets fail on both.** `c90` and the DS mask at 0.8 produce block offsets; the dense runs agree.
+- **PS and DS pixels barely overlap** (57 shared pixels on small, 181 on large), so phase linking adds coverage, not redundancy.
+- **Noise before the atmospheric filter is higher on the large area** (15 mm against 9 mm for PS `c80`): more atmosphere across 9 km and 1,400 m of relief. After the filter both are about 6 mm.
+- **Cost grows faster than area.** PS `c80` steps 0–2: 6 min on small, 33 min on large (3.6 times the points). DS `mpl70`: 11 min and 85 min. Step 1 dominates.
+- **The DS mask at 0.8 misses the fast-moving pixels** on the large area (5th percentile −9 mm/yr against −27 for PS); at 0.7 it is −15.
+
+## Setup
+
+| Item | Value |
+|---|---|
+| Stack | `TamboraSenA83/miaplpy_201410_202605`, 233 dates, 2014-10-23 to 2024-07-14 |
+| Area `small` | lat −8.252 to −8.225, lon 117.961 to 117.991 (259 × 1396 pixels) |
+| Area `large` | lat −8.278 to −8.213, lon 117.953 to 118.034 (640 × 2874 pixels) |
+| Acquisition gaps | median 12 days; longest 108, 84 and 48 days in late 2022 to early 2023 |
+| Common settings | `max_tbase: 100`, `num_nearest_neighbours: 30`, `velocity_bound: 0.1`, `dem_error_bound: 100`, `point_median_coherence: 0.6`, `arc_unwrapping_coherence: 0.6`, `spatial_unwrapping_method: puma`, 40 cores |
+| Run directory | `$SCRATCHDIR/TamboraSenA83/sarvey/` (`config_<tag>.json`, `outputs_<tag>/`) |
+
+Tag: `<area>_<ps|ds>_<network>_c<coherence_p1 ×100>_g<grid_size>[_m<mask>]_<p1 | p2c<coherence_p2 ×100>[pl]_<aps|noaps>>`. `mpl70s20` is a mask of phase-linking coherence ≥ 0.70 and more than 20 siblings; `pl` means phase-linking results are used in steps 3–4. The tag is the suffix of the insarmaps dataset name.
+
+DS first-order runs use an SLC stack rebuilt from the MiaplPy phase-linked amplitude and phase, because SARvey reads phase-linking results only in steps 3–4. On that stack SARvey's temporal coherence is inflated, so points are selected by the mask and `coherence_p1: 0.5` is only a floor.
+
+Time-series noise is the standard deviation around a linear fit after removing the spatial median of each date, median over points. Wall times are with two or three runs sharing the node.
+
+## Files
+
+| Path | Content |
+|---|---|
+| `images/insarmaps/<tag>.jpg` | insarmaps screenshots |
+| `images/velocity/<tag>.jpg` | SARvey velocity plots (step 4 where run, else step 2) |
+| `configs/config_<tag>.json` | config of every run |
+| `scripts/sarvey_scripts/` | run drivers, phase-linking input builder, statistics, ingest |
+| `scripts/make_insarmaps_images.bash` | screenshots for all or given tags |
+| `scripts/collect.bash` | copies configs, scripts and velocity plots from the project |
+| `scripts/build_report.py` | writes this file |
+
+The longer discussion of the small-area runs is in `$SCRATCHDIR/TamboraSenA83/sarvey_small_summary.md`.
+"""
+
+
+def dataset_name(sarvey_dir, tag):
+    path = os.path.join(sarvey_dir, "sarvey2insarmaps_%s.out" % tag)
+    if not os.path.exists(path):
+        return None
+    m = re.search(r"startDataset=([^ &\n]+)", open(path).read())
+    return m.group(1) if m else None
+
+
+def table(tags):
+    rows = ["| Run | Change from baseline | First-order points | Final points | Noise (mm) | Wall time (min) | Verdict |",
+            "|---|---|---|---|---|---|---|"]
+    rows += ["| `%s` | %s | %s | %s | %s | %s | %s |" % ((t,) + RUNS[t]) for t in tags]
+    return "\n".join(rows) + "\n\n"
+
+
+def gallery(tags, report_dir, sarvey_dir, missing, per_row=2):
+    cells = []
+    for t in tags:
+        what, _, final, noise, _, verdict = RUNS[t]
+        img = "images/insarmaps/%s.jpg" % t
+        name = dataset_name(sarvey_dir, t)
+        links = []
+        if name:
+            links.append("[live](%s/start/%s?startDataset=%s&%s)" % (HOST, VIEW[t.split("_")[0]], name, OPTS))
+            links.append("[pic](%s)" % (PIC % t))
+        if os.path.exists(os.path.join(report_dir, "images/velocity/%s.jpg" % t)):
+            links.append("[SARvey](images/velocity/%s.jpg)" % t)
+        if os.path.exists(os.path.join(report_dir, img)):
+            pic = '<a href="%s"><img src="%s" width="460"></a>' % (img, img)
+        else:
+            pic = "*insarmaps image missing*"
+            missing.append(t)
+        cells.append("`%s`<br>%s — %s points, noise %s mm — %s<br>%s<br>%s" % (
+            t, what, final, noise, verdict, pic, " · ".join(links)))
+    cells += [""] * (-len(cells) % per_row)
+    out = ["| " + " | ".join([" "] * per_row) + " |", "|" + "---|" * per_row]
+    out += ["| " + " | ".join(cells[i:i + per_row]) + " |" for i in range(0, len(cells), per_row)]
+    return "\n".join(out) + "\n\n"
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, epilog=EPILOG, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--sarvey-dir", default="/scratch/05861/tg851601/TamboraSenA83/sarvey", help="directory with sarvey2insarmaps_<tag>.out")
+    a = p.parse_args()
+    report_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    missing = []
+    groups = [(area, kind, [t for t in RUNS if t.startswith(area) and (("_p2" in t) == (kind == "steps 3–4"))])
+              for area in ("small", "large") for kind in ("steps 1–2 (first-order points only)", "steps 3–4")]
+    body = ""
+    for area, kind, tags in groups:
+        body += "### %s — %s\n\n" % (area.capitalize(), kind) + table(tags) + gallery(tags, report_dir, a.sarvey_dir, missing)
+    pend = [t for t in RUNS if RUNS[t][2] == "pending"]
+    text = INTRO.format(n_done=len(RUNS) - len(pend), n_all=len(RUNS),
+                        pending="still running: " + ", ".join("`%s`" % t for t in pend) if pend else "all done")
+    text += body
+    if missing:
+        text += "**Insarmaps images missing:** " + ", ".join("`%s`" % t for t in missing) + "\n\n"
+    text += TAIL
+    with open(os.path.join(report_dir, "README.md"), "w") as f:
+        f.write(text)
+    print("missing images:", missing or "none")
+
+
+if __name__ == "__main__":
+    main()

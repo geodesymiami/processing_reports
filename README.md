@@ -1,2 +1,44 @@
-# processing_reports
-Processing with parameter ranges
+# Processing reports
+
+Reports on InSAR processing tests: parameter studies, method comparisons and their results. One directory per report.
+
+| Report | Topic | Date |
+|---|---|---|
+| [TamboraSenA83_sarvey](TamboraSenA83_sarvey/README.md) | SARvey parameter tests, Sentinel-1 ascending track 83, Tambora (areas `small` and `large`) | 2026-12-08 |
+
+## Layout
+
+```
+processing_reports/
+├── README.md                  this index (add one row per report)
+├── bin/                       tools shared by all reports
+│   └── insarmaps_screenshot.py
+└── <Project>_<method>/        one report
+    ├── README.md              the report
+    ├── images/insarmaps/      insarmaps screenshots, <tag>.jpg
+    ├── images/velocity/       processor velocity plots, <tag>.jpg
+    ├── configs/               config files of every run
+    └── scripts/               scripts used to run, analyze and make the images
+```
+
+Image names use the run tag, the same suffix as the insarmaps dataset and the config file.
+
+## Insarmaps screenshots
+
+`bin/insarmaps_screenshot.py` renders insarmaps in headless Chromium (playwright). Setup, once:
+
+```
+python -m venv $SCRATCHDIR/pw_venv
+$SCRATCHDIR/pw_venv/bin/pip install playwright
+PLAYWRIGHT_BROWSERS_PATH=$SCRATCHDIR/pw_browsers $SCRATCHDIR/pw_venv/bin/playwright install chromium
+```
+
+Use:
+
+```
+PLAYWRIGHT_BROWSERS_PATH=$SCRATCHDIR/pw_browsers $SCRATCHDIR/pw_venv/bin/python bin/insarmaps_screenshot.py 'URL' out.jpg
+```
+
+Fix the color scale in the URL so images can be compared: `&autoColorScale=false&minScale=-3&maxScale=3`. Use `flyToDatasetCenter=false` and the same `/start/<lat>/<lon>/<zoom>` for every image of one area.
+
+On a Mac without playwright, open the same URL in a browser and save a screenshot under the same name.
