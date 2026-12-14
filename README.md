@@ -1,10 +1,11 @@
 # Processing reports
 
-Reports on InSAR processing tests: parameter studies, method comparisons and their results. One directory per report.
+Reports on InSAR processing tests: parameter studies, method comparisons and their results. One directory per person, one subdirectory per report.
 
-| Report | Topic | Date |
-|---|---|---|
-| [TamboraSenA83_sarvey](TamboraSenA83_sarvey/README.md) | SARvey parameter tests, Sentinel-1 ascending track 83, Tambora (areas `small` and `large`) | 2026-12-08 |
+| Report | Author | Topic | Date |
+|---|---|---|---|
+| [TamboraSenA83_sarvey](famelung/TamboraSenA83_sarvey/README.md) | famelung | SARvey parameter tests, Sentinel-1 ascending track 83, Tambora (areas `small` and `large`) | 2026-12-08 |
+| [minsar_aoi_tests](famelung/minsar_aoi_tests/README.md) | famelung | `minsar.aoi` tests: Alcedo S1 track 128, NCalif ALOS-2 track 170, Stage1 Galapagos | 2026-12-11 |
 
 ## Layout
 
@@ -13,12 +14,13 @@ processing_reports/
 ├── README.md                  this index (add one row per report)
 ├── bin/                       tools shared by all reports
 │   └── insarmaps_screenshot.py
-└── <Project>_<method>/        one report
-    ├── README.md              the report
-    ├── images/insarmaps/      insarmaps screenshots, <tag>.jpg
-    ├── images/velocity/       processor velocity plots, <tag>.jpg
-    ├── configs/               config files of every run
-    └── scripts/               scripts used to run, analyze and make the images
+└── <person>/                  famelung, giacomo, emirhan
+    └── <Project>_<method>/    one report
+        ├── README.md          the report
+        ├── images/insarmaps/  insarmaps screenshots, <tag>.jpg
+        ├── images/velocity/   processor velocity plots, <tag>.jpg
+        ├── configs/           config files of every run
+        └── scripts/           scripts used to run, analyze and make the images
 ```
 
 Image names use the run tag, the same suffix as the insarmaps dataset and the config file.
