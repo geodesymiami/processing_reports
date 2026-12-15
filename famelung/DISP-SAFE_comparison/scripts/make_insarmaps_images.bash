@@ -1,0 +1,33 @@
+#!/bin/bash
+# usage: make_insarmaps_images.bash [TAG ...]   (default: all images of this report)
+# Needs the playwright venv: $SCRATCHDIR/pw_venv, browsers in $SCRATCHDIR/pw_browsers
+set -u
+SCRATCHDIR=${SCRATCHDIR:-/scratch/05861/tg851601}
+REPORT_DIR=$(cd "$(dirname "$0")/.." && pwd)
+HOST=http://149.165.153.50
+OPTS="flyToDatasetCenter=false"
+export PLAYWRIGHT_BROWSERS_PATH=$SCRATCHDIR/pw_browsers
+# tag  view  dataset
+IMAGES="
+colima_safe            19.5354/-103.6195/11.9  S1_asc_049_dolphin_13-25_3-6_20220112-20260328_N1946W10367_N1962W10367_N1962W10357_N1946W10357
+colima_disp            19.5354/-103.6195/11.9  S1_asc_049_dispS1_20220112-20260328_N1946W10367_N1961W10367_N1961W10357_N1946W10357
+hawaiipuna_safe        19.4799/-154.8750/13.2  S1_asc_124_dolphin_13-25_1-4_20220105-20260327_N1945W15492_N1951W15492_N1951W15483_N1945W15483
+hawaiipuna_disp        19.4799/-154.8750/13.2  S1_asc_124_dispS1_20220105-20260327_N1945W15491_N1951W15491_N1951W15483_N1945W15483
+hawaiipuna_miaplpy     19.4799/-154.8750/13.2  S1_asc_124_miaplpy_7-24_20220105-20260327_N1944W15491_N1945W15482_N1952W15484_N1951W15493_Del4DS
+hawaiipuna_mintpy      19.4799/-154.8750/13.2  S1_asc_124_mintpy_4-16_20220105-20260327_N1965W15517_N1965W15439_N1933W15439_N1933W15517
+popo_safe              19.0195/-98.6330/13.1   S1_desc_143_dolphin_13-25_3-6_20220106-20260328_N1898W09869_N1905W09869_N1905W09858_N1898W09858
+popo_disp              19.0195/-98.6330/13.1   S1_desc_143_dispS1_20220106-20260328_N1899W09869_N1905W09869_N1905W09858_N1899W09858
+popo_miaplpy           19.0195/-98.6330/13.1   S1_desc_143_miaplpy_7-24_20220106-20260328_N1905W09857_N1907W09868_N1899W09870_N1897W09858_Del4DS
+popo_mintpy            19.0195/-98.6330/13.1   S1_desc_143_mintpy_4-16_20220106-20260328_N1930W09947_N1930W09783_N1872W09783_N1872W09947
+hawaiikilauea_safe     19.3400/-155.2775/12.2  S1_asc_124_dolphin_13-25_1-4_20220105-20260327_N1928W15536_N1940W15536_N1940W15520_N1928W15520
+hawaiikilauea_disp     19.3400/-155.2775/12.2  S1_asc_124_dispS1_20220105-20260327_N1928W15535_N1940W15535_N1940W15520_N1928W15520
+hawaiikilauea_miaplpy  19.3400/-155.2775/12.2  S1_asc_124_miaplpy_7-24_20220105-20260327_N1925W15535_N1928W15519_N1943W15521_N1940W15537_Del4DS
+hawaiikilauea_mintpy   19.3400/-155.2775/12.2  S1_asc_124_mintpy_4-16_20220105-20260327_N1946W15599_N1946W15507_N1896W15507_N1896W15599
+"
+pairs=()
+while read -r tag view name; do
+    [[ -z $tag ]] && continue
+    [[ $# -gt 0 && " $* " != *" $tag "* ]] && continue
+    pairs+=("$HOST/start/$view?startDataset=$name&$OPTS" "$REPORT_DIR/images/insarmaps/$tag.jpg")
+done <<< "$IMAGES"
+$SCRATCHDIR/pw_venv/bin/python -I $REPORT_DIR/../../bin/insarmaps_screenshot.py --wait 30 "${pairs[@]}"

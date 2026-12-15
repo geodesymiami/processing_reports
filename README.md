@@ -6,6 +6,7 @@ Reports on InSAR processing tests: parameter studies, method comparisons and the
 |---|---|---|---|
 | [TamboraSenA83_sarvey](famelung/TamboraSenA83_sarvey/README.md) | famelung | SARvey parameter tests, Sentinel-1 ascending track 83, Tambora (areas `small` and `large`) | 2026-12-08 |
 | [minsar_aoi_tests](famelung/minsar_aoi_tests/README.md) | famelung | `minsar.aoi` tests: Alcedo S1 track 128, NCalif ALOS-2 track 170, Stage1 Galapagos | 2026-12-11 |
+| [DISP-SAFE_comparison](famelung/DISP-SAFE_comparison/README.md) | famelung | DISP-S1 vs minsarIsce3App SAFE vs MiaplPy, dolphin parameter differences: Colima, Puna, Popocatépetl, Kīlauea (2022-2026) | 2026-12-15 |
 
 ## Layout
 
