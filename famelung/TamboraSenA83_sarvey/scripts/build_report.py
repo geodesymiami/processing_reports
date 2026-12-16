@@ -38,27 +38,36 @@ RUNS = {
     "large_ps_sb3_c80_g0_p2c80_aps":    ("steps 3–4, `coherence_p2` 0.8", "39,696", "41,207", "6.1", "47", "good, few extra points"),
     "large_ps_sb3_c80_g0_p2c80pl_aps":  ("+ phase linking", "39,696", "90,009", "7.9", "53", "good"),
     "large_ps_sb3_c80_g0_p2c70pl_aps":  ("+ phase linking, `coherence_p2` 0.7", "39,696", "208,610", "7.4", "64", "**best (large)**"),
-    "large_ps_sb3_c80_g0_p2c70pl_noaps": ("same, no atmospheric filter", "39,696", "pending", "pending", "pending", "running"),
+    "large_ps_sb3_c80_g0_p2c70pl_noaps": ("same, no atmospheric filter", "39,696", "209,018", "11.0", "56", "noise up by half"),
 }
 
 INTRO = """# SARvey parameter tests — TamboraSenA83 (Sentinel-1 ascending track 83)
 
-Date: 2026-12-08. Status: {n_done} of {n_all} runs finished and ingested; {pending}.
+Date: 2026-12-12. Status: {n_done} of {n_all} runs finished and ingested; {pending}.
 
 ## Assessment
 
-**Recommended settings** (both areas): PS first-order points with `coherence_p1: 0.8` and `grid_size: 0`, small-baseline network with `num_ifgs: 3`, then steps 3–4 with phase-linking results, `coherence_p2: 0.7` and the atmospheric filter on.
+**Which settings to use.** The quality of a SARvey result depends mainly on the density of the first-order network. Sparse first-order sets (`grid_size` 200 m, `coherence_p1` 0.9, DS mask at 0.8) fail on both areas: they leave weakly connected clusters that unwrap with block offsets of 5–35 mm/yr, which appear right after the long 2022–2023 acquisition gaps. Once the network is dense, the network type, `num_ifgs`, PS against DS and the step 3–4 options change velocities by only 1–2 mm/yr. The choice is then about coverage, noise and time.
 
-| Parameter | Recommended | Why |
-|---|---|---|
-| `consistency_check.grid_size` | 0 | The 200 m default leaves 46 points on the small area; nothing else matters until this is 0. |
-| `consistency_check.coherence_p1` | 0.8 | 0.9 is too sparse and gives block offsets of 5–35 mm/yr. 0.7 adds points that agree to 1 mm/yr but takes 4 times longer and discards 27% of its candidates. |
-| `preparation.ifg_network_type`, `num_ifgs` | `sb`, 3 | `num_ifgs: 5` changed nothing. `star` gives the same velocities and is a third faster on the large area; its step 1–2 time series are noisier on the small area (12 against 9 mm). |
-| Steps 3–4 | run them | Final noise falls from 9–15 mm to 5–8 mm and the point count doubles or more. |
-| `phase_linking.use_phase_linking_results` | true | Small: 11,507 → 20,422 points. Large: 41,207 → 90,009. Velocities at the shared pixels are unchanged (0.8 mm/yr). |
-| `filtering.coherence_p2` | 0.7 | Small: 53,865 points against 20,422 at 0.8. Large: 208,610 against 90,009. In both areas the 0.7 run agrees with the 0.8 run to under 1 mm/yr at the shared pixels, with none beyond 5 mm/yr. |
-| `filtering.apply_aps_filtering` | true | Without it the noise doubles (5.8 → 11.6 mm); the velocities are the same. |
-| DS-only first-order runs (rebuilt phase-linked stack) | not needed | They work with a mask at phase-linking coherence ≥ 0.7, but the large run takes 85 min and steps 3–4 reach the same pixels faster. |
+- **Default (any area size):** PS first-order points with `grid_size: 0`, `coherence_p1: 0.8`, `sb` network with `num_ifgs: 3`, then steps 3–4 with `use_phase_linking_results: true`, `coherence_p2: 0.7` and `apply_aps_filtering: true` (`ps_sb3_c80_g0_p2c70pl_aps`). It gives the most points (54,000 small, 209,000 large) at 6–7 mm noise, agrees with the steps 1–2 result to about 1 mm/yr, and runs in 14 min (small) and 64 min (large).
+- **Steps 1–2 only, PS (quick look):** `ps_sb3_c80_g0_p1`. On large areas `star` is a third faster with the same velocities but noisier time series.
+- **Steps 1–2 only, DS:** `ds_sb3_c50_g0_mpl70s20_p1`, on the SLC stack rebuilt from the phase-linked amplitude and phase, with a mask of phase-linking coherence ≥ 0.7 and more than 20 siblings. On that stack SARvey's coherence and consistency check do not filter quality, so the mask must. A mask at 0.8 is too sparse and misses the fastest pixels.
+- **Large areas:** use the default. Step 1 dominates the run time and grows faster than the area (6 → 33 min for PS c80, 11 → 85 min for DS mpl70). Adding pixels in steps 3–4 with phase linking is cheaper than a denser first-order set (`coherence_p1` 0.7 or DS first-order points), and it keeps unwrapping errors local, because second-order points are unwrapped against nearby first-order points.
+- **Not needed:** `num_ifgs: 5`, `coherence_p1: 0.7`, DS first-order runs as input for steps 3–4.
+
+Agreement between runs shows consistency, not accuracy. The sharp velocity boundaries on the caldera walls and the NE flank on the large area (−0.5 to −1.2 cm/yr depending on the run) are open until compared with the descending track and MiaplPy.
+
+| Setting | Recommended | Accuracy | Time |
+|---|---|---|---|
+| `consistency_check.grid_size` | 0 | 200 m (default) leaves 46 points on small: long arcs, no agreement with any other run. 0 keeps every pixel above the threshold. | 200 m: 1 min, but unusable |
+| `consistency_check.coherence_p1` | 0.8 | 0.9 is sparse: block offsets of 16 mm/yr in the west, with jumps of 37–47 mm (more than half a wavelength) after the 2022–2023 gaps, a spatial unwrapping error. 0.8 rejects 4% of candidates. 0.7 doubles the points and agrees with 0.8 to 1.1 mm/yr, but rejects 27% (more marginal arcs). | 0.9: 2 / 7 min. 0.8: 6 / 33 min. 0.7: 24 min on small, 4 times 0.8 |
+| `preparation.ifg_network_type` | `sb` | `star` gives the same velocities (0.8–1.9 mm/yr std), noisier steps 1–2 time series (12.4 against 8.8 mm on small) and 20% fewer candidates. Its long temporal baselines across the gaps caused no visible errors. | `star`: a third faster, 232 against 682 interferograms, a third of the disk |
+| `preparation.num_ifgs` | 3 | 5 changed nothing with a dense first-order set; it would matter only for a sparse one across the gaps. | 5: about 10% slower |
+| DS first-order points (rebuilt phase-linked stack, mask) | not needed; for steps 1–2 only, mask 0.7 | Mask 0.8 is sparse: block offsets, misses the fast pixels (5th percentile −9 against −27 mm/yr). Mask 0.7 is dense and low noise, but the consistency check removes under 1.5% and no longer filters quality. NE flank on large differs from PS by about 0.7 cm/yr. Mask 0.6 doubles the points of 0.7 and agrees with it to 1.3 mm/yr (small only). | mask 0.7: 11 / 85 min, the slowest large run |
+| Steps 3–4 | run them | Second-order points are unwrapped against nearby first-order points, so bad ones do not spread through the network; densification drops 1–2% (4–5% on large). Velocities agree with steps 1–2 to 0.4–1.3 mm/yr. | +2–8 min small, +14–31 min large |
+| `phase_linking.use_phase_linking_results` | true | 2–5 times the points (small 11,507 → 20,422; large 41,207 → 90,009 at `coherence_p2` 0.8), velocities unchanged (0.8 mm/yr). | about the same |
+| `filtering.coherence_p2` | 0.7 | 2.3–2.6 times the points of 0.8 (53,865 small, 208,610 large); under 1 mm/yr difference, none beyond 5 mm/yr. | +6 min small, +11 min large |
+| `filtering.apply_aps_filtering` | true | Without it the noise rises from 5.8 to 11.6 mm (small) and 7.4 to 11.0 mm (large); velocities agree to 0.7 and 1.5 mm/yr. Needs a dense first-order set: earlier runs with 64–106 points failed the variogram fit. | negligible |
 
 **Best datasets:** `small_ps_sb3_c80_g0_p2c70pl_aps` and `large_ps_sb3_c80_g0_p2c70pl_aps`.
 
@@ -106,12 +115,13 @@ Velocity difference at common pixels, median difference removed.
 | p2c70pl vs p2c80pl | 90,009 | 0.9 | 0.0% |
 | p2c70pl vs PS c80 p1 | 39,696 | 1.3 | 0.2% |
 | p2c70pl vs DS mpl70 | 109,766 | 1.9 | 7.3% |
+| p2c70pl aps vs noaps | 207,519 | 1.5 | 0.2% |
 
 ## What the two areas have in common, and what differs
 
 - **Sparse first-order sets fail on both.** `c90` and the DS mask at 0.8 produce block offsets; the dense runs agree.
 - **PS and DS pixels barely overlap** (57 shared pixels on small, 181 on large), so phase linking adds coverage, not redundancy.
-- **Noise before the atmospheric filter is higher on the large area** (15 mm against 9 mm for PS `c80`): more atmosphere across 9 km and 1,400 m of relief. After the filter both are about 6 mm.
+- **Noise before the atmospheric filter is higher on the large area** (15 mm against 9 mm for PS `c80`): more atmosphere across 9 km and 1,400 m of relief. After the filter both are 6–7 mm; without it the steps 3–4 runs are at 11–12 mm on both.
 - **Cost grows faster than area.** PS `c80` steps 0–2: 6 min on small, 33 min on large (3.6 times the points). DS `mpl70`: 11 min and 85 min. Step 1 dominates.
 - **The DS mask at 0.8 misses the fast-moving pixels** on the large area (5th percentile −9 mm/yr against −27 for PS); at 0.7 it is −15.
 
@@ -130,7 +140,7 @@ Tag: `<area>_<ps|ds>_<network>_c<coherence_p1 ×100>_g<grid_size>[_m<mask>]_<p1 
 
 DS first-order runs use an SLC stack rebuilt from the MiaplPy phase-linked amplitude and phase, because SARvey reads phase-linking results only in steps 3–4. On that stack SARvey's temporal coherence is inflated, so points are selected by the mask and `coherence_p1: 0.5` is only a floor.
 
-Time-series noise is the standard deviation around a linear fit after removing the spatial median of each date, median over points. Wall times are with two or three runs sharing the node.
+Time-series noise is the standard deviation around a linear fit after removing the spatial median of each date, median over points. Wall times are with two or three runs sharing the node. `large_ps_sb3_c80_g0_p2c70pl_noaps` was stopped in step 4 by an interactive-session time limit; its steps 3–4 were rerun alone on 2026-12-12 (wall time = steps 0–2 of the first run plus the rerun).
 
 ## Files
 
