@@ -7,7 +7,7 @@ Reports on InSAR processing tests: parameter studies, method comparisons and the
 | [TamboraSenA83_sarvey](famelung/TamboraSenA83_sarvey/README.md) | famelung | SARvey parameter tests, Sentinel-1 ascending track 83, Tambora (areas `small` and `large`) | 2026-12-08 |
 | [minsar_aoi_tests](famelung/minsar_aoi_tests/README.md) | famelung | `minsar.aoi` tests: Alcedo S1 track 128, NCalif ALOS-2 track 170, Stage1 Galapagos | 2026-12-11 |
 | [DISP-SAFE_comparison](famelung/DISP-SAFE_comparison/README.md) | famelung | DISP-S1 vs minsarIsce3App SAFE vs MiaplPy, dolphin parameter differences: Colima, Puna, Popocatépetl, Kīlauea (2022-2026) | 2026-12-15 |
-| [LandslidesNCalif_NISAR_ALOS2](famelung/LandslidesNCalif_NISAR_ALOS2/README.md) | famelung | Boulder Creek and Graham landslides: ALOS-2 D169 (2015-2025) vs NISAR D71/A135, dates before and after the 2026 gap in the ASF archive | 2026-12-15 |
+| [Landslides_NorthernCalifornia](famelung/Landslides_NorthernCalifornia/README.md) | famelung | Northern California landslides: Boulder Creek and Graham (ALOS-2 D169 vs NISAR D71/A135), ALOS-2 D169/D170 MintPy frames, Osborne Road and Paskenta slides | 2026-12-17 |
 
 ## Layout
 

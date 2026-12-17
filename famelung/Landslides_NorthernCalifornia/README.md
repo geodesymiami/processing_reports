@@ -1,12 +1,14 @@
-# Boulder Creek and Graham landslides: ALOS-2 D169 vs NISAR (Northern California)
+# Landslides in Northern California: Boulder Creek, Graham, Osborne Road and Paskenta
 
 ## Summary
 
-The Boulder Creek and Graham landslides were processed with ALOS-2 (descending track 169, 2015-2025) and with NISAR GSLCs plus Dolphin (tracks D71 and A135), once for the dates before the NISAR gap in the ASF archive (2025-10 to 2026-01) and once after it (2026-06 to 2026-12). The Boulder Creek landslide shows in ALOS-2 and in NISAR A135 2026; the 2025 NISAR series are noise, and the NISAR 2026 series carry regional gradients of several cm/yr.
+The Boulder Creek and Graham landslides were processed with ALOS-2 (descending track 169, 2015-2025) and with NISAR GSLCs plus Dolphin (tracks D71 and A135), once for the dates before the NISAR gap in the ASF archive (2025-10 to 2026-01) and once after it (2026-06 to 2026-12). The Boulder Creek landslide shows in ALOS-2 and in NISAR A135 2026; the 2025 NISAR series are noise, and the NISAR 2026 series carry regional gradients of several cm/yr. The full ALOS-2 frames of tracks 169 and 170 (MintPy, 70x12 looks, ionosphere correction) and two more sites, Osborne Road (D169) and Paskenta (D170), were added.
 
 ## Conclusion
 
 NISAR can see the Boulder Creek landslide with 14 dates in six months, but not yet reliably: the D71 sign disagrees with ALOS-2 at the landslide, and the regional gradients hide the Graham landslide. The 3-4 date series before the gap are not usable. The ASF has only 18 (A135) and 16 (D71) SLC dates of a 32-cycle record; more dates follow when the ASF reprocesses.
+
+At Osborne Road the ALOS-2 D169 MiaplPy run shows several compact features faster than 5 cm/yr, and the two subswaths agree where they overlap. The Paskenta D170 run shows east-west bands of ±5 cm/yr in the mountains instead of landslide shapes and needs a closer look; Paskenta D169 is still running. At frame scale the MintPy velocities are flat except for the north-east corner of D169 and subsidence-like patches in the south-east of both tracks.
 
 ## Runs
 
@@ -78,6 +80,41 @@ Linear fit of the displacement time series over all valid pixels (`scripts/veloc
 | Graham NISAR A135 2026 | 14 | 0.46 | -5.4 | 0.9 | 9.3 |
 | Graham NISAR D71 2026 | 13 | 0.46 | -14.8 | -4.8 | 12.3 |
 
+## ALOS-2 MintPy: tracks 169 and 170
+
+Full stripmap frame 2800 of both descending tracks, processed with the ISCE2 alosStack (ionosphere correction on), 70 (azimuth) x 12 (range) looks, MintPy with ERA5 troposphere correction and quadratic deramp. Track 169: 2015-02-25 to 2025-05-07 (160 dates); track 170: 2015-02-16 to 2025-04-28 (114 dates). Both images use the same view and the same color scale (-5 to +5 cm/yr), made by `scripts/make_images_alos2.bash`. These stacks are the source of the site runs (`--stack`).
+
+| ALOS-2 D169 MintPy | ALOS-2 D170 MintPy |
+|---|---|
+| ![](images/insarmaps/ncalif_mintpy_d169.jpg)<br>[insarmaps](http://149.165.153.50/start/40.5500/-122.9000/7.0?flyToDatasetCenter=false&startDataset=ALOS2_desc_169_mintpy_70-12_20150225-20250507_N4240W12414_N4240W12022_N3881W12022_N3881W12414&autoColorScale=false&minScale=-5&maxScale=5) | ![](images/insarmaps/ncalif_mintpy_d170.jpg)<br>[insarmaps](http://149.165.153.50/start/40.5500/-122.9000/7.0?flyToDatasetCenter=false&startDataset=ALOS2_desc_170_mintpy_70-12_20150216-20250428_N4240W12588_N4240W12103_N3868W12103_N3868W12588&autoColorScale=false&minScale=-5&maxScale=5) |
+
+## Osborne Road and Paskenta slides
+
+| Site | AOI | ALOS-2 D169 | ALOS-2 D170 |
+|---|---|---|---|
+| Osborne Road | 39.84918:40.02668,-123.17018:-122.91807 | OsborneRoadSlideAlos2D169 | not run |
+| Paskenta | 39.817:40.183,-122.882:-122.502 | PaskentaSlidesAlos2D169 (running) | PaskentaSlidesAlos2D170 |
+
+- **Osborne Road D169:** 148 dates (2015-02-25 to 2025-05-07), `--resolution fine` (MiaplPy window 35 (azimuth) x 10 (range)), quadratic deramp. The AOI spans subswaths 4 and 5, which are processed separately; swath 5 covers only the western strip.
+- **Paskenta D170:** 85 dates (2015-02-16 to 2025-04-28), MiaplPy window 25 x 7, linear deramp.
+- Both: Delaunay network with 4 connections, minimum temporal coherence 0.55, -5 to +5 cm/yr, one view per site.
+
+The site runs reuse the track stacks and start at MiaplPy; Osborne Road uses `--resolution fine`, Paskenta sets the window directly.
+
+```
+minsarApp.bash 39.84918:40.02668,-123.17018:-122.91807 OsborneRoadSlide --start miaplpy --stack ionoNCalif2800Alos2D169 --resolution fine
+minsarApp.bash 39.817:40.183,-122.882:-122.502 PaskentaSlides --start miaplpy --azimuth-window 25 --range-window 7 --stack /scratch/05861/tg851601/ionoNCalif2800Alos2D170
+minsarApp.bash 39.817:40.183,-122.882:-122.502 PaskentaSlides --flight-dir desc --start miaplpy --azimuth-window 25 --range-window 7 --stack /scratch/05861/tg851601/ionoNCalif2800Alos2D169
+```
+
+| Osborne Road D169, swath 4 | Osborne Road D169, swath 5 |
+|---|---|
+| ![](images/insarmaps/osborne_alos2_d169_swath4.jpg)<br>[insarmaps](http://149.165.153.50/start/39.9375/-123.0363/11.0?flyToDatasetCenter=false&startDataset=ALOS2_desc_169_miaplpy_35-10_20150225-20250507_N4006W12319_N4006W12288_N3982W12288_N3982W12319&autoColorScale=false&minScale=-5&maxScale=5) | ![](images/insarmaps/osborne_alos2_d169_swath5.jpg)<br>[insarmaps](http://149.165.153.50/start/39.9375/-123.0363/11.0?flyToDatasetCenter=false&startDataset=ALOS2_desc_169_miaplpy_35-10_20150225-20250507_N4006W12320_N4006W12311_N3984W12311_N3984W12320&autoColorScale=false&minScale=-5&maxScale=5) |
+
+| Paskenta D170 | Paskenta D169 |
+|---|---|
+| ![](images/insarmaps/paskenta_alos2_d170.jpg)<br>[insarmaps](http://149.165.153.50/start/39.9992/-122.6920/10.0?flyToDatasetCenter=false&startDataset=ALOS2_desc_170_miaplpy_25-7_20150216-20250428_N4023W12297_N4023W12241_N3976W12241_N3976W12297&autoColorScale=false&minScale=-5&maxScale=5) | still processing (MiaplPy phase linking) |
+
 ## Detailed conclusions
 
 - **ALOS-2 D169:** both landslides stand out in the 10-year velocity (Boulder Creek: the elongated feature in the centre and a smaller one to the south, below -5 cm/yr; Graham: several patches on the west side and in the south). The rest of the scene is flat; this is the reference for the NISAR runs.
@@ -85,4 +122,7 @@ Linear fit of the displacement time series over all valid pixels (`scripts/veloc
 - **NISAR A135 2026:** the Boulder Creek landslide appears with the same shape and sign as in ALOS-2 (below -5 cm/yr), as do the small features to the north-west and south-east. A regional gradient of several cm/yr runs across the scene (positive in the west, negative in the north-east) and is of the same size as the landslide signal at the edges of the color scale. Graham shows some of the ALOS-2 patches (centre-left and south-east) but the gradient is stronger than the signal.
 - **NISAR D71 2026:** the Boulder Creek landslide appears with the opposite sign to ALOS-2 (above +5 cm/yr, while ALOS-2 D169 has the same look direction and shows below -5), and there is a strong north-west to south-east gradient. At Graham an east-west gradient of more than 10 cm/yr (west above +5, east below -5) covers the whole AOI and the landslide patches are not visible. This is the least reliable run.
 - **Gradients in the NISAR 2026 series:** they are of large scale (several km) and 6 months long, so they are residual atmosphere, ionosphere or orbit errors, not deformation. The runs use OPERA troposphere and GUNW ionosphere corrections and no ramp removal; the ALOS-2 runs apply a linear deramp. The ramp setting for NISAR has not been tested.
-- **Open questions:** whether the D71 sign flip at Boulder Creek is a real difference between the 6-month and 10-year motion (the landslide may have reversed or accelerated), a sign convention in the NISAR product conversion, or a reference-point effect; whether a linear deramp removes the gradients; whether the GUNW ionosphere helps or adds noise for such short series (a rerun with `--iono-method no` would show); and what the ASF reprocessing (the planned fill of 2026-01 to 2026-06) will add. ALOS-2 track 170 commands exist in `slides1.bash` but were not run.
+- **ALOS-2 MintPy D169 and D170:** at 70x12 looks most of both frames is within ±1-2 cm/yr. D169 has a gradient to above +5 and then below -5 cm/yr in the north-east corner, at the frame edge, which is more likely residual ionosphere or troposphere than deformation. Both tracks show patches below -5 cm/yr in the south-east, at the same place, probably subsidence in the Sacramento Valley. D170 has a broad +2 to +4 cm/yr band in the north. The landslides are too small to show at this scale; the frames serve as stacks and as a check of the large-scale signal.
+- **Osborne Road D169:** swath 4 shows several compact features of 0.5-2 km: positive (above +5 cm/yr) south of the centre and in the north-west, negative (below -5 cm/yr) to the east of the central positive feature. The rest of the AOI is within ±2 cm/yr with fine speckle. Swath 5 repeats the positive feature in the north-west at the same place; its level is 1-2 cm/yr lower overall, because of its own reference point. Opposite signs side by side fit slopes facing different directions seen from one look direction; this needs to be checked against the topography and the mapped landslides.
+- **Paskenta D170:** the eastern half (Sacramento Valley) is flat. The western half (Coast Range) shows east-west bands of alternating +5 and -5 cm/yr up to 10 km long, strongest at the southern edge. Their shape follows the image rows rather than slopes, so they are more likely unwrapping or decorrelation artefacts than landslides. The reference point sits at the eastern edge, 20-30 km from the slides.
+- **Open questions:** whether the D71 sign flip at Boulder Creek is a real difference between the 6-month and 10-year motion (the landslide may have reversed or accelerated), a sign convention in the NISAR product conversion, or a reference-point effect; whether a linear deramp removes the gradients; whether the GUNW ionosphere helps or adds noise for such short series (a rerun with `--iono-method no` would show); and what the ASF reprocessing (the planned fill of 2026-01 to 2026-06) will add. ALOS-2 track 170 commands exist in `slides1.bash` but were not run. For Osborne Road: whether the features match mapped landslides and slope aspect, and why swath 5 is offset. For Paskenta: whether D169 shows the same bands (then it is the area, not the track), whether a smaller window or a reference point in the mountains helps.
