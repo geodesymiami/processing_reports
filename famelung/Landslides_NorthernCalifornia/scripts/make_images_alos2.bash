@@ -31,4 +31,4 @@ for run in "${RUNS[@]}"; do
   echo "$tag $url" >> "$OUT/urls_alos2.txt"
   args+=("$url" "$OUT/$tag.jpg")
 done
-$SHOT --wait 40 "${args[@]}"
+$SHOT --wait 40 --size 1200x1200 "${args[@]}"
