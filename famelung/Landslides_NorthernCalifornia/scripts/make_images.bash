@@ -9,7 +9,7 @@ OUT="$(cd "$(dirname "$0")/.." && pwd)/images/insarmaps"
 SHOT="$SCRATCHDIR/pw_venv/bin/python $MINSAR_HOME/tools/processing_reports/bin/insarmaps_screenshot.py"
 export PLAYWRIGHT_BROWSERS_PATH=$SCRATCHDIR/pw_browsers
 
-declare -A VIEW=( [boulder]="40.0443/-123.4697/12.6786" [graham]="40.6773/-123.7831/12.0595" )
+declare -A VIEW=( [boulder]="40.0443/-123.4697/12.6786" [graham]="40.6773/-123.7831/12.3595" )
 declare -A POINTS=(
   [boulder]="refPointLat=40.07418&refPointLon=-123.48395&background=satellite"
   [graham]="refPointLat=40.71576&refPointLon=-123.79617&pixelSize=4.6" )
