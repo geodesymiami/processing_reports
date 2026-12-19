@@ -4,9 +4,9 @@ Interactive maps of NISAR GSLC frames per region, colored by the number of acqui
 
 Maps (with GitHub Pages on): https://geodesymiami.github.io/processing_reports/famelung/NISAR_GSLC_COVERAGE/
 
-Frames are colored from 26 dates on 2026-12-19; the threshold rises by one date every 12 days (NISAR repeat cycle). Frames with fewer dates are grey.
+Frames are colored from 20 dates on 2026-12-19; the threshold rises by one date every 12 days (NISAR repeat cycle). Frames with fewer dates are grey.
 
-Regions: alaska, centralamerica, conus, europe, galapagos, global, hawaii, northernandes, seasia. Each update overwrites the pages.
+Regions: alaska, centralamerica, conus, europe, galapagos, hawaii, northernandes, seasia. Each update overwrites the pages.
 
 Update:
 
