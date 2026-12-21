@@ -11,6 +11,7 @@ Reports on InSAR processing tests: parameter studies, method comparisons and the
 | [NISAR_GSLC_COVERAGE](famelung/NISAR_GSLC_COVERAGE/README.md) | famelung | NISAR GSLC frames per region colored by number of acquisition dates (interactive maps, updated every 12 days) | 2026-12-19 |
 | [BoulderCreekSmallSlide_miaplpy_sweep](famelung/BoulderCreekSmallSlide_miaplpy_sweep/README.md) | famelung | MiaplPy ministack size (10, 20, 30) and window sweep, ALOS-2 D169, Boulder Creek slide | 2026-12-20 |
 | [BoulderCreekSmallSlide_ministack_size](famelung/BoulderCreekSmallSlide_ministack_size/README.md) | famelung | Effect of the MiaplPy ministack size (10, 20, 30) at windows 25 x 7, 51 x 9, 77 x 11, with step timings, ALOS-2 D169, Boulder Creek slide | 2026-12-20 |
+| [Appalachia_landslides](famelung/Appalachia_landslides/README.md) | famelung | Appalachia landslides: Hot Springs West and East, NISAR A47 vvfine (5 m) `--stack` children of the frame 20 run, parent ionosphere correction | 2026-12-21 |
 
 ## Layout
 
