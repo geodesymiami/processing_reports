@@ -16,7 +16,7 @@ Reports on InSAR processing: landslide and volcano studies, NISAR data coverage,
 | Report | Topic | Date |
 |---|---|---|
 | [TamboraSenA83_sarvey](famelung/TamboraSenA83_sarvey/README.md) | SARvey parameter tests, Sentinel-1 ascending track 83, Tambora (areas `small` and `large`) | 2026-12-08 |
-| [DISP-SAFE_comparison](famelung/DISP-SAFE_comparison/README.md) | DISP-S1 vs minsarIsce3App SAFE vs MiaplPy, dolphin parameter differences: Colima, Puna, Popocatépetl, Kīlauea (2022-2026) | 2026-12-15 |
+| [DISP-SAFE_comparison](famelung/DISP-SAFE_comparison/README.md) | DISP-S1 vs minsarIsce3App SAFE vs MiaplPy, dolphin parameter differences and SAFE rerun with the DISP-S1 settings: Colima, Puna, Popocatépetl, Kīlauea (2022-2026) | 2026-12-21 |
 
 ## NISAR coverage
 
