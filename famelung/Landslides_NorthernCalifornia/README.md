@@ -1,14 +1,14 @@
-# Landslides in Northern California: Boulder Creek, Graham, Osborne Road, Paskenta and Mendocino National Forest
+# Landslides in Northern California: Boulder Creek, Graham and Mendocino National Forest
 
 ## Summary
 
-The Boulder Creek and Graham landslides were processed with ALOS-2 (descending track 169, 2015-2025) and with NISAR GSLCs plus Dolphin (tracks D71 and A135), once for the dates before the NISAR gap in the ASF archive (2025-10 to 2026-01) and once after it (2026-06 to 2026-12). The Boulder Creek landslide shows in ALOS-2 and in NISAR A135 2026; the 2025 NISAR series are noise, and the NISAR 2026 series carry regional gradients of several cm/yr. The full ALOS-2 frames of tracks 169 and 170 (MintPy, 70x12 looks, ionosphere correction) and two more sites, Osborne Road (D169) and Paskenta (D170), were added. Two NISAR D143 runs in the Mendocino National Forest (30 dates, 2025-10 to 2026-12) were processed with three Dolphin window sizes.
+The Boulder Creek and Graham landslides were processed with ALOS-2 (descending track 169, 2015-2025) and with NISAR GSLCs plus Dolphin (tracks D71 and A135), once for the dates before the NISAR gap in the ASF archive (2025-10 to 2026-01) and once after it (2026-06 to 2026-12). The Boulder Creek landslide shows in ALOS-2 and in NISAR A135 2026; the 2025 NISAR series are noise, and the NISAR 2026 series carry regional gradients of several cm/yr. The full ALOS-2 frames of tracks 169 and 170 (MintPy, 70x12 looks, ionosphere correction) were added. Two NISAR D143 runs in the Mendocino National Forest (30 dates, 2025-10 to 2026-12) were processed with three Dolphin window sizes; six zoom-ins show landslide bodies with 10 to 40 cm of displacement at the marked points.
 
 ## Conclusion
 
 NISAR can see the Boulder Creek landslide with 14 dates in six months, but not yet reliably: the D71 sign disagrees with ALOS-2 at the landslide, and the regional gradients hide the Graham landslide. The 3-4 date series before the gap are not usable. The ASF has only 18 (A135) and 16 (D71) SLC dates of a 32-cycle record; more dates follow when the ASF reprocesses.
 
-At Osborne Road the ALOS-2 D169 MiaplPy run shows several compact features faster than 5 cm/yr, and the two subswaths agree where they overlap. The Paskenta D170 run shows east-west bands of ±5 cm/yr in the mountains instead of landslide shapes and needs a closer look; Paskenta D169 is still running. At frame scale the MintPy velocities are flat except for the north-east corner of D169 and subsidence-like patches in the south-east of both tracks.
+In the Mendocino National Forest the NISAR D143 runs show clear landslide shapes (Black Butte, Plaskett, Blue Slides, Sheet Iron, Lake Pillsbury) with line-of-sight displacement of 10 to 40 cm in 13 months at the marked points of five of them; the overview images are dominated by regional gradients. At frame scale the MintPy velocities are flat except for the north-east corner of D169 and subsidence-like patches in the south-east of both tracks.
 
 ## Runs
 
@@ -80,7 +80,9 @@ Linear fit of the displacement time series over all valid pixels (`scripts/veloc
 | Mendocino North NISAR D143 s1_hw3 | 30 | 1.12 | -5.0 | 4.9 | 13.5 |
 | Mendocino North NISAR D143 vvfine | 30 | 1.12 | -8.2 | 0.9 | 9.2 |
 
-## NISAR D143: Mendocino National Forest
+## Mendocino National Forest
+
+### Overview, NISAR D143
 
 Two AOIs in the Mendocino National Forest (MendocinoNF), South (39.123:39.55, -123.243:-122.512) and North (39.55:39.917, -123.243:-122.512), one NISAR descending frame (track 143, frame 69), 30 dates from 2025-10-27 to 2026-12-09 (1.12 yr). GSLCs processed with Dolphin (frequency A), whirlwind unwrapping, same stack for both sites. The runs differ in the Dolphin window and strides: `fine` 25x25 with strides 6x6, `vvfine` 13x13 with strides 1x1, `s1_hw3` 7x7 with strides 1x1 and a ministack of 15 dates. All images use -10 to +10 cm/yr, one view per site and one reference point per site (`scripts/common_reference.py`, temporal coherence of at least 0.9 in both runs), made by `scripts/make_images_nisar_d143.bash`.
 
@@ -98,6 +100,22 @@ minsarIsce3App.bash 39.55:39.917,-123.243:-122.512 MendocinoNFNorth --flight-dir
 |---|---|
 | [![](images/insarmaps/mendocino_north_s1hw3.jpg)](http://149.165.153.50/start/39.7333/-122.8768/10.3?flyToDatasetCenter=false&startDataset=NISAR_desc_143_dolphin_15_7-7_1-1_20251027-XXXXXXXX_N3955W12324_N3992W12324_N3992W12251_N3955W12251&colorscale=velocity&autoColorScale=false&minScale=-10&maxScale=10&background=satellite&refPointLat=39.73193&refPointLon=-122.87657) | [![](images/insarmaps/mendocino_north_vvfine.jpg)](http://149.165.153.50/start/39.7333/-122.8768/10.3?flyToDatasetCenter=false&startDataset=NISAR_desc_143_dolphin_13-13_1-1_20251027-XXXXXXXX_N3955W12324_N3992W12324_N3992W12251_N3955W12251&colorscale=velocity&autoColorScale=false&minScale=-10&maxScale=10&background=satellite&refPointLat=39.73193&refPointLon=-122.87657) |
 
+### Zoom-ins
+
+Six landslides from the vvfine runs (13x13 window, strides 1x1), -25 to +25 cm/yr, contours every 10 m, each with its own reference point and the displacement time series of the marked point (`scripts/make_images_mendocino_zoom.bash`). Black Butte and Plaskett are in North, the others in South.
+
+| Black Butte | Plaskett |
+|---|---|
+| [![](images/insarmaps/mendocino_blackbutte.jpg)](http://149.165.153.50/start/39.7525/-122.9576/13.4890?startDataset=NISAR_desc_143_dolphin_13-13_1-1_20251027-XXXXXXXX_N3955W12324_N3992W12324_N3992W12251_N3955W12251&flyToDatasetCenter=false&pointLat=39.76387&pointLon=-122.94232&refPointLat=39.75752&refPointLon=-122.97037&colorscale=velocity&background=satellite&contours=true&minScale=-25&maxScale=25) | [![](images/insarmaps/mendocino_plaskett.jpg)](http://149.165.153.50/start/39.7553/-122.8239/14.4861?startDataset=NISAR_desc_143_dolphin_13-13_1-1_20251027-XXXXXXXX_N3955W12324_N3992W12324_N3992W12251_N3955W12251&flyToDatasetCenter=false&pointLat=39.75455&pointLon=-122.83331&refPointLat=39.75752&refPointLon=-122.97037&colorscale=velocity&background=satellite&contours=true&minScale=-25&maxScale=25) |
+
+| Blue Slides | Sheet Iron |
+|---|---|
+| [![](images/insarmaps/mendocino_blueslides.jpg)](http://149.165.153.50/start/39.3259/-122.7669/13.8190?startDataset=NISAR_desc_143_dolphin_13-13_1-1_20251027-XXXXXXXX_N3912W12324_N3955W12324_N3955W12251_N3912W12251&flyToDatasetCenter=false&pointLat=39.32926&pointLon=-122.78073&refPointLat=39.38817&refPointLon=-122.77548&colorscale=velocity&opacity=79&background=satellite&contours=true&minScale=-25&maxScale=25) | [![](images/insarmaps/mendocino_sheetiron.jpg)](http://149.165.153.50/start/39.4673/-122.6988/13.7086?startDataset=NISAR_desc_143_dolphin_13-13_1-1_20251027-XXXXXXXX_N3912W12324_N3955W12324_N3955W12251_N3912W12251&flyToDatasetCenter=false&pointLat=39.46487&pointLon=-122.70191&refPointLat=39.43851&refPointLon=-123.01126&colorscale=velocity&opacity=50&background=streets&contours=true&minScale=-25&maxScale=25) |
+
+| Sheet Iron 2 | Lake Pillsbury, the slides |
+|---|---|
+| [![](images/insarmaps/mendocino_sheetiron2.jpg)](http://149.165.153.50/start/39.4658/-122.7212/13.3975?startDataset=NISAR_desc_143_dolphin_13-13_1-1_20251027-XXXXXXXX_N3912W12324_N3955W12324_N3955W12251_N3912W12251&flyToDatasetCenter=false&pointLat=39.45680&pointLon=-122.72189&refPointLat=39.38817&refPointLon=-122.77548&colorscale=velocity&opacity=79&background=satellite&contours=true&minScale=-25&maxScale=25) | [![](images/insarmaps/mendocino_lakepillsbury.jpg)](http://149.165.153.50/start/39.4344/-122.9966/12.9693?startDataset=NISAR_desc_143_dolphin_13-13_1-1_20251027-XXXXXXXX_N3912W12324_N3955W12324_N3955W12251_N3912W12251&flyToDatasetCenter=false&pointLat=39.42192&pointLon=-123.01414&refPointLat=39.43851&refPointLon=-123.01126&colorscale=velocity&background=streets&contours=true&minScale=-25&maxScale=25) |
+
 # Back up results
 
 ## ALOS-2 MintPy: tracks 169 and 170
@@ -108,33 +126,6 @@ Full stripmap frame 2800 of both descending tracks, processed with the ISCE2 alo
 |---|---|
 | [![](images/insarmaps/ncalif_mintpy_d169.jpg)](http://149.165.153.50/start/40.5500/-122.9000/7.0?flyToDatasetCenter=false&startDataset=ALOS2_desc_169_mintpy_70-12_20150225-20250507_N4240W12414_N4240W12022_N3881W12022_N3881W12414&autoColorScale=false&minScale=-5&maxScale=5) | [![](images/insarmaps/ncalif_mintpy_d170.jpg)](http://149.165.153.50/start/40.5500/-122.9000/7.0?flyToDatasetCenter=false&startDataset=ALOS2_desc_170_mintpy_70-12_20150216-20250428_N4240W12588_N4240W12103_N3868W12103_N3868W12588&autoColorScale=false&minScale=-5&maxScale=5) |
 
-## Osborne Road and Paskenta slides
-
-| Site | AOI | ALOS-2 D169 | ALOS-2 D170 |
-|---|---|---|---|
-| Osborne Road | 39.84918:40.02668,-123.17018:-122.91807 | OsborneRoadSlideAlos2D169 | not run |
-| Paskenta | 39.817:40.183,-122.882:-122.502 | PaskentaSlidesAlos2D169 (running) | PaskentaSlidesAlos2D170 |
-
-- **Osborne Road D169:** 148 dates (2015-02-25 to 2025-05-07), `--resolution fine` (MiaplPy window 35 (azimuth) x 10 (range)), quadratic deramp. The AOI spans subswaths 4 and 5, which are processed separately; swath 5 covers only the western strip.
-- **Paskenta D170:** 85 dates (2015-02-16 to 2025-04-28), MiaplPy window 25 x 7, linear deramp.
-- Both: Delaunay network with 4 connections, minimum temporal coherence 0.55, -5 to +5 cm/yr, one view per site.
-
-The site runs reuse the track stacks and start at MiaplPy; Osborne Road uses `--resolution fine`, Paskenta sets the window directly.
-
-```
-minsarApp.bash 39.84918:40.02668,-123.17018:-122.91807 OsborneRoadSlide --start miaplpy --stack ionoNCalif2800Alos2D169 --resolution fine
-minsarApp.bash 39.817:40.183,-122.882:-122.502 PaskentaSlides --start miaplpy --azimuth-window 25 --range-window 7 --stack /scratch/05861/tg851601/ionoNCalif2800Alos2D170
-minsarApp.bash 39.817:40.183,-122.882:-122.502 PaskentaSlides --flight-dir desc --start miaplpy --azimuth-window 25 --range-window 7 --stack /scratch/05861/tg851601/ionoNCalif2800Alos2D169
-```
-
-| Osborne Road D169, swath 4 | Osborne Road D169, swath 5 |
-|---|---|
-| [![](images/insarmaps/osborne_alos2_d169_swath4.jpg)](http://149.165.153.50/start/39.9375/-123.0363/11.0?flyToDatasetCenter=false&startDataset=ALOS2_desc_169_miaplpy_35-10_20150225-20250507_N4006W12319_N4006W12288_N3982W12288_N3982W12319&autoColorScale=false&minScale=-5&maxScale=5) | [![](images/insarmaps/osborne_alos2_d169_swath5.jpg)](http://149.165.153.50/start/39.9375/-123.0363/11.0?flyToDatasetCenter=false&startDataset=ALOS2_desc_169_miaplpy_35-10_20150225-20250507_N4006W12320_N4006W12311_N3984W12311_N3984W12320&autoColorScale=false&minScale=-5&maxScale=5) |
-
-| Paskenta D170 | Paskenta D169 |
-|---|---|
-| [![](images/insarmaps/paskenta_alos2_d170.jpg)](http://149.165.153.50/start/39.9992/-122.6920/10.0?flyToDatasetCenter=false&startDataset=ALOS2_desc_170_miaplpy_25-7_20150216-20250428_N4023W12297_N4023W12241_N3976W12241_N3976W12297&autoColorScale=false&minScale=-5&maxScale=5) | still processing (MiaplPy phase linking) |
-
 ## Detailed conclusions
 
 - **ALOS-2 D169:** both landslides stand out in the 10-year velocity (Boulder Creek: the elongated feature in the centre and a smaller one to the south, below -5 cm/yr; Graham: several patches on the west side and in the south). The rest of the scene is flat; this is the reference for the NISAR runs.
@@ -143,7 +134,5 @@ minsarApp.bash 39.817:40.183,-122.882:-122.502 PaskentaSlides --flight-dir desc 
 - **NISAR D71 2026:** the Boulder Creek landslide appears with the opposite sign to ALOS-2 (above +5 cm/yr, while ALOS-2 D169 has the same look direction and shows below -5), and there is a strong north-west to south-east gradient. At Graham an east-west gradient of more than 10 cm/yr (west above +5, east below -5) covers the whole AOI and the landslide patches are not visible. This is the least reliable run.
 - **Gradients in the NISAR 2026 series:** they are of large scale (several km) and 6 months long, so they are residual atmosphere, ionosphere or orbit errors, not deformation. The runs use OPERA troposphere and GUNW ionosphere corrections and no ramp removal; the ALOS-2 runs apply a linear deramp. The ramp setting for NISAR has not been tested.
 - **ALOS-2 MintPy D169 and D170:** at 70x12 looks most of both frames is within ±1-2 cm/yr. D169 has a gradient to above +5 and then below -5 cm/yr in the north-east corner, at the frame edge, which is more likely residual ionosphere or troposphere than deformation. Both tracks show patches below -5 cm/yr in the south-east, at the same place, probably subsidence in the Sacramento Valley. D170 has a broad +2 to +4 cm/yr band in the north. The landslides are too small to show at this scale; the frames serve as stacks and as a check of the large-scale signal.
-- **Osborne Road D169:** swath 4 shows several compact features of 0.5-2 km: positive (above +5 cm/yr) south of the centre and in the north-west, negative (below -5 cm/yr) to the east of the central positive feature. The rest of the AOI is within ±2 cm/yr with fine speckle. Swath 5 repeats the positive feature in the north-west at the same place; its level is 1-2 cm/yr lower overall, because of its own reference point. Opposite signs side by side fit slopes facing different directions seen from one look direction; this needs to be checked against the topography and the mapped landslides.
-- **Paskenta D170:** the eastern half (Sacramento Valley) is flat. The western half (Coast Range) shows east-west bands of alternating +5 and -5 cm/yr up to 10 km long, strongest at the southern edge. Their shape follows the image rows rather than slopes, so they are more likely unwrapping or decorrelation artefacts than landslides. The reference point sits at the eastern edge, 20-30 km from the slides.
-- **Mendocino National Forest NISAR D143:** the four images show regional gradients of more than 10 cm/yr (South fine: positive in the north-west corner, negative along the west and east edges; North: negative in the centre, positive in the west and east), so the absolute level is not interpretable. Several compact positive features (up to +10 cm/yr) in the centre of North appear in both windows at the same places and are candidates for slides. The South vvfine image is positive almost everywhere while its statistics have a median of -0.7 cm/yr, and the reference point marker of the vvfine and North images does not sit at the intended point, so the reference point of these insarmaps views needs to be checked before the levels are compared. North has 78% valid pixels against 98% in South. No ALOS-2 run covers these AOIs for comparison.
-- **Open questions:** whether the D71 sign flip at Boulder Creek is a real difference between the 6-month and 10-year motion (the landslide may have reversed or accelerated), a sign convention in the NISAR product conversion, or a reference-point effect; whether a linear deramp removes the gradients; whether the GUNW ionosphere helps or adds noise for such short series (a rerun with `--iono-method no` would show); and what the ASF reprocessing (the planned fill of 2026-01 to 2026-06) will add. ALOS-2 track 170 commands exist in `slides1.bash` but were not run. For Osborne Road: whether the features match mapped landslides and slope aspect, and why swath 5 is offset. For Paskenta: whether D169 shows the same bands (then it is the area, not the track), whether a smaller window or a reference point in the mountains helps.
+- **Mendocino National Forest NISAR D143:** the overview images show regional gradients of more than 10 cm/yr (South fine: positive in the north-west corner, negative along the west and east edges; North: negative in the centre, positive in the west and east), so the absolute level is not interpretable there; the reference point marker of the vvfine and North overview views does not sit at the intended point and needs to be checked. The zoom-ins at ±25 cm/yr show sharply bounded landslides on a flat background, with the displacement of the marked point over the 13 months: Black Butte +21 cm (a step of 20 cm between January and March 2026, flat afterwards), Plaskett -42 cm (nearly linear, the largest signal, an elongated body of about 500 m), Sheet Iron -22 cm with a partial rebound to -13 cm after September 2026, Sheet Iron 2 -12 cm with a rebound to -4 cm, and Lake Pillsbury -18 cm (two bodies, slowing down after July). The Blue Slides show two elongated positive bodies above +25 cm/yr; the marked point lies outside them, so its series (0 to +11 cm with a jump in November) is not the slide motion. Opposite signs (Black Butte and Blue Slides positive, the others negative) fit slopes facing different directions seen from one look direction; this needs to be checked against slope aspect and the mapped landslides. North has 78% valid pixels against 98% in South. No ALOS-2 run covers these AOIs for comparison.
+- **Open questions:** whether the D71 sign flip at Boulder Creek is a real difference between the 6-month and 10-year motion (the landslide may have reversed or accelerated), a sign convention in the NISAR product conversion, or a reference-point effect; whether a linear deramp removes the gradients; whether the GUNW ionosphere helps or adds noise for such short series (a rerun with `--iono-method no` would show); and what the ASF reprocessing (the planned fill of 2026-01 to 2026-06) will add. ALOS-2 track 170 commands exist in `slides1.bash` but were not run.
