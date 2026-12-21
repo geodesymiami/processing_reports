@@ -6,7 +6,7 @@ set -eo pipefail
 HOST=http://149.165.153.50
 SIZE=1200x1200
 OUT="$(cd "$(dirname "$0")/.." && pwd)/images/insarmaps"
-SHOT="$SCRATCHDIR/pw_venv/bin/python $MINSAR_HOME/tools/processing_reports/bin/insarmaps_screenshot.py"
+SHOT="$SCRATCHDIR/pw_venv/bin/python $MINSAR_HOME/minsar/utils/insarmaps_screenshot.py"
 export PLAYWRIGHT_BROWSERS_PATH=$SCRATCHDIR/pw_browsers
 # tag  project  dataset-pattern (window_strides)  view  scale cm/yr  reference point (lat,lon) or - for the default of the run
 # Mendocino: one reference point per site (scripts/common_reference.py, coherence >= 0.9 in both runs).

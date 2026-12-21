@@ -33,5 +33,5 @@ while read -r tag view scale name; do
     echo "$tag $HOST/start/$view?startDataset=$name&$OPTS&minScale=-$scale&maxScale=$scale" >> "$REPORT_DIR/images/insarmaps/urls.txt.new"
     pairs+=("$HOST/start/$view?startDataset=$name&$OPTS&minScale=-$scale&maxScale=$scale" "$REPORT_DIR/images/insarmaps/$tag.jpg")
 done <<< "$IMAGES"
-$SCRATCHDIR/pw_venv/bin/python -I $REPORT_DIR/../../bin/insarmaps_screenshot.py --size 1200x1200 --wait 30 "${pairs[@]}"
+$SCRATCHDIR/pw_venv/bin/python -I $MINSAR_HOME/minsar/utils/insarmaps_screenshot.py --size 1200x1200 --wait 30 "${pairs[@]}"
 [[ $# -eq 0 ]] && mv "$REPORT_DIR/images/insarmaps/urls.txt.new" "$REPORT_DIR/images/insarmaps/urls.txt"

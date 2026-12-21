@@ -6,7 +6,7 @@ SCRATCH=/scratch/05861/tg851601
 HOST=http://149.165.153.50
 OUT="$(cd "$(dirname "$0")/.." && pwd)/images/insarmaps"
 export PLAYWRIGHT_BROWSERS_PATH=$SCRATCH/pw_browsers
-SHOT="$SCRATCH/pw_venv/bin/python $SCRATCH/code/minsar/tools/processing_reports/bin/insarmaps_screenshot.py"
+SHOT="$SCRATCH/pw_venv/bin/python $SCRATCH/code/minsar/minsar/utils/insarmaps_screenshot.py"
 SCALE="autoColorScale=false&minScale=-5&maxScale=5"
 
 # tag project view dataset-index (n-th distinct dataset in insarmaps.log)

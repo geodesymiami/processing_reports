@@ -21,4 +21,4 @@ for tag in "$@"; do
     esac
     pairs+=("$HOST/start/$view?startDataset=$name&$OPTS" "$REPORT_DIR/images/insarmaps/$tag.jpg")
 done
-$SCRATCHDIR/pw_venv/bin/python -I $REPORT_DIR/../../bin/insarmaps_screenshot.py --wait 30 "${pairs[@]}"
+$SCRATCHDIR/pw_venv/bin/python -I $MINSAR_HOME/minsar/utils/insarmaps_screenshot.py --wait 30 "${pairs[@]}"

@@ -26,4 +26,4 @@ while read -r tag view name; do
     [[ $# -gt 0 && " $* " != *" $tag "* ]] && continue
     pairs+=("$HOST/start/$view?startDataset=$name&$OPTS" "$REPORT_DIR/images/insarmaps/$tag.jpg")
 done <<< "$IMAGES"
-$SCRATCHDIR/pw_venv/bin/python -I $REPORT_DIR/../../bin/insarmaps_screenshot.py --wait 30 "${pairs[@]}"
+$SCRATCHDIR/pw_venv/bin/python -I $MINSAR_HOME/minsar/utils/insarmaps_screenshot.py --wait 30 "${pairs[@]}"

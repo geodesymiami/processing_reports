@@ -18,4 +18,4 @@ for run in "$@"; do
   echo "$run $url" >> "$OUT/urls.txt"
   args+=("$url" "$OUT/$run.jpg")
 done
-$SCRATCH/pw_venv/bin/python $SCRATCH/code/minsar/tools/processing_reports/bin/insarmaps_screenshot.py --size 1200x1440 --wait 40 "${args[@]}"
+$SCRATCH/pw_venv/bin/python $SCRATCH/code/minsar/minsar/utils/insarmaps_screenshot.py --size 1200x1440 --wait 40 "${args[@]}"

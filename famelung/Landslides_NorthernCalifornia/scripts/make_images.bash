@@ -6,7 +6,7 @@ SCALE=10
 HOST=http://149.165.153.50
 SIZE=1200x1440
 OUT="$(cd "$(dirname "$0")/.." && pwd)/images/insarmaps"
-SHOT="$SCRATCHDIR/pw_venv/bin/python $MINSAR_HOME/tools/processing_reports/bin/insarmaps_screenshot.py"
+SHOT="$SCRATCHDIR/pw_venv/bin/python $MINSAR_HOME/minsar/utils/insarmaps_screenshot.py"
 export PLAYWRIGHT_BROWSERS_PATH=$SCRATCHDIR/pw_browsers
 
 declare -A VIEW=( [boulder]="40.0443/-123.4697/12.6786" [graham]="40.6773/-123.7831/12.3595" )
