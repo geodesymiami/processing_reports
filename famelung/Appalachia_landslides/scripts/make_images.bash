@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Insarmaps screenshots of the HotSprings vvfine --stack runs: one color scale (cm/yr), each run with its own view and reference point.
+# Insarmaps screenshots: possible slides (URLs as picked in insarmaps), the HotSprings vvfine --stack runs, and the frame run used as stack (small).
+# One color scale (cm/yr); each run keeps its own reference point.
 # Dataset names come from the insarmaps.log of each project.
 set -eo pipefail
 SCALE=10
@@ -21,4 +22,17 @@ for site in west east; do
   echo "$site $url" >> "$OUT/urls.txt"
   args+=("$url" "$OUT/hotsprings_$site.jpg")
 done
+declare -A SLIDE=(
+  [jonesmeadow]="$HOST/start/36.0236/-82.7002/16.6209?startDataset=NISAR_asc_047_dolphin_15-13-13-1-1_20251219-20261015_N3588W08300_N3611W08300_N3611W08264_N3588W08264&flyToDatasetCenter=false&pointLat=36.02405&pointLon=-82.70198&colorscale=velocity&pixelSize=10&background=satellite&contours=true&minScale=-$SCALE&maxScale=$SCALE&profile=36.02332%2C-82.70338%2C36.02466%2C-82.70022"
+  [delrio]="$HOST/start/35.9189/-82.9800/15.4889?startDataset=NISAR_asc_047_dolphin_15-13-13-1-1_20251219-20261015_N3589W08317_N3598W08317_N3598W08291_N3589W08291&flyToDatasetCenter=false&pointLat=35.93283&pointLon=-82.96168&colorscale=velocity&background=satellite&contours=true&minScale=-$SCALE&maxScale=$SCALE&profile=35.92043%2C-82.98905%2C35.92059%2C-82.97946" )
+for slide in jonesmeadow delrio; do
+  echo "$slide ${SLIDE[$slide]}" >> "$OUT/urls.txt"
+  args+=("${SLIDE[$slide]}" "$OUT/slide_$slide.jpg")
+done
 $SHOT --wait 40 --size "$SIZE" "${args[@]}"
+
+# frame run used as stack: the all-dates dataset, whose ionosphere correction the HotSprings runs use
+frame=$(grep -o "startDataset=NISAR_asc_047_dolphin_15_25-25_20-20_20251101[^& ]*" "$SCRATCHDIR/AppalachiaF20NisarA47/insarmaps.log" | head -n 1 | cut -d= -f2)
+url="$HOST/start/36.6120/-84.3412/7.0?flyToDatasetCenter=false&startDataset=$frame&colorscale=velocity&minScale=-$SCALE&maxScale=$SCALE&background=satellite"
+echo "frame $url" >> "$OUT/urls.txt"
+$SHOT --wait 40 --size 600x600 "$url" "$OUT/frame_a47.jpg"
