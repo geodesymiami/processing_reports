@@ -1,6 +1,7 @@
 #!/bin/bash
 # usage: make_insarmaps_images.bash [TAG ...]   (default: all images of this report)
-# 1200x1440 for the 3-column DISP-S1/SAFE/Rerun1 table, square for the 2-column table; one fixed velocity scale per area (+-SCALE cm/yr).
+# 1200x1440 for the 3-column DISP-S1/SAFE/Rerun1 table, square for the 2-column table; one fixed velocity scale per area (+-SCALE cm/yr)
+# and one reference point per area, valid and coherent in all its datasets (scripts/common_reference.py; Popocatepetl with --min-coherence 0.7).
 # Needs the playwright venv: $SCRATCHDIR/pw_venv, browsers in $SCRATCHDIR/pw_browsers
 set -u
 SCRATCHDIR=${SCRATCHDIR:-/scratch/05861/tg851601}
@@ -8,6 +9,11 @@ REPORT_DIR=$(cd "$(dirname "$0")/.." && pwd)
 HOST=http://149.165.153.50
 OPTS="flyToDatasetCenter=false&colorscale=velocity&autoColorScale=false"
 export PLAYWRIGHT_BROWSERS_PATH=$SCRATCHDIR/pw_browsers
+declare -A REF=(
+  [colima]="refPointLat=19.56713&refPointLon=-103.60903"
+  [hawaiipuna]="refPointLat=19.50942&refPointLon=-154.85089"
+  [popo]="refPointLat=19.04527&refPointLon=-98.62784"
+  [hawaiikilauea]="refPointLat=19.39904&refPointLon=-155.34711" )
 # tag  size  view  scale(cm/yr)  dataset
 IMAGES="
 colima_safe            1200x1440  19.5354/-103.6195/11.9  3     S1_asc_049_dolphin_13-25_3-6_20220112-20260328_N1946W10367_N1962W10367_N1962W10357_N1946W10357
@@ -35,9 +41,9 @@ rm -f "$REPORT_DIR/images/insarmaps/urls.txt.new"
 while read -r tag size view scale name; do
     [[ -z $tag ]] && continue
     [[ $# -gt 0 && " $* " != *" $tag "* ]] && continue
-    echo "$tag $HOST/start/$view?startDataset=$name&$OPTS&minScale=-$scale&maxScale=$scale" >> "$REPORT_DIR/images/insarmaps/urls.txt.new"
-    [[ $size == 1200x1440 ]] && tall+=("$HOST/start/$view?startDataset=$name&$OPTS&minScale=-$scale&maxScale=$scale" "$REPORT_DIR/images/insarmaps/$tag.jpg")
-    [[ $size == 1200x1200 ]] && square+=("$HOST/start/$view?startDataset=$name&$OPTS&minScale=-$scale&maxScale=$scale" "$REPORT_DIR/images/insarmaps/$tag.jpg")
+    echo "$tag $HOST/start/$view?startDataset=$name&$OPTS&minScale=-$scale&maxScale=$scale&${REF[${tag%%_*}]}" >> "$REPORT_DIR/images/insarmaps/urls.txt.new"
+    [[ $size == 1200x1440 ]] && tall+=("$HOST/start/$view?startDataset=$name&$OPTS&minScale=-$scale&maxScale=$scale&${REF[${tag%%_*}]}" "$REPORT_DIR/images/insarmaps/$tag.jpg")
+    [[ $size == 1200x1200 ]] && square+=("$HOST/start/$view?startDataset=$name&$OPTS&minScale=-$scale&maxScale=$scale&${REF[${tag%%_*}]}" "$REPORT_DIR/images/insarmaps/$tag.jpg")
 done <<< "$IMAGES"
 for size in 1200x1440 1200x1200; do
     [[ $size == 1200x1440 ]] && pairs=("${tall[@]}") || pairs=("${square[@]}")
