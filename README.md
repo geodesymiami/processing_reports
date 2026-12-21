@@ -8,15 +8,12 @@ Reports on InSAR processing: landslide and volcano studies, NISAR data coverage,
 |---|---|---|
 | [Landslides_NorthernCalifornia](famelung/Landslides_NorthernCalifornia/README.md) | Northern California landslides: Boulder Creek and Graham (ALOS-2 D169 vs NISAR D71/A135), ALOS-2 D169/D170 MintPy frames, NISAR D143 Mendocino National Forest | 2026-12-21 |
 | [Appalachia_landslides](famelung/Appalachia_landslides/README.md) | Appalachia landslides: Hot Springs West and East, NISAR A47 vvfine (5 m) `--stack` children of the frame 20 run, parent ionosphere correction | 2026-12-21 |
-| [BoulderCreekSmallSlide_miaplpy_sweep](famelung/BoulderCreekSmallSlide_miaplpy_sweep/README.md) | MiaplPy ministack size (10, 20, 30) and window sweep, ALOS-2 D169, Boulder Creek slide | 2026-12-20 |
-| [BoulderCreekSmallSlide_ministack_size](famelung/BoulderCreekSmallSlide_ministack_size/README.md) | Effect of the MiaplPy ministack size (10, 20, 30) at windows 25 x 7, 51 x 9, 77 x 11, with step timings, ALOS-2 D169, Boulder Creek slide | 2026-12-20 |
 
 ## Volcanoes
 
 | Report | Topic | Date |
 |---|---|---|
 | [TamboraSenA83_sarvey](famelung/TamboraSenA83_sarvey/README.md) | SARvey parameter tests, Sentinel-1 ascending track 83, Tambora (areas `small` and `large`) | 2026-12-08 |
-| [DISP-SAFE_comparison](famelung/DISP-SAFE_comparison/README.md) | DISP-S1 vs minsarIsce3App SAFE vs MiaplPy, dolphin parameter differences and SAFE rerun with the DISP-S1 settings: Colima, Puna, Popocatépetl, Kīlauea (2022-2026) | 2026-12-21 |
 
 ## NISAR coverage
 
@@ -28,4 +25,12 @@ Reports on InSAR processing: landslide and volcano studies, NISAR data coverage,
 
 | Report | Topic | Date |
 |---|---|---|
+| [DISP-SAFE_comparison](famelung/DISP-SAFE_comparison/README.md) | DISP-S1 vs minsarIsce3App SAFE vs MiaplPy, dolphin parameter differences and SAFE rerun with the DISP-S1 settings: Colima, Puna, Popocatépetl, Kīlauea (2022-2026) | 2026-12-21 |
 | [minsar_aoi_tests](famelung/minsar_aoi_tests/README.md) | `minsar.aoi` tests: Alcedo S1 track 128, NCalif ALOS-2 track 170, Stage1 Galapagos | 2026-12-11 |
+
+### Alos2 Sweeps
+
+| Report | Topic | Date |
+|---|---|---|
+| [MiaplPy window size](famelung/BoulderCreekSmallSlide_miaplpy_sweep/README.md) | MiaplPy ministack size (10, 20, 30) and window sweep, ALOS-2 D169, Boulder Creek slide | 2026-12-20 |
+| [MiaplPy ministack size](famelung/BoulderCreekSmallSlide_ministack_size/README.md) | Effect of the MiaplPy ministack size (10, 20, 30) at windows 25 x 7, 51 x 9, 77 x 11, with step timings, ALOS-2 D169, Boulder Creek slide | 2026-12-20 |
