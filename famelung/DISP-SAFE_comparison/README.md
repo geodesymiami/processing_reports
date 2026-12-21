@@ -2,20 +2,20 @@
 
 ## Summary
 
-Four volcanic areas were processed for 2022-01 to 2026-03 as OPERA DISP-S1 products, with minsarIsce3App from SAFE (ISCE3 CSLCs + Dolphin), and with minsarApp + MiaplPy, all without tropospheric correction. SAFE and DISP-S1 agree at Kīlauea, Puna and Popocatépetl but differ strongly at Colima, and their Dolphin settings differ. A SAFE rerun with the DISP-S1 settings (SAFE-Rerun1) is set up to separate settings from input data.
+Four volcanic areas were processed for 2022-01 to 2026-03 as OPERA DISP-S1 products, with minsarIsce3App from SAFE (ISCE3 CSLCs + Dolphin), and with minsarApp + MiaplPy, all without tropospheric correction. On one colour scale per area, SAFE and DISP-S1 agree at Kīlauea, Puna and Popocatépetl but differ at Colima, and their Dolphin settings differ. The SAFE reruns with the DISP-S1 settings (SAFE-Rerun1) failed, so it is still open whether the settings explain Colima.
 
 ## Conclusion
 
-The first SAFE runs are not like-for-like with DISP-S1: ministacks of 15 vs 100, weaker interpolation of low-coherence pixels before unwrapping, finer strides for Hawaii and a smaller window and network for Colima. SAFE-Rerun1 uses the DISP-S1 values but keeps whirlwind, which unwraps as well as SNAPHU. Its results are pending. The Colima MiaplPy run failed and has no product.
+The first SAFE runs are not like-for-like with DISP-S1: ministacks of 15 vs 100, weaker interpolation of low-coherence pixels before unwrapping, finer strides for Hawaii and a smaller window and network for Colima. SAFE-Rerun1 uses the DISP-S1 values but keeps whirlwind, which unwraps as well as SNAPHU. All four reruns failed before producing results: Colima in the SAFE download, the other three when dolphin rejected the ministack-size option. The Colima MiaplPy run failed and has no product.
 
 ## Runs
 
 | Area | AOI | Track | DISP-S1 | SAFE | SAFE-Rerun1 | MiaplPy |
 |---|---|---|---|---|---|---|
-| Colima | 19.456:19.615,-103.666:-103.573 | A49 | ColimaDISPS1SenA49 | ColimaSAFESenA49 | ColimaRerun1SAFESenA49 | ColimaSenA49: failed (ESD) |
-| Puna | 19.45:19.51,-154.915:-154.835 | A124 | HawaiiPunaDISPS1SenA124 | HawaiiPunaSAFESenA124 | HawaiiPunaRerun1SAFESenA124 | HawaiiPunaSenA124 |
-| Popocatépetl | 18.985:19.054,-98.686:-98.58 | D143 | PopoDISPS1SenD143 | PopoSAFESenD143 | PopoRerun1SAFEDispS1DownloadedSenD143 | PopoSenD143 |
-| Kīlauea | 19.28:19.4,-155.355:-155.200 | A124 | HawaiiKilaueaDISPS1SenA124 | HawaiiKilaueaSAFESenA124 | HawaiiKilaueaRerun1SAFESenA124 | HawaiiKilaueaSenA124 |
+| Colima | 19.456:19.615,-103.666:-103.573 | A49 | ColimaDISPS1SenA49 | ColimaSAFESenA49 | ColimaRerun1SAFESenA49: failed (download) | ColimaSenA49: failed (ESD) |
+| Puna | 19.45:19.51,-154.915:-154.835 | A124 | HawaiiPunaDISPS1SenA124 | HawaiiPunaSAFESenA124 | HawaiiPunaRerun1SAFESenA124: failed (dolphin config) | HawaiiPunaSenA124 |
+| Popocatépetl | 18.985:19.054,-98.686:-98.58 | D143 | PopoDISPS1SenD143 | PopoSAFESenD143 | PopoRerun1SAFEDispS1DownloadedSenD143: failed (dolphin config) | PopoSenD143 |
+| Kīlauea | 19.28:19.4,-155.355:-155.200 | A124 | HawaiiKilaueaDISPS1SenA124 | HawaiiKilaueaSAFESenA124 | HawaiiKilaueaRerun1SAFESenA124: failed (dolphin config) | HawaiiKilaueaSenA124 |
 
 ## Commands
 
@@ -39,14 +39,14 @@ minsarApp.bash 19.28:19.4,-155.355:-155.200 HawaiiKilauea --flight-dir asc --rel
 
 ## DISP-S1 vs SAFE
 
-Colour scales are automatic per dataset, so colours are not comparable between images; read the scale bar.
+Each area has one fixed colour scale for all its images (also MiaplPy and MintPy below): Colima ±3, Puna ±4, Popocatépetl ±2.5, Kīlauea ±25 cm/yr.
 
 | Area | DISP-S1 | SAFE |
 |---|---|---|
-| Colima (A49) | ![](images/insarmaps/colima_disp.jpg)<br>[insarmaps](http://149.165.153.50/start/19.5354/-103.6193/11.9?flyToDatasetCenter=false&startDataset=S1_asc_049_dispS1_20220112-20260328_N1946W10367_N1961W10367_N1961W10357_N1946W10357) | ![](images/insarmaps/colima_safe.jpg)<br>[insarmaps](http://149.165.153.50/start/19.5354/-103.6195/11.9?flyToDatasetCenter=false&startDataset=S1_asc_049_dolphin_13-25_3-6_20220112-20260328_N1946W10367_N1962W10367_N1962W10357_N1946W10357) |
-| Puna (A124) | ![](images/insarmaps/hawaiipuna_disp.jpg)<br>[insarmaps](http://149.165.153.50/start/19.4799/-154.8748/13.2?flyToDatasetCenter=false&startDataset=S1_asc_124_dispS1_20220105-20260327_N1945W15491_N1951W15491_N1951W15483_N1945W15483) | ![](images/insarmaps/hawaiipuna_safe.jpg)<br>[insarmaps](http://149.165.153.50/start/19.4800/-154.8750/13.2?flyToDatasetCenter=false&startDataset=S1_asc_124_dolphin_13-25_1-4_20220105-20260327_N1945W15492_N1951W15492_N1951W15483_N1945W15483) |
-| Popocatépetl (D143) | ![](images/insarmaps/popo_disp.jpg)<br>[insarmaps](http://149.165.153.50/start/19.0195/-98.6330/13.1?flyToDatasetCenter=false&startDataset=S1_desc_143_dispS1_20220106-20260328_N1899W09869_N1905W09869_N1905W09858_N1899W09858) | ![](images/insarmaps/popo_safe.jpg)<br>[insarmaps](http://149.165.153.50/start/19.0195/-98.6330/13.1?flyToDatasetCenter=false&startDataset=S1_desc_143_dolphin_13-25_3-6_20220106-20260328_N1898W09869_N1905W09869_N1905W09858_N1898W09858) |
-| Kīlauea (A124) | ![](images/insarmaps/hawaiikilauea_disp.jpg)<br>[insarmaps](http://149.165.153.50/start/19.3399/-155.2774/12.2?flyToDatasetCenter=false&startDataset=S1_asc_124_dispS1_20220105-20260327_N1928W15535_N1940W15535_N1940W15520_N1928W15520) | ![](images/insarmaps/hawaiikilauea_safe.jpg)<br>[insarmaps](http://149.165.153.50/start/19.3400/-155.2775/12.2?flyToDatasetCenter=false&startDataset=S1_asc_124_dolphin_13-25_1-4_20220105-20260327_N1928W15536_N1940W15536_N1940W15520_N1928W15520) |
+| Colima (A49) | [![](images/insarmaps/colima_disp.jpg)](http://149.165.153.50/start/19.5354/-103.6195/11.9?startDataset=S1_asc_049_dispS1_20220112-20260328_N1946W10367_N1961W10367_N1961W10357_N1946W10357&flyToDatasetCenter=false&colorscale=velocity&autoColorScale=false&minScale=-3&maxScale=3) | [![](images/insarmaps/colima_safe.jpg)](http://149.165.153.50/start/19.5354/-103.6195/11.9?startDataset=S1_asc_049_dolphin_13-25_3-6_20220112-20260328_N1946W10367_N1962W10367_N1962W10357_N1946W10357&flyToDatasetCenter=false&colorscale=velocity&autoColorScale=false&minScale=-3&maxScale=3) |
+| Puna (A124) | [![](images/insarmaps/hawaiipuna_disp.jpg)](http://149.165.153.50/start/19.4799/-154.8750/13.2?startDataset=S1_asc_124_dispS1_20220105-20260327_N1945W15491_N1951W15491_N1951W15483_N1945W15483&flyToDatasetCenter=false&colorscale=velocity&autoColorScale=false&minScale=-4&maxScale=4) | [![](images/insarmaps/hawaiipuna_safe.jpg)](http://149.165.153.50/start/19.4799/-154.8750/13.2?startDataset=S1_asc_124_dolphin_13-25_1-4_20220105-20260327_N1945W15492_N1951W15492_N1951W15483_N1945W15483&flyToDatasetCenter=false&colorscale=velocity&autoColorScale=false&minScale=-4&maxScale=4) |
+| Popocatépetl (D143) | [![](images/insarmaps/popo_disp.jpg)](http://149.165.153.50/start/19.0195/-98.6330/13.1?startDataset=S1_desc_143_dispS1_20220106-20260328_N1899W09869_N1905W09869_N1905W09858_N1899W09858&flyToDatasetCenter=false&colorscale=velocity&autoColorScale=false&minScale=-2.5&maxScale=2.5) | [![](images/insarmaps/popo_safe.jpg)](http://149.165.153.50/start/19.0195/-98.6330/13.1?startDataset=S1_desc_143_dolphin_13-25_3-6_20220106-20260328_N1898W09869_N1905W09869_N1905W09858_N1898W09858&flyToDatasetCenter=false&colorscale=velocity&autoColorScale=false&minScale=-2.5&maxScale=2.5) |
+| Kīlauea (A124) | [![](images/insarmaps/hawaiikilauea_disp.jpg)](http://149.165.153.50/start/19.3400/-155.2775/12.2?startDataset=S1_asc_124_dispS1_20220105-20260327_N1928W15535_N1940W15535_N1940W15520_N1928W15520&flyToDatasetCenter=false&colorscale=velocity&autoColorScale=false&minScale=-25&maxScale=25) | [![](images/insarmaps/hawaiikilauea_safe.jpg)](http://149.165.153.50/start/19.3400/-155.2775/12.2?startDataset=S1_asc_124_dolphin_13-25_1-4_20220105-20260327_N1928W15536_N1940W15536_N1940W15520_N1928W15520&flyToDatasetCenter=false&colorscale=velocity&autoColorScale=false&minScale=-25&maxScale=25) |
 
 ## Dolphin parameters: SAFE vs DISP-S1
 
@@ -87,6 +87,8 @@ Full reruns from the SAFE download into new projects, so the first SAFE projects
 | Popocatépetl | interpolation cor threshold 0.3 → 0.05 (similarity threshold stays 0.25); `--dolphin-config disp-s1-downloaded` names the product `dolphinDispS1Downloaded`, so it does not replace the first SAFE dataset on insarmaps |
 | Kīlauea | strides 1×4 → 3×6, interpolation cor threshold 0.3 → 0.01, similarity threshold 0.25 → 0.1 |
 
+The commands add the DISP-S1 values of the table above to the first SAFE commands.
+
 ```
 minsarIsce3App.bash 19.456:19.615,-103.666:-103.573 ColimaRerun1 --flight-dir asc --data-type safe --tropo-method no --start-date 20220101 --end-date 20260331 --phase-linking.ministack-size 100 --phase-linking.max-num-compressed 100 --phase-linking.compressed-slc-plan ALWAYS_FIRST --timeseries-options.correlation-threshold 0.0 --unwrap-options.preprocess-options.max-radius 150 --half-window 8 16 --interferogram-network.max-bandwidth 4 --unwrap-options.preprocess-options.interpolation-cor-threshold 0.001 --unwrap-options.preprocess-options.interpolation-similarity-threshold 0.4
 minsarIsce3App.bash 19.45:19.51,-154.915:-154.835 HawaiiPunaRerun1 --flight-dir asc --relative-orbit 124 --data-type safe --tropo-method no --start-date 20220101 --end-date 20260331 --phase-linking.ministack-size 100 --phase-linking.max-num-compressed 100 --phase-linking.compressed-slc-plan ALWAYS_FIRST --timeseries-options.correlation-threshold 0.0 --unwrap-options.preprocess-options.max-radius 150 --stride 3 6 --unwrap-options.preprocess-options.interpolation-cor-threshold 0.01 --unwrap-options.preprocess-options.interpolation-similarity-threshold 0.1
@@ -94,40 +96,31 @@ minsarIsce3App.bash 18.985:19.054,-98.686:-98.58 PopoRerun1 --flight-dir desc --
 minsarIsce3App.bash 19.28:19.4,-155.355:-155.200 HawaiiKilaueaRerun1 --flight-dir asc --relative-orbit 124 --data-type safe --tropo-method no --start-date 20220101 --end-date 20260331 --phase-linking.ministack-size 100 --phase-linking.max-num-compressed 100 --phase-linking.compressed-slc-plan ALWAYS_FIRST --timeseries-options.correlation-threshold 0.0 --unwrap-options.preprocess-options.max-radius 150 --stride 3 6 --unwrap-options.preprocess-options.interpolation-cor-threshold 0.01 --unwrap-options.preprocess-options.interpolation-similarity-threshold 0.1
 ```
 
-## DISP-S1 vs SAFE-Rerun1
+**Status: all four failed.**
 
-| Area | DISP-S1 | SAFE-Rerun1 |
+| Project | Failed step | Error |
 |---|---|---|
-| Colima (A49) | ![](images/insarmaps/colima_disp.jpg)<br>[insarmaps](http://149.165.153.50/start/19.5354/-103.6193/11.9?flyToDatasetCenter=false&startDataset=S1_asc_049_dispS1_20220112-20260328_N1946W10367_N1961W10367_N1961W10357_N1946W10357) | pending: `ColimaRerun1SAFESenA49` |
-| Puna (A124) | ![](images/insarmaps/hawaiipuna_disp.jpg)<br>[insarmaps](http://149.165.153.50/start/19.4799/-154.8748/13.2?flyToDatasetCenter=false&startDataset=S1_asc_124_dispS1_20220105-20260327_N1945W15491_N1951W15491_N1951W15483_N1945W15483) | pending: `HawaiiPunaRerun1SAFESenA124` |
-| Popocatépetl (D143) | ![](images/insarmaps/popo_disp.jpg)<br>[insarmaps](http://149.165.153.50/start/19.0195/-98.6330/13.1?flyToDatasetCenter=false&startDataset=S1_desc_143_dispS1_20220106-20260328_N1899W09869_N1905W09869_N1905W09858_N1899W09858) | pending: `PopoRerun1SAFEDispS1DownloadedSenD143` |
-| Kīlauea (A124) | ![](images/insarmaps/hawaiikilauea_disp.jpg)<br>[insarmaps](http://149.165.153.50/start/19.3399/-155.2774/12.2?flyToDatasetCenter=false&startDataset=S1_asc_124_dispS1_20220105-20260327_N1928W15535_N1940W15535_N1940W15520_N1928W15520) | pending: `HawaiiKilaueaRerun1SAFESenA124` |
-
-## DISP-S1, SAFE, SAFE-Rerun1
-
-| Area | DISP-S1 | SAFE | SAFE-Rerun1 |
-|---|---|---|---|
-| Colima (A49) | ![](images/insarmaps/colima_disp.jpg)<br>[insarmaps](http://149.165.153.50/start/19.5354/-103.6193/11.9?flyToDatasetCenter=false&startDataset=S1_asc_049_dispS1_20220112-20260328_N1946W10367_N1961W10367_N1961W10357_N1946W10357) | ![](images/insarmaps/colima_safe.jpg)<br>[insarmaps](http://149.165.153.50/start/19.5354/-103.6195/11.9?flyToDatasetCenter=false&startDataset=S1_asc_049_dolphin_13-25_3-6_20220112-20260328_N1946W10367_N1962W10367_N1962W10357_N1946W10357) | pending: `ColimaRerun1SAFESenA49` |
-| Puna (A124) | ![](images/insarmaps/hawaiipuna_disp.jpg)<br>[insarmaps](http://149.165.153.50/start/19.4799/-154.8748/13.2?flyToDatasetCenter=false&startDataset=S1_asc_124_dispS1_20220105-20260327_N1945W15491_N1951W15491_N1951W15483_N1945W15483) | ![](images/insarmaps/hawaiipuna_safe.jpg)<br>[insarmaps](http://149.165.153.50/start/19.4800/-154.8750/13.2?flyToDatasetCenter=false&startDataset=S1_asc_124_dolphin_13-25_1-4_20220105-20260327_N1945W15492_N1951W15492_N1951W15483_N1945W15483) | pending: `HawaiiPunaRerun1SAFESenA124` |
-| Popocatépetl (D143) | ![](images/insarmaps/popo_disp.jpg)<br>[insarmaps](http://149.165.153.50/start/19.0195/-98.6330/13.1?flyToDatasetCenter=false&startDataset=S1_desc_143_dispS1_20220106-20260328_N1899W09869_N1905W09869_N1905W09858_N1899W09858) | ![](images/insarmaps/popo_safe.jpg)<br>[insarmaps](http://149.165.153.50/start/19.0195/-98.6330/13.1?flyToDatasetCenter=false&startDataset=S1_desc_143_dolphin_13-25_3-6_20220106-20260328_N1898W09869_N1905W09869_N1905W09858_N1898W09858) | pending: `PopoRerun1SAFEDispS1DownloadedSenD143` |
-| Kīlauea (A124) | ![](images/insarmaps/hawaiikilauea_disp.jpg)<br>[insarmaps](http://149.165.153.50/start/19.3399/-155.2774/12.2?flyToDatasetCenter=false&startDataset=S1_asc_124_dispS1_20220105-20260327_N1928W15535_N1940W15535_N1940W15520_N1928W15520) | ![](images/insarmaps/hawaiikilauea_safe.jpg)<br>[insarmaps](http://149.165.153.50/start/19.3400/-155.2775/12.2?flyToDatasetCenter=false&startDataset=S1_asc_124_dolphin_13-25_1-4_20220105-20260327_N1928W15536_N1940W15536_N1940W15520_N1928W15520) | pending: `HawaiiKilaueaRerun1SAFESenA124` |
+| ColimaRerun1SAFESenA49 | download_safe | ASF returned `502 Bad Gateway` for a metadata file |
+| HawaiiPunaRerun1SAFESenA124 | dolphin_wrapped | `dolphin config`: `--phase-linking.ministack-size: expected 1 argument` |
+| PopoRerun1SAFEDispS1DownloadedSenD143 | dolphin_wrapped | same |
+| HawaiiKilaueaRerun1SAFESenA124 | dolphin_wrapped | same |
 
 ## MiaplPy and MintPy
 
 | Area | MiaplPy | MintPy |
 |---|---|---|
 | Colima (A49) | failed (ESD) | failed (ESD) |
-| Puna (A124) | ![](images/insarmaps/hawaiipuna_miaplpy.jpg)<br>[insarmaps](http://149.165.153.50/start/19.4797/-154.8757/12.7?flyToDatasetCenter=false&startDataset=S1_asc_124_miaplpy_7-24_20220105-20260327_N1944W15491_N1945W15482_N1952W15484_N1951W15493_Del4DS) | ![](images/insarmaps/hawaiipuna_mintpy.jpg)<br>[insarmaps](http://149.165.153.50/start/19.4891/-154.7820/10.2?flyToDatasetCenter=false&startDataset=S1_asc_124_mintpy_4-16_20220105-20260327_N1965W15517_N1965W15439_N1933W15439_N1933W15517) |
-| Popocatépetl (D143) | ![](images/insarmaps/popo_miaplpy.jpg)<br>[insarmaps](http://149.165.153.50/start/19.0195/-98.6335/12.4?flyToDatasetCenter=false&startDataset=S1_desc_143_miaplpy_7-24_20220106-20260328_N1905W09857_N1907W09868_N1899W09870_N1897W09858_Del4DS) | ![](images/insarmaps/popo_mintpy.jpg)<br>[insarmaps](http://149.165.153.50/start/19.0113/-98.6499/9.1?flyToDatasetCenter=false&startDataset=S1_desc_143_mintpy_4-16_20220106-20260328_N1930W09947_N1930W09783_N1872W09783_N1872W09947) |
-| Kīlauea (A124) | ![](images/insarmaps/hawaiikilauea_miaplpy.jpg)<br>[insarmaps](http://149.165.153.50/start/19.3396/-155.2795/11.7?flyToDatasetCenter=false&startDataset=S1_asc_124_miaplpy_7-24_20220105-20260327_N1925W15535_N1928W15519_N1943W15521_N1940W15537_Del4DS) | ![](images/insarmaps/hawaiikilauea_mintpy.jpg)<br>[insarmaps](http://149.165.153.50/start/19.2092/-155.5332/10.0?flyToDatasetCenter=false&startDataset=S1_asc_124_mintpy_4-16_20220105-20260327_N1946W15599_N1946W15507_N1896W15507_N1896W15599) |
+| Puna (A124) | [![](images/insarmaps/hawaiipuna_miaplpy.jpg)](http://149.165.153.50/start/19.4799/-154.8750/13.2?startDataset=S1_asc_124_miaplpy_7-24_20220105-20260327_N1944W15491_N1945W15482_N1952W15484_N1951W15493_Del4DS&flyToDatasetCenter=false&colorscale=velocity&autoColorScale=false&minScale=-4&maxScale=4) | [![](images/insarmaps/hawaiipuna_mintpy.jpg)](http://149.165.153.50/start/19.4799/-154.8750/13.2?startDataset=S1_asc_124_mintpy_4-16_20220105-20260327_N1965W15517_N1965W15439_N1933W15439_N1933W15517&flyToDatasetCenter=false&colorscale=velocity&autoColorScale=false&minScale=-4&maxScale=4) |
+| Popocatépetl (D143) | [![](images/insarmaps/popo_miaplpy.jpg)](http://149.165.153.50/start/19.0195/-98.6330/13.1?startDataset=S1_desc_143_miaplpy_7-24_20220106-20260328_N1905W09857_N1907W09868_N1899W09870_N1897W09858_Del4DS&flyToDatasetCenter=false&colorscale=velocity&autoColorScale=false&minScale=-2.5&maxScale=2.5) | [![](images/insarmaps/popo_mintpy.jpg)](http://149.165.153.50/start/19.0195/-98.6330/13.1?startDataset=S1_desc_143_mintpy_4-16_20220106-20260328_N1930W09947_N1930W09783_N1872W09783_N1872W09947&flyToDatasetCenter=false&colorscale=velocity&autoColorScale=false&minScale=-2.5&maxScale=2.5) |
+| Kīlauea (A124) | [![](images/insarmaps/hawaiikilauea_miaplpy.jpg)](http://149.165.153.50/start/19.3400/-155.2775/12.2?startDataset=S1_asc_124_miaplpy_7-24_20220105-20260327_N1925W15535_N1928W15519_N1943W15521_N1940W15537_Del4DS&flyToDatasetCenter=false&colorscale=velocity&autoColorScale=false&minScale=-25&maxScale=25) | [![](images/insarmaps/hawaiikilauea_mintpy.jpg)](http://149.165.153.50/start/19.3400/-155.2775/12.2?startDataset=S1_asc_124_mintpy_4-16_20220105-20260327_N1946W15599_N1946W15507_N1896W15507_N1896W15599&flyToDatasetCenter=false&colorscale=velocity&autoColorScale=false&minScale=-25&maxScale=25) |
 
 ## Detailed conclusions
 
 **Kīlauea.** All three methods show the same uplift pattern north-west of the caldera, up to about 25 cm/yr in DISP-S1 and SAFE and 23 cm/yr in MiaplPy. SAFE (1×4 strides) leaves holes in the fastest-moving, least coherent part, where DISP-S1 (interpolation of low-coherence pixels, 3×6 strides) is continuous. MiaplPy covers the area with a dense DS field plus sparse points in the low-coherence north-east.
 
-**Puna.** SAFE and DISP-S1 both show subsidence along the 2018 eruptive fissure zone and on the north-east lava flow. The signal is clearer in DISP-S1 (scale ±3.2 cm/yr vs ±4.5 cm/yr in SAFE). SAFE, at 10×20 m, keeps more small patches in the vegetated west. MiaplPy shows the same fissure-zone subsidence but weaker; its colour scale is stretched by a fast-moving patch at the coast.
+**Puna.** SAFE and DISP-S1 both show subsidence along the 2018 eruptive fissure zone and on the north-east lava flow. On the common ±4 cm/yr scale their rates are similar. SAFE, at 10×20 m, keeps more small patches in the vegetated west. MiaplPy shows the same fissure-zone subsidence but weaker.
 
-**Popocatépetl.** SAFE and DISP-S1 agree: two subsidence areas west and south-west of the crater and a small uplift patch to the north-east, with similar rates (scales ±2.5 and ±2.4 cm/yr). DISP-S1 masks more of the outer flanks and is noisier in the south. MiaplPy has much sparser coverage and does not resolve the two subsidence areas.
+**Popocatépetl.** SAFE and DISP-S1 agree: two subsidence areas west and south-west of the crater and a small uplift patch to the north-east, with similar rates on the common ±2.5 cm/yr scale. DISP-S1 masks more of the outer flanks and is noisier in the south. MiaplPy has much sparser coverage and does not resolve the two subsidence areas.
 
 **Colima.** This is where SAFE and DISP-S1 differ most. DISP-S1 shows subsidence lobes on the summit of Volcán de Colima (down to about -3 cm/yr) and positive LOS rates on the lower southern flanks. SAFE shows only a faint trace of the summit subsidence and a positive patch on the east flank of Nevado de Colima. Colima's DISP-S1 frame uses a larger phase-linking window (8×16), a wider network (bandwidth 4) and aggressive interpolation before unwrapping (cor threshold 0.001), so these settings are the first suspects. The elevation-correlated flank signals in both are likely tropospheric, as no correction was applied.
 
@@ -135,7 +128,7 @@ minsarIsce3App.bash 19.28:19.4,-155.355:-155.200 HawaiiKilaueaRerun1 --flight-di
 
 **MiaplPy.** It agrees in pattern at Kīlauea and Puna but gives lower rates and sparser coverage at Popocatépetl. The Colima run failed in ISCE2 topsStack: ESD found no points above the 0.85 coherence threshold for the 4-month pair 20250905_20260115. A rerun needs `topsStack.esdCoherenceThreshold` lowered (e.g. 0.7) or `topsStack.coregistration geometry`.
 
-**SAFE-Rerun1.** Pending. It will show whether the DISP-S1 settings alone bring SAFE to DISP-S1, in particular at Colima.
+**SAFE-Rerun1.** No results. The Colima download stopped on a transient ASF error and only needs a restart. In the three other reruns the ministack size of 100 did not reach `dolphin config`, which then stopped; the passthrough of `--phase-linking.ministack-size` needs a fix before these reruns can work. They are still needed to show whether the DISP-S1 settings alone bring SAFE to DISP-S1, in particular at Colima.
 
 **Open questions.**
 - Does SAFE-Rerun1 reproduce the DISP-S1 Colima summit signal? If not, the difference lies in the inputs (COMPASS vs our CSLCs) or the reference point.
