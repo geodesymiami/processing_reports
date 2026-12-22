@@ -1,6 +1,6 @@
 # NISAR GSLC coverage
 
-Interactive maps of NISAR GSLC frames per region, colored by the number of acquisition dates since 2025-09-01. Updated 2026-12-21. Hover a frame for track, frame, direction, mode, dates and span; "Draw a box" gives an AOI as S:N,W:E; an AOI pasted into the AOI field is drawn; the lower left corner shows the lat/lon under the mouse; click a frame to copy its info or select it for "Create minsar command".
+Interactive maps of NISAR GSLC frames per region, colored by the number of acquisition dates since 2025-09-01. Updated 2026-12-21. Hover a frame for track, frame, direction, mode, dates and span; "Draw/plot a box" gives an AOI as S:N,W:E or plots a pasted one; the lower left corner shows the lat/lon under the mouse; click a frame to copy its info, select it and "Create minsar command"; the layer button switches the background map.
 
 | Region | Frames | Frames with 20+ dates |
 |---|---|---|
