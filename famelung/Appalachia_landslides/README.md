@@ -50,7 +50,7 @@ MintPy on the NISAR GUNW interferograms of 2 frames each of ascending tracks 47 
 
 The last GSLC date of A119 (20261219) and D127 (20261220) has no GUNW yet.
 
-Line-of-sight velocity, color scale -20 to +20 cm/yr for all runs. The images are arranged as on a map: north on top, west on the left. The reference is moved to a central pixel at the median velocity of each run, except for D127 F70, which keeps the MintPy reference (36.057 N, 83.890 W) because its centre is noisy. Made by `scripts/make_images_frames.bash`. **Not final:** the images of A119 F19, D26 F70 and D26 F71 were taken before insarmaps showed the datasets and are empty; their links work.
+Line-of-sight velocity, color scale -20 to +20 cm/yr for all runs. The images are arranged as on a map: north on top, west on the left. The reference is moved to a central pixel at the median velocity of each run, except for D127 F70, which keeps the MintPy reference (36.057 N, 83.890 W) because its centre is noisy. Made by `scripts/make_images_frames.bash`.
 
 ### Ascending (A47, A119)
 
