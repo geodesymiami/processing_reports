@@ -2,7 +2,7 @@
 
 ## Summary
 
-Two areas near Hot Springs (Tennessee–North Carolina border) were processed at 5 m pixels (`--resolution vvfine`) as `--stack` children of the whole-frame run of NISAR ascending track 47, frame 20, with the ionosphere correction of that frame. Two possible slides stand out, Del Rio (TN) and Jones Meadow (NC); elsewhere the velocities of ±10 cm/yr over 10 months follow slope direction rather than landslide shapes.
+Two areas near Hot Springs (Tennessee–North Carolina border) were processed at 5 m pixels (`--resolution vvfine`) as `--stack` children of the whole-frame run of NISAR ascending track 47, frame 20, with the ionosphere correction of that frame. Two possible slides stand out, Del Rio (TN) and Jones Meadow (NC); elsewhere the velocities of ±10 cm/yr over 10 months follow slope direction rather than landslide shapes. MintPy runs on the NISAR GUNWs of 8 whole frames (tracks A47, A119, D127, D26) have 11 to 29 dates; only A47 frame 20 is clean, the others show frame-wide signals of 10 to 50 cm/yr.
 
 ## Conclusion
 
@@ -33,6 +33,38 @@ Same color scale, satellite background and contours; each run keeps its own refe
 
 [![](images/insarmaps/frame_a47.jpg)](http://149.165.153.50/start/36.6204/-84.3444/7.0?flyToDatasetCenter=false&startDataset=NISAR_asc_047_dolphin_15_25-25_20-20_20251219-20261015_N3510W08623_N3814W08623_N3814W08246_N3510W08246&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=36.62583&refPointLon=-84.34382)
 
+## Whole-frame MintPy runs (GUNW), 8 frames
+
+MintPy on the NISAR GUNW interferograms of 2 frames each of ascending tracks 47 and 119 and descending tracks 127 and 26 (frames 20 and 70 north, 19 and 71 south), with ERA5 troposphere correction, ramp removal and DEM error correction (`--stop mintpy`). Where the ASF has no GUNW connecting two parts of the series, the run uses the longest connected period (`missing_GUNW_pairs.txt`).
+
+| Track | Frame | GSLC dates at ASF | Dates in MintPy | Period used | Missing connection (no GUNW) |
+|---|---|---|---|---|---|
+| A47 | 20 | 32 (20251101-20261214) | **29** | 20251219-20261214 | none (`--start-date 20251214`) |
+| A47 | 19 | 16 (20251219-20261214) | **15** | 20260617-20261214 | none (`--start-date 20260617`) |
+| A119 | 20 | 19 (20251106-20261219) | **13** | 20260622-20261207 | none (`--start-date 20260622`) |
+| A119 | 19 | 19 (20251106-20261219) | **13** | 20260622-20261207 | none (`--start-date 20260617`) |
+| D127 | 70 | 30 (20251026-20261220) | **29** | 20251026-20261208 | none |
+| D127 | 71 | 19 (20251026-20261220) | **13** | 20260623-20261208 | 20260118-20260623 (156 days) |
+| D26 | 70 | 14 (20251112-20261213) | **11** | 20260628-20261213 | 20251230-20260628 (180 days) |
+| D26 | 71 | 14 (20251112-20261213) | **11** | 20260628-20261213 | 20251230-20260628 (180 days) |
+
+The last GSLC date of A119 (20261219) and D127 (20261220) has no GUNW yet.
+
+Line-of-sight velocity, color scale -20 to +20 cm/yr for all runs. The reference is moved to a central pixel at the median velocity of each run, except for D127 F70, which keeps the MintPy reference (36.057 N, 83.890 W) because its centre is noisy. Made by `scripts/make_images_frames.bash`. **Not final:** the images of A119 F19, D26 F70 and D26 F71 were taken before insarmaps showed the datasets and are empty; their links work.
+
+| North (F20, F70) | South (F19, F71) |
+|---|---|
+| **A47 F20**<br>[![](images/insarmaps/frame_AppalachiaF20NisarA47.jpg)](http://149.165.153.50/start/36.6129/-84.3413/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_047_mintpy_2-2_20251219-20261214&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=36.53651&refPointLon=-84.29662) | **A47 F19**<br>[![](images/insarmaps/frame_AppalachiaF19NisarA47.jpg)](http://149.165.153.50/start/34.6413/-83.5867/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_047_mintpy_2-2_20260617-20261214&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.90381&refPointLon=-83.92525) |
+| **A119 F20**<br>[![](images/insarmaps/frame_AppalachiaF20NisarA119.jpg)](http://149.165.153.50/start/36.6181/-82.2414/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_119_mintpy_2-2_20260622-20261207&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=36.46458&refPointLon=-81.99188) | **A119 F19**<br>[![](images/insarmaps/frame_AppalachiaF19NisarA119.jpg)](http://149.165.153.50/start/34.6294/-81.4616/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_119_mintpy_2-2_20260622-20261207_F19&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.73757&refPointLon=-81.34204) |
+| **D127 F70**<br>[![](images/insarmaps/frame_AppalachiaF70NisarD127.jpg)](http://149.165.153.50/start/36.6653/-83.6825/7.6?flyToDatasetCenter=false&startDataset=NISAR_desc_127_mintpy_2-2_20251026-20261208&colorscale=velocity&minScale=-20&maxScale=20&background=satellite) | **D127 F71**<br>[![](images/insarmaps/frame_AppalachiaF71NisarD127.jpg)](http://149.165.153.50/start/34.6999/-84.2985/7.6?flyToDatasetCenter=false&startDataset=NISAR_desc_127_mintpy_2-2_20260623-20261208&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.86940&refPointLon=-83.98768) |
+| **D26 F70**<br>[![](images/insarmaps/frame_AppalachiaF70NisarD26.jpg)](http://149.165.153.50/start/36.6574/-81.5339/7.6?flyToDatasetCenter=false&startDataset=NISAR_desc_026_mintpy_2-2_20260628-20261213_F70&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=36.76989&refPointLon=-81.72181) | **D26 F71**<br>[![](images/insarmaps/frame_AppalachiaF71NisarD26.jpg)](http://149.165.153.50/start/34.6912/-82.3063/7.6?flyToDatasetCenter=false&startDataset=NISAR_desc_026_mintpy_2-2_20260628-20261213_F71&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.94867&refPointLon=-82.19544) |
+
+Velocity of each run relative to its central reference pixel, 2nd and 98th percentile (cm/yr): A47 F20 -5.4 to 4.1, A47 F19 -15.4 to 4.7, A119 F20 -13.1 to 17.1, A119 F19 -5.3 to 15.1, D127 F70 -54.3 to 7.7, D127 F71 -4.3 to 38.0, D26 F70 -13.7 to 40.0, D26 F71 -20.5 to 16.7.
+
+- **A47 F20** (29 dates, 12 months) is the only run within about ±5 cm/yr over the whole frame.
+- **A47 F19, A119 F20, D127 F71**: frame-wide patterns of 10 to 40 cm/yr (bands, ramps, patches tens of km across), too large and smooth for deformation; with 13-15 dates over 6 months, residual atmosphere or ionosphere maps directly into velocity.
+- **D127 F70** (29 dates): below -20 cm/yr over most of the frame, with noisy points in the centre and south-west, also with the MintPy reference; the cause (unwrapping errors, ionosphere or a bad date) is not checked yet.
+
 ## Runs
 
 | Area | AOI | Project | Pixels | Valid | Run time (wrapped, unwrap, timeseries, he5) |
@@ -57,6 +89,20 @@ minsarIsce3App.bash 35.89:35.98,-83.166:-82.91 HotSpringsWest --flight-dir asc -
 minsarIsce3App.bash 35.89:35.98,-83.166:-82.91 HotSpringsWest --flight-dir asc --platform NISAR --stack AppalachiaF20NisarA47 --resolution vvfine --start dolphin_2_he5 --start-date 20251214 --end-date 20261016
 minsarIsce3App.bash 35.89:36.1,-82.99:-82.64 HotSpringsEast --flight-dir asc --platform NISAR --stack AppalachiaF20NisarA47 --resolution vvfine --start dolphin_wrapped
 minsarIsce3App.bash 35.89:36.1,-82.99:-82.64 HotSpringsEast --flight-dir asc --platform NISAR --stack AppalachiaF20NisarA47 --resolution vvfine --start dolphin_2_he5 --start-date 20251214 --end-date 20261016
+```
+
+The 8 whole-frame runs differ in track, frame and start date; F20 A119 and F71 D127 were restarted from their templates.
+
+```
+minsarIsce3App.bash AppalachiaF20 --flight-dir asc --platform NISAR --asf.relativeOrbit 47 --asf.frame 20 --whole-frame --start-date 20251214 --end-date auto --stop mintpy
+minsarIsce3App.bash AppalachiaF19 --flight-dir asc --platform NISAR --asf.relativeOrbit 47 --asf.frame 19 --whole-frame --start-date 20260617 --end-date auto --stop mintpy
+minsarIsce3App.bash $SCRATCHDIR/TEMPLATES/AppalachiaF20NisarA119.template --whole-frame --start-date 20260622 --end-date 20261207 --stop mintpy
+minsarIsce3App.bash AppalachiaF19 --flight-dir asc --platform NISAR --asf.relativeOrbit 119 --asf.frame 19 --whole-frame --start-date 20260617 --end-date auto --stop mintpy
+minsarIsce3App.bash Appalachia --flight-dir desc --platform NISAR --asf.relativeOrbit 127 --asf.frame 70 --whole-frame --start-date 20251001 --end-date auto --stop mintpy
+minsarIsce3App.bash Appalachia --flight-dir desc --platform NISAR --asf.relativeOrbit 127 --asf.frame 71 --whole-frame --start-date 20251001 --end-date auto --stop mintpy
+minsarIsce3App.bash $SCRATCHDIR/TEMPLATES/AppalachiaF71NisarD127.template --dostep mintpy
+minsarIsce3App.bash Appalachia --flight-dir desc --platform NISAR --asf.relativeOrbit 26 --asf.frame 70 --whole-frame --start-date 20251001 --end-date auto --stop mintpy
+minsarIsce3App.bash Appalachia --flight-dir desc --platform NISAR --asf.relativeOrbit 26 --asf.frame 71 --whole-frame --start-date 20251001 --end-date auto --stop mintpy
 ```
 
 ## Velocity statistics
