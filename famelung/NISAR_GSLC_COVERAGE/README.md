@@ -1,13 +1,13 @@
 # NISAR GSLC coverage
 
-Interactive maps of NISAR GSLC frames per region, colored by the number of acquisition dates since 2025-09-01. Updated 2026-12-21. Hover a frame for track, frame, direction, mode, dates and span; "Draw a box" gives an AOI as S:N,W:E; an AOI pasted into the AOI field is drawn; the lower left corner shows the lat/lon under the mouse.
+Interactive maps of NISAR GSLC frames per region, colored by the number of acquisition dates since 2025-09-01. Updated 2026-12-21. Hover a frame for track, frame, direction, mode, dates and span; "Draw a box" gives an AOI as S:N,W:E; an AOI pasted into the AOI field is drawn; the lower left corner shows the lat/lon under the mouse; click a frame to copy its info or select it for "Create minsar command".
 
 | Region | Frames | Frames with 20+ dates |
 |---|---|---|
 | [alaska](https://geodesymiami.github.io/processing_reports/famelung/NISAR_GSLC_COVERAGE/nisar_gslc_alaska.html) | 307 | 68 |
 | [centralamerica](https://geodesymiami.github.io/processing_reports/famelung/NISAR_GSLC_COVERAGE/nisar_gslc_centralamerica.html) | 97 | 5 |
 | [conus](https://geodesymiami.github.io/processing_reports/famelung/NISAR_GSLC_COVERAGE/nisar_gslc_conus.html) | 827 | 416 |
-| [europe](https://geodesymiami.github.io/processing_reports/famelung/NISAR_GSLC_COVERAGE/nisar_gslc_europe.html) | 1083 | 170 |
+| [europe](https://geodesymiami.github.io/processing_reports/famelung/NISAR_GSLC_COVERAGE/nisar_gslc_europe.html) | 1083 | 176 |
 | [galapagos](https://geodesymiami.github.io/processing_reports/famelung/NISAR_GSLC_COVERAGE/nisar_gslc_galapagos.html) | 7 | 0 |
 | [hawaii](https://geodesymiami.github.io/processing_reports/famelung/NISAR_GSLC_COVERAGE/nisar_gslc_hawaii.html) | 29 | 7 |
 | [northernandes](https://geodesymiami.github.io/processing_reports/famelung/NISAR_GSLC_COVERAGE/nisar_gslc_northernandes.html) | 82 | 20 |
