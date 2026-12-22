@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>NISAR GSLC time series — galapagos (asc + desc), 2026-06-21 to 2026-12-15, colored from 20 dates (as of 2026-12-21)</title>
+<title>NISAR GSLC time series — galapagos (asc + desc), 2026-06-21 to 2026-12-18, colored from 20 dates (as of 2026-12-22)</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -56,7 +56,7 @@
 </style>
 </head>
 <body>
-<div id="hdr">NISAR GSLC time series — galapagos (asc + desc), 2026-06-21 to 2026-12-15, colored from 20 dates (as of 2026-12-21)</div>
+<div id="hdr">NISAR GSLC time series — galapagos (asc + desc), 2026-06-21 to 2026-12-18, colored from 20 dates (as of 2026-12-22)</div>
 <div id="map"></div>
 <div id="cmdwin">
   <b>minsarIsce3App.bash command</b>
@@ -69,7 +69,7 @@
   <div style="margin-top:10px"><button id="cmdclearsel">Clear selection</button><button id="cmdclose">Close</button></div>
 </div>
 <script>
-const data = {"type": "FeatureCollection", "features": [{"id": "0", "type": "Feature", "properties": {"track": 62, "frame": 1, "direction": "ASCENDING", "mode": "['20+5']", "n_dates": 5, "n_validated": 0, "first": "2026-10-28", "last": "2026-12-15"}, "geometry": {"type": "Polygon", "coordinates": [[[-89.55474, -1.08296], [-89.56482750974428, -1.0366365912268125], [-89.56498, -1.03667], [-89.68155, -0.50143], [-89.6813835076658, -0.5013933772366544], [-89.68425, -0.48823], [-89.68422243287252, -0.4882239357737407], [-89.68509, -0.48424], [-89.68477789286617, -0.48417133668853357], [-89.69194, -0.45129], [-87.51427, 0.02789], [-87.5119089731278, 0.017100816080831183], [-87.51164, 0.01716], [-87.38108, -0.57945], [-87.38170204882313, -0.5795862669600702], [-87.37685, -0.60176], [-87.3768516803907, -0.6017603680503959], [-87.37597, -0.60579], [-89.55474, -1.08296]]]}}, {"id": "1", "type": "Feature", "properties": {"track": 26, "frame": 89, "direction": "DESCENDING", "mode": "['20+5']", "n_dates": 14, "n_validated": 0, "first": "2026-06-28", "last": "2026-12-13"}, "geometry": {"type": "Polygon", "coordinates": [[[-93.16761494258667, -1.138774188899283], [-93.16768, -1.13876], [-93.16318662615045, -1.1182063455635627], [-93.16372, -1.11809], [-92.86368, 0.25422], [-92.86306748347727, 0.2540850113291965], [-92.86074, 0.26473], [-90.67539, -0.21691], [-90.67996086928692, -0.2378753623934289], [-90.67876, -0.23814], [-90.68351063588013, -0.2598701988318705], [-90.68333, -0.25991], [-90.6855422533713, -0.2700096744516724], [-90.68545, -0.27003], [-90.78157648357329, -0.708439700422574], [-90.97775, -1.60577], [-90.97805385131178, -1.6057037206770004], [-90.98027, -1.61583], [-90.98033059815467, -1.6158167836566317], [-90.98287, -1.62741], [-93.17015, -1.15037], [-93.16761494258667, -1.138774188899283]]]}}, {"id": "2", "type": "Feature", "properties": {"track": 26, "frame": 88, "direction": "DESCENDING", "mode": "['20+5']", "n_dates": 14, "n_validated": 0, "first": "2026-06-28", "last": "2026-12-13"}, "geometry": {"type": "Polygon", "coordinates": [[[-90.70875, -0.3668], [-90.70881376053923, -0.36678596269015057], [-90.71136, -0.37838], [-90.71140384398471, -0.37837034763722344], [-90.71362, -0.38846], [-90.71412767645181, -0.38834824407779117], [-90.71695, -0.40116], [-92.90282, 0.07995], [-92.45582, 2.10848], [-90.27154, 1.62075], [-90.43204315910957, 0.892156249443775], [-90.43188, 0.89212], [-90.69113699621151, -0.2881646758847908], [-90.70158, -0.33578], [-90.70159526503187, -0.33577663855241785], [-90.7062, -0.35674], [-90.70652485253999, -0.35666847234417437], [-90.70875, -0.3668]]]}}, {"id": "3", "type": "Feature", "properties": {"track": 163, "frame": 2, "direction": "ASCENDING", "mode": "['20+5']", "n_dates": 14, "n_validated": 0, "first": "2026-06-25", "last": "2026-12-10"}, "geometry": {"type": "Polygon", "coordinates": [[[-89.59609548832937, 0.04720272711997586], [-89.59238, 0.03029], [-89.59285759650372, 0.030184913404428717], [-89.58549, -0.00335], [-91.76754, -0.4834], [-91.77856355734578, -0.4331175780299895], [-91.77862, -0.43313], [-91.7844048771464, -0.4067478659242071], [-91.78446, -0.40676], [-91.79326376946112, -0.3666085276731489], [-91.79377, -0.36672], [-91.94237045303663, 0.3109394138396637], [-92.29604, 1.91394], [-90.11131, 2.40283], [-89.59808, 0.07601], [-89.60113163100267, 0.07533826654406617], [-89.60082, 0.07392], [-89.60110766315286, 0.07385667732578723], [-89.59529, 0.04738], [-89.59609548832937, 0.04720272711997586]]]}}, {"id": "4", "type": "Feature", "properties": {"track": 163, "frame": 1, "direction": "ASCENDING", "mode": "['20+5']", "n_dates": 14, "n_validated": 0, "first": "2026-06-25", "last": "2026-12-10"}, "geometry": {"type": "Polygon", "coordinates": [[[-89.24993156048816, -1.5372604171036617], [-89.2457, -1.55663], [-91.43228, -2.0321], [-91.81976, -0.24781], [-89.63674, 0.23332], [-89.63534534598405, 0.2269360982102776], [-89.63442, 0.22714], [-89.62731630228342, 0.19462224533701078], [-89.62424, 0.1953], [-89.29823, -1.29632], [-89.30144528368517, -1.2970205189439197], [-89.24901, -1.53706], [-89.24993156048816, -1.5372604171036617]]]}}, {"id": "5", "type": "Feature", "properties": {"track": 98, "frame": 89, "direction": "DESCENDING", "mode": "['20+5']", "n_dates": 14, "n_validated": 0, "first": "2026-06-21", "last": "2026-12-06"}, "geometry": {"type": "Polygon", "coordinates": [[[-88.99659, -2.06988], [-88.99702691289629, -2.0697850447164114], [-88.99868, -2.0774], [-91.18687, -1.60185], [-91.18137085581989, -1.5766706826386747], [-91.18142, -1.57666], [-90.79049, 0.21331], [-90.79044268314148, 0.2132995750921029], [-90.78291, 0.24779], [-90.78268835020269, 0.24774115564917695], [-90.78102, 0.25538], [-90.77986022808761, 0.2551244116881342], [-90.77542, 0.27544], [-88.5937, -0.20548], [-88.59654389614819, -0.21856387768946905], [-88.59638, -0.2186], [-88.59792852744037, -0.22572551580471367], [-88.59632, -0.22608], [-88.59965825988523, -0.2414573292437137], [-88.59951, -0.24149], [-88.60671963003459, -0.2746948292990144], [-88.60656, -0.27473], [-88.99391, -2.05905], [-88.99406757406948, -2.059015746207557], [-88.9948, -2.06239], [-88.99495660848902, -2.062355960556752], [-88.99659, -2.06988]]]}}, {"id": "6", "type": "Feature", "properties": {"track": 98, "frame": 88, "direction": "DESCENDING", "mode": "['20+5']", "n_dates": 14, "n_validated": 0, "first": "2026-06-21", "last": "2026-12-06"}, "geometry": {"type": "Polygon", "coordinates": [[[-88.64206, -0.4258], [-90.82436, 0.05443], [-90.81790624404856, 0.08382710919882785], [-90.81851, 0.08396], [-90.81631632583846, 0.09394654978010201], [-90.81665, 0.09402], [-90.80907572749976, 0.12849905930170832], [-90.80908, 0.1285], [-90.68097934365404, 0.7116102181376786], [-90.63316, 0.92929], [-90.63304223535712, 0.9292639196494378], [-90.62608, 0.96095], [-88.44212, 0.47716], [-88.4432003072994, 0.4722332282632231], [-88.44296, 0.47218], [-88.45024067738673, 0.43897222976527667], [-88.45005, 0.43893], [-88.63255, -0.39364], [-88.6327388469159, -0.3935984281303838], [-88.63348, -0.39698], [-88.63548332089863, -0.3965390554120609], [-88.63773, -0.4068], [-88.6378921505463, -0.4067643086146463], [-88.64206, -0.4258]]]}}]};
+const data = {"type": "FeatureCollection", "features": [{"id": "0", "type": "Feature", "properties": {"track": 62, "frame": 1, "direction": "ASCENDING", "mode": "['20+5']", "n_gslc": 5, "n_rslc": 5, "n_gunw": 4, "n_validated": 0, "first": "2026-10-28", "last": "2026-12-15"}, "geometry": {"type": "Polygon", "coordinates": [[[-89.55474, -1.08296], [-89.56482750974428, -1.0366365912268125], [-89.56498, -1.03667], [-89.68155, -0.50143], [-89.6813835076658, -0.5013933772366544], [-89.68425, -0.48823], [-89.68422243287252, -0.4882239357737407], [-89.68509, -0.48424], [-89.68477789286617, -0.48417133668853357], [-89.69194, -0.45129], [-87.51427, 0.02789], [-87.5119089731278, 0.017100816080831183], [-87.51164, 0.01716], [-87.38108, -0.57945], [-87.38170204882313, -0.5795862669600702], [-87.37685, -0.60176], [-87.3768516803907, -0.6017603680503959], [-87.37597, -0.60579], [-89.55474, -1.08296]]]}}, {"id": "1", "type": "Feature", "properties": {"track": 26, "frame": 89, "direction": "DESCENDING", "mode": "['20+5']", "n_gslc": 14, "n_rslc": 14, "n_gunw": 12, "n_validated": 0, "first": "2026-06-28", "last": "2026-12-13"}, "geometry": {"type": "Polygon", "coordinates": [[[-93.16761494258667, -1.138774188899283], [-93.16768, -1.13876], [-93.16318662615045, -1.1182063455635627], [-93.16372, -1.11809], [-92.86368, 0.25422], [-92.86306748347727, 0.2540850113291965], [-92.86074, 0.26473], [-90.67539, -0.21691], [-90.67996086928692, -0.2378753623934289], [-90.67876, -0.23814], [-90.68351063588013, -0.2598701988318705], [-90.68333, -0.25991], [-90.6855422533713, -0.2700096744516724], [-90.68545, -0.27003], [-90.78157648357329, -0.708439700422574], [-90.97775, -1.60577], [-90.97805385131178, -1.6057037206770004], [-90.98027, -1.61583], [-90.98033059815467, -1.6158167836566317], [-90.98287, -1.62741], [-93.17015, -1.15037], [-93.16761494258667, -1.138774188899283]]]}}, {"id": "2", "type": "Feature", "properties": {"track": 26, "frame": 88, "direction": "DESCENDING", "mode": "['20+5']", "n_gslc": 14, "n_rslc": 14, "n_gunw": 11, "n_validated": 0, "first": "2026-06-28", "last": "2026-12-13"}, "geometry": {"type": "Polygon", "coordinates": [[[-90.70875, -0.3668], [-90.70881376053923, -0.36678596269015057], [-90.71136, -0.37838], [-90.71140384398471, -0.37837034763722344], [-90.71362, -0.38846], [-90.71412767645181, -0.38834824407779117], [-90.71695, -0.40116], [-92.90282, 0.07995], [-92.45582, 2.10848], [-90.27154, 1.62075], [-90.43204315910957, 0.892156249443775], [-90.43188, 0.89212], [-90.69113699621151, -0.2881646758847908], [-90.70158, -0.33578], [-90.70159526503187, -0.33577663855241785], [-90.7062, -0.35674], [-90.70652485253999, -0.35666847234417437], [-90.70875, -0.3668]]]}}, {"id": "3", "type": "Feature", "properties": {"track": 163, "frame": 2, "direction": "ASCENDING", "mode": "['20+5']", "n_gslc": 14, "n_rslc": 14, "n_gunw": 13, "n_validated": 0, "first": "2026-06-25", "last": "2026-12-10"}, "geometry": {"type": "Polygon", "coordinates": [[[-89.59609548832937, 0.04720272711997586], [-89.59238, 0.03029], [-89.59285759650372, 0.030184913404428717], [-89.58549, -0.00335], [-91.76754, -0.4834], [-91.77856355734578, -0.4331175780299895], [-91.77862, -0.43313], [-91.7844048771464, -0.4067478659242071], [-91.78446, -0.40676], [-91.79326376946112, -0.3666085276731489], [-91.79377, -0.36672], [-91.94237045303663, 0.3109394138396637], [-92.29604, 1.91394], [-90.11131, 2.40283], [-89.59808, 0.07601], [-89.60113163100267, 0.07533826654406617], [-89.60082, 0.07392], [-89.60110766315286, 0.07385667732578723], [-89.59529, 0.04738], [-89.59609548832937, 0.04720272711997586]]]}}, {"id": "4", "type": "Feature", "properties": {"track": 163, "frame": 1, "direction": "ASCENDING", "mode": "['20+5']", "n_gslc": 14, "n_rslc": 14, "n_gunw": 13, "n_validated": 0, "first": "2026-06-25", "last": "2026-12-10"}, "geometry": {"type": "Polygon", "coordinates": [[[-89.24993156048816, -1.5372604171036617], [-89.2457, -1.55663], [-91.43228, -2.0321], [-91.81976, -0.24781], [-89.63674, 0.23332], [-89.63534534598405, 0.2269360982102776], [-89.63442, 0.22714], [-89.62731630228342, 0.19462224533701078], [-89.62424, 0.1953], [-89.29823, -1.29632], [-89.30144528368517, -1.2970205189439197], [-89.24901, -1.53706], [-89.24993156048816, -1.5372604171036617]]]}}, {"id": "5", "type": "Feature", "properties": {"track": 98, "frame": 89, "direction": "DESCENDING", "mode": "['20+5']", "n_gslc": 14, "n_rslc": 15, "n_gunw": 12, "n_validated": 0, "first": "2026-06-21", "last": "2026-12-18"}, "geometry": {"type": "Polygon", "coordinates": [[[-88.99659, -2.06988], [-88.99702691289629, -2.0697850447164114], [-88.99868, -2.0774], [-91.18687, -1.60185], [-91.18137085581989, -1.5766706826386747], [-91.18142, -1.57666], [-90.79049, 0.21331], [-90.79044268314148, 0.2132995750921029], [-90.78291, 0.24779], [-90.78268835020269, 0.24774115564917695], [-90.78102, 0.25538], [-90.77986022808761, 0.2551244116881342], [-90.77542, 0.27544], [-88.5937, -0.20548], [-88.59654389614819, -0.21856387768946905], [-88.59638, -0.2186], [-88.59792852744037, -0.22572551580471367], [-88.59632, -0.22608], [-88.59965825988523, -0.2414573292437137], [-88.59951, -0.24149], [-88.60671963003459, -0.2746948292990144], [-88.60656, -0.27473], [-88.99391, -2.05905], [-88.99406757406948, -2.059015746207557], [-88.9948, -2.06239], [-88.99495660848902, -2.062355960556752], [-88.99659, -2.06988]]]}}, {"id": "6", "type": "Feature", "properties": {"track": 98, "frame": 88, "direction": "DESCENDING", "mode": "['20+5']", "n_gslc": 14, "n_rslc": 15, "n_gunw": 6, "n_validated": 0, "first": "2026-06-21", "last": "2026-12-18"}, "geometry": {"type": "Polygon", "coordinates": [[[-88.64206, -0.4258], [-90.82436, 0.05443], [-90.81790624404856, 0.08382710919882785], [-90.81851, 0.08396], [-90.81631632583846, 0.09394654978010201], [-90.81665, 0.09402], [-90.80907572749976, 0.12849905930170832], [-90.80908, 0.1285], [-90.68097934365404, 0.7116102181376786], [-90.63316, 0.92929], [-90.63304223535712, 0.9292639196494378], [-90.62608, 0.96095], [-88.44212, 0.47716], [-88.4432003072994, 0.4722332282632231], [-88.44296, 0.47218], [-88.45024067738673, 0.43897222976527667], [-88.45005, 0.43893], [-88.63255, -0.39364], [-88.6327388469159, -0.3935984281303838], [-88.63348, -0.39698], [-88.63548332089863, -0.3965390554120609], [-88.63773, -0.4068], [-88.6378921505463, -0.4067643086146463], [-88.64206, -0.4258]]]}}]};
 const map = L.map('map', { worldCopyJump: true });
 const basemaps = {};
 for (const [name, layers] of Object.entries({"Streets": [["https://tile.openstreetmap.org/{z}/{x}/{y}.png", "&copy; OpenStreetMap contributors", 19]], "Satellite": [["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", "Tiles &copy; Esri", 19]], "Satellite + labels": [["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", "Tiles &copy; Esri", 19], ["https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", "Tiles &copy; Esri", 19]], "Hillshade": [["https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}", "Tiles &copy; Esri", 16]], "Topographic": [["https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", "&copy; OpenStreetMap contributors, SRTM | &copy; OpenTopoMap (CC-BY-SA)", 17]], "Esri Topo": [["https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", "Tiles &copy; Esri", 19]], "Light": [["https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", "&copy; OpenStreetMap contributors &copy; CARTO", 19]], "Dark": [["https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", "&copy; OpenStreetMap contributors &copy; CARTO", 19]]})) {
@@ -81,8 +81,13 @@ L.control.layers(basemaps, null, { position: 'topright' }).addTo(map);
 
 let fillOpacity = 0.3;
 let dirFilter = 'ALL';
-let colorFrom = 14;
-const maxDates = 14;
+const countField = {"GSLC": "n_gslc", "RSLC": "n_rslc", "GUNW": "n_gunw"};
+const countLabel = {"GSLC": "GSLC dates", "RSLC": "RSLC dates", "GUNW": "GUNW pairs"};
+const ranges = {"GSLC": [5, 14, 14], "RSLC": [5, 15, 15], "GUNW": [4, 13, 13]};
+let colorBy = 'GSLC';
+let colorFrom = ranges[colorBy][2];
+let maxDates = ranges[colorBy][1];
+const count = p => p[countField[colorBy]];
 const cmapStops = ["#fde725", "#dfe318", "#bddf26", "#9bd93c", "#7ad151", "#5cc863", "#44bf70", "#2fb47c", "#22a884", "#1e9c89", "#21908d", "#25848e", "#2a788e", "#2f6c8e", "#355f8d", "#3b518b", "#414487", "#463480", "#482475", "#471365", "#440154"];
 const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 function colorFor(n) {
@@ -96,7 +101,7 @@ function colorFor(n) {
 const selected = new Map();  // frames for the minsar command
 const frameKey = p => `${p.track}-${p.frame}-${p.direction}`;
 function style(f) {
-  const s = { color: '#222', weight: 0.6, opacity: 0.8, fillColor: colorFor(f.properties.n_dates), fillOpacity: fillOpacity };
+  const s = { color: '#222', weight: 0.6, opacity: 0.8, fillColor: colorFor(count(f.properties)), fillOpacity: fillOpacity };
   return selected.has(frameKey(f.properties)) ? { ...s, color: '#d62728', weight: 3, opacity: 1 } : s;
 }
 function tip(p) {
@@ -105,16 +110,19 @@ function tip(p) {
      <tr><td>Frame</td><td><b>${p.frame}</b></td></tr>
      <tr><td>Direction</td><td>${p.direction}</td></tr>
      <tr><td>Mode</td><td>${p.mode}</td></tr>
-     <tr><td>Dates</td><td><b>${p.n_dates}</b></td></tr>
-     <tr><td>Validated dates</td><td>${p.n_validated}</td></tr>
+     <tr><td>GSLC dates</td><td><b>${p.n_gslc}</b></td></tr>
+     <tr><td>Validated GSLC dates</td><td>${p.n_validated}</td></tr>
+     <tr><td>RSLC dates</td><td><b>${p.n_rslc}</b></td></tr>
+     <tr><td>GUNW pairs</td><td><b>${p.n_gunw}</b></td></tr>
      <tr><td>Span</td><td>${p.first} &ndash; ${p.last}</td></tr>
    </table>`;
 }
 let layer = null;
 function draw() {
   if (layer) map.removeLayer(layer);
+  data.features.sort((a, b) => count(a.properties) - count(b.properties));  // dense frames drawn last = on top
   layer = L.geoJSON(data, {
-    filter: f => dirFilter === 'ALL' || f.properties.direction === dirFilter,
+    filter: f => count(f.properties) > 0 && (dirFilter === 'ALL' || f.properties.direction === dirFilter),
     style: style,
     onEachFeature: (f, l) => {
       l.bindTooltip(tip(f.properties), { sticky: true });
@@ -203,20 +211,32 @@ document.querySelectorAll('#cmdwin .cmdcopy').forEach(b => b.addEventListener('c
 const ctl = L.control({ position: 'topright' });
 ctl.onAdd = () => {
   const d = L.DomUtil.create('div', 'ctl');
-  d.innerHTML = `<div class="btns">
+  d.innerHTML = `<div class="btns dirbtns">
       <button data-dir="ALL" class="on">Both</button>
       <button data-dir="ASCENDING">Ascending</button>
       <button data-dir="DESCENDING">Descending</button>
     </div>
+    <div class="btns prodbtns">Color by&nbsp;
+      ${Object.keys(countField).map(k => `<button data-prod="${k}"${k === colorBy ? ' class="on"' : ''}>${k}</button>`).join('')}
+    </div>
     <label>Opacity <input id="op" type="range" min="0" max="100" value="${fillOpacity * 100}"></label><br>
-    <label>Color from <input id="cfrom" type="range" min="5" max="14" step="1" value="14"> <b id="cfromval">14</b> dates</label>`;
+    <label>Color from <input id="cfrom" type="range" step="1"> <b id="cfromval"></b> <span id="cfromunit"></span></label>`;
   L.DomEvent.disableClickPropagation(d);
   L.DomEvent.disableScrollPropagation(d);
-  d.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
-    d.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+  d.querySelectorAll('.dirbtns button').forEach(b => b.addEventListener('click', () => {
+    d.querySelectorAll('.dirbtns button').forEach(x => x.classList.remove('on'));
     b.classList.add('on');
     dirFilter = b.dataset.dir;
     draw();
+  }));
+  d.querySelectorAll('.prodbtns button').forEach(b => b.addEventListener('click', () => {
+    d.querySelectorAll('.prodbtns button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    colorBy = b.dataset.prod;
+    [, maxDates, colorFrom] = ranges[colorBy];
+    setColorSlider();
+    draw();
+    updateLegend();
   }));
   d.querySelector('#cfrom').addEventListener('input', e => {
     colorFrom = Number(e.target.value);
@@ -231,18 +251,29 @@ ctl.onAdd = () => {
   return d;
 };
 ctl.addTo(map);
+function setColorSlider() {
+  const s = document.getElementById('cfrom');
+  s.min = ranges[colorBy][0];
+  s.max = ranges[colorBy][1];
+  s.value = colorFrom;
+  document.getElementById('cfromval').textContent = colorFrom;
+  document.getElementById('cfromunit').textContent = countLabel[colorBy].split(' ')[1];
+}
+setColorSlider();
 
 const legend = L.control({ position: 'bottomright' });
 legend.onAdd = () => {
   const d = L.DomUtil.create('div', 'legend');
-  d.innerHTML = `<b>Acquisition dates per frame</b><div class="bar"></div>
-    <div class="ticks"><span id="tlo"></span><span id="tmid"></span><span>${maxDates}</span></div>
+  d.innerHTML = `<b id="ltitle"></b><div class="bar"></div>
+    <div class="ticks"><span id="tlo"></span><span id="tmid"></span><span id="thi"></span></div>
     <div style="margin-top:4px"><span style="display:inline-block;width:12px;height:10px;background:#bdbdbd;border:1px solid #888"></span> fewer than <span id="tbelow"></span></div>
     <div id="nframes" style="margin-top:4px;color:#666">${layer.getLayers().length} frames</div>`;
   return d;
 };
 legend.addTo(map);
 function updateLegend() {
+  document.getElementById('ltitle').textContent = countLabel[colorBy] + ' per frame';
+  document.getElementById('thi').textContent = maxDates;
   document.getElementById('tlo').textContent = colorFrom;
   document.getElementById('tmid').textContent = Math.round((colorFrom + maxDates) / 2);
   document.getElementById('tbelow').textContent = colorFrom;
