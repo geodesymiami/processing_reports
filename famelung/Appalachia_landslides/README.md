@@ -43,17 +43,17 @@ Each cell is one track and frame, arranged as on a map. A missing connection is 
 
 **Ascending**
 
-| | West (A47) | East (A119) |
+| | A47 | A119 |
 |---|---|---|
-| **North** | **A47 F20**<br>GSLC dates at ASF: 32 (20251101-20261214)<br>Dates in MintPy: **29**<br>Period used: 20251219-20261214<br>Missing connection: none (`--start-date 20251214`) | **A119 F20**<br>GSLC dates at ASF: 19 (20251106-20261219)<br>Dates in MintPy: **13**<br>Period used: 20260622-20261207<br>Missing connection: none (`--start-date 20260622`) |
-| **South** | **A47 F19**<br>GSLC dates at ASF: 16 (20251219-20261214)<br>Dates in MintPy: **15**<br>Period used: 20260617-20261214<br>Missing connection: none (`--start-date 20260617`) | **A119 F19**<br>GSLC dates at ASF: 19 (20251106-20261219)<br>Dates in MintPy: **13**<br>Period used: 20260622-20261207<br>Missing connection: none (`--start-date 20260617`) |
+| **F20** | GSLC dates at ASF: 32 (20251101-20261214)<br>Dates in MintPy: **29**<br>Period used: 20251219-20261214<br>Missing connection: none (`--start-date 20251214`) | GSLC dates at ASF: 19 (20251106-20261219)<br>Dates in MintPy: **13**<br>Period used: 20260622-20261207<br>Missing connection: none (`--start-date 20260622`) |
+| **F19** | GSLC dates at ASF: 16 (20251219-20261214)<br>Dates in MintPy: **15**<br>Period used: 20260617-20261214<br>Missing connection: none (`--start-date 20260617`) | GSLC dates at ASF: 19 (20251106-20261219)<br>Dates in MintPy: **13**<br>Period used: 20260622-20261207<br>Missing connection: none (`--start-date 20260617`) |
 
 **Descending**
 
-| | West (D127) | East (D26) |
+| | D127 | D26 |
 |---|---|---|
-| **North** | **D127 F70**<br>GSLC dates at ASF: 30 (20251026-20261220)<br>Dates in MintPy: **29**<br>Period used: 20251026-20261208<br>Missing connection: none | **D26 F70**<br>GSLC dates at ASF: 14 (20251112-20261213)<br>Dates in MintPy: **11**<br>Period used: 20260628-20261213<br>Missing connection: 20251230-20260628 (180 days) |
-| **South** | **D127 F71**<br>GSLC dates at ASF: 19 (20251026-20261220)<br>Dates in MintPy: **13**<br>Period used: 20260623-20261208<br>Missing connection: 20260118-20260623 (156 days) | **D26 F71**<br>GSLC dates at ASF: 14 (20251112-20261213)<br>Dates in MintPy: **11**<br>Period used: 20260628-20261213<br>Missing connection: 20251230-20260628 (180 days) |
+| **F70** | GSLC dates at ASF: 30 (20251026-20261220)<br>Dates in MintPy: **29**<br>Period used: 20251026-20261208<br>Missing connection: none | GSLC dates at ASF: 14 (20251112-20261213)<br>Dates in MintPy: **11**<br>Period used: 20260628-20261213<br>Missing connection: 20251230-20260628 (180 days) |
+| **F71** | GSLC dates at ASF: 19 (20251026-20261220)<br>Dates in MintPy: **13**<br>Period used: 20260623-20261208<br>Missing connection: 20260118-20260623 (156 days) | GSLC dates at ASF: 14 (20251112-20261213)<br>Dates in MintPy: **11**<br>Period used: 20260628-20261213<br>Missing connection: 20251230-20260628 (180 days) |
 
 The last GSLC date of A119 (20261219) and D127 (20261220) has no GUNW yet.
 
@@ -63,17 +63,17 @@ Line-of-sight velocity, color scale -20 to +20 cm/yr for all runs. The images ar
 
 #### Ascending (A47, A119)
 
-| | West (A47) | East (A119) |
+| | A47 | A119 |
 |---|---|---|
-| **North** | **A47 F20**<br>[![](images/insarmaps/frame_AppalachiaF20NisarA47.jpg)](http://149.165.153.50/start/36.6129/-84.3413/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_047_mintpy_2-2_20251219-20261214&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=36.53651&refPointLon=-84.29662) | **A119 F20**<br>[![](images/insarmaps/frame_AppalachiaF20NisarA119.jpg)](http://149.165.153.50/start/36.6181/-82.2414/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_119_mintpy_2-2_20260622-20261207&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=36.46458&refPointLon=-81.99188) |
-| **South** | **A47 F19**<br>[![](images/insarmaps/frame_AppalachiaF19NisarA47.jpg)](http://149.165.153.50/start/34.6413/-83.5867/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_047_mintpy_2-2_20260617-20261214&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.90381&refPointLon=-83.92525) | **A119 F19**<br>[![](images/insarmaps/frame_AppalachiaF19NisarA119.jpg)](http://149.165.153.50/start/34.6294/-81.4616/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_119_mintpy_2-2_20260622-20261207_F19&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.73757&refPointLon=-81.34204) |
+| **F20** | [![](images/insarmaps/frame_AppalachiaF20NisarA47.jpg)](http://149.165.153.50/start/36.6129/-84.3413/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_047_mintpy_2-2_20251219-20261214&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=36.53651&refPointLon=-84.29662) | [![](images/insarmaps/frame_AppalachiaF20NisarA119.jpg)](http://149.165.153.50/start/36.6181/-82.2414/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_119_mintpy_2-2_20260622-20261207&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=36.46458&refPointLon=-81.99188) |
+| **F19** | [![](images/insarmaps/frame_AppalachiaF19NisarA47.jpg)](http://149.165.153.50/start/34.6413/-83.5867/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_047_mintpy_2-2_20260617-20261214&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.90381&refPointLon=-83.92525) | [![](images/insarmaps/frame_AppalachiaF19NisarA119.jpg)](http://149.165.153.50/start/34.6294/-81.4616/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_119_mintpy_2-2_20260622-20261207_F19&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.73757&refPointLon=-81.34204) |
 
 #### Descending (D127, D26)
 
-| | West (D127) | East (D26) |
+| | D127 | D26 |
 |---|---|---|
-| **North** | **D127 F70**<br>[![](images/insarmaps/frame_AppalachiaF70NisarD127.jpg)](http://149.165.153.50/start/36.6653/-83.6825/7.6?flyToDatasetCenter=false&startDataset=NISAR_desc_127_mintpy_2-2_20251026-20261208&colorscale=velocity&minScale=-20&maxScale=20&background=satellite) | **D26 F70**<br>[![](images/insarmaps/frame_AppalachiaF70NisarD26.jpg)](http://149.165.153.50/start/36.6574/-81.5339/7.6?flyToDatasetCenter=false&startDataset=NISAR_desc_026_mintpy_2-2_20260628-20261213_F70&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=36.76989&refPointLon=-81.72181) |
-| **South** | **D127 F71**<br>[![](images/insarmaps/frame_AppalachiaF71NisarD127.jpg)](http://149.165.153.50/start/34.6999/-84.2985/7.6?flyToDatasetCenter=false&startDataset=NISAR_desc_127_mintpy_2-2_20260623-20261208&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.86940&refPointLon=-83.98768) | **D26 F71**<br>[![](images/insarmaps/frame_AppalachiaF71NisarD26.jpg)](http://149.165.153.50/start/34.6912/-82.3063/7.6?flyToDatasetCenter=false&startDataset=NISAR_desc_026_mintpy_2-2_20260628-20261213_F71&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.94867&refPointLon=-82.19544) |
+| **F70** | [![](images/insarmaps/frame_AppalachiaF70NisarD127.jpg)](http://149.165.153.50/start/36.6653/-83.6825/7.6?flyToDatasetCenter=false&startDataset=NISAR_desc_127_mintpy_2-2_20251026-20261208&colorscale=velocity&minScale=-20&maxScale=20&background=satellite) | [![](images/insarmaps/frame_AppalachiaF70NisarD26.jpg)](http://149.165.153.50/start/36.6574/-81.5339/7.6?flyToDatasetCenter=false&startDataset=NISAR_desc_026_mintpy_2-2_20260628-20261213_F70&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=36.76989&refPointLon=-81.72181) |
+| **F71** | [![](images/insarmaps/frame_AppalachiaF71NisarD127.jpg)](http://149.165.153.50/start/34.6999/-84.2985/7.6?flyToDatasetCenter=false&startDataset=NISAR_desc_127_mintpy_2-2_20260623-20261208&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.86940&refPointLon=-83.98768) | [![](images/insarmaps/frame_AppalachiaF71NisarD26.jpg)](http://149.165.153.50/start/34.6912/-82.3063/7.6?flyToDatasetCenter=false&startDataset=NISAR_desc_026_mintpy_2-2_20260628-20261213_F71&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.94867&refPointLon=-82.19544) |
 
 ### Velocity range and quality
 
