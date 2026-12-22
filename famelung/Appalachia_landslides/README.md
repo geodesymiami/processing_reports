@@ -37,29 +37,38 @@ Same color scale, satellite background and contours; each run keeps its own refe
 
 MintPy on the NISAR GUNW interferograms of 2 frames each of ascending tracks 47 and 119 and descending tracks 127 and 26 (frames 20 and 70 north, 19 and 71 south), with ERA5 troposphere correction, ramp removal and DEM error correction (`--stop mintpy`). Where the ASF has no GUNW connecting two parts of the series, the run uses the longest connected period (`missing_GUNW_pairs.txt`).
 
-| Track | Frame | GSLC dates at ASF | Dates in MintPy | Period used | Missing connection (no GUNW) |
-|---|---|---|---|---|---|
-| A47 | 20 | 32 (20251101-20261214) | **29** | 20251219-20261214 | none (`--start-date 20251214`) |
-| A47 | 19 | 16 (20251219-20261214) | **15** | 20260617-20261214 | none (`--start-date 20260617`) |
-| A119 | 20 | 19 (20251106-20261219) | **13** | 20260622-20261207 | none (`--start-date 20260622`) |
-| A119 | 19 | 19 (20251106-20261219) | **13** | 20260622-20261207 | none (`--start-date 20260617`) |
-| D127 | 70 | 30 (20251026-20261220) | **29** | 20251026-20261208 | none |
-| D127 | 71 | 19 (20251026-20261220) | **13** | 20260623-20261208 | 20260118-20260623 (156 days) |
-| D26 | 70 | 14 (20251112-20261213) | **11** | 20260628-20261213 | 20251230-20260628 (180 days) |
-| D26 | 71 | 14 (20251112-20261213) | **11** | 20260628-20261213 | 20251230-20260628 (180 days) |
+### Dates
+
+Each cell is one track and frame, arranged as on a map. A missing connection is a period that no GUNW spans.
+
+**Ascending**
+
+| | West (A47) | East (A119) |
+|---|---|---|
+| **North** | **A47 F20**<br>GSLC dates at ASF: 32 (20251101-20261214)<br>Dates in MintPy: **29**<br>Period used: 20251219-20261214<br>Missing connection: none (`--start-date 20251214`) | **A119 F20**<br>GSLC dates at ASF: 19 (20251106-20261219)<br>Dates in MintPy: **13**<br>Period used: 20260622-20261207<br>Missing connection: none (`--start-date 20260622`) |
+| **South** | **A47 F19**<br>GSLC dates at ASF: 16 (20251219-20261214)<br>Dates in MintPy: **15**<br>Period used: 20260617-20261214<br>Missing connection: none (`--start-date 20260617`) | **A119 F19**<br>GSLC dates at ASF: 19 (20251106-20261219)<br>Dates in MintPy: **13**<br>Period used: 20260622-20261207<br>Missing connection: none (`--start-date 20260617`) |
+
+**Descending**
+
+| | West (D127) | East (D26) |
+|---|---|---|
+| **North** | **D127 F70**<br>GSLC dates at ASF: 30 (20251026-20261220)<br>Dates in MintPy: **29**<br>Period used: 20251026-20261208<br>Missing connection: none | **D26 F70**<br>GSLC dates at ASF: 14 (20251112-20261213)<br>Dates in MintPy: **11**<br>Period used: 20260628-20261213<br>Missing connection: 20251230-20260628 (180 days) |
+| **South** | **D127 F71**<br>GSLC dates at ASF: 19 (20251026-20261220)<br>Dates in MintPy: **13**<br>Period used: 20260623-20261208<br>Missing connection: 20260118-20260623 (156 days) | **D26 F71**<br>GSLC dates at ASF: 14 (20251112-20261213)<br>Dates in MintPy: **11**<br>Period used: 20260628-20261213<br>Missing connection: 20251230-20260628 (180 days) |
 
 The last GSLC date of A119 (20261219) and D127 (20261220) has no GUNW yet.
 
+### Velocity maps
+
 Line-of-sight velocity, color scale -20 to +20 cm/yr for all runs. The images are arranged as on a map: north on top, west on the left. The reference is moved to a central pixel at the median velocity of each run, except for D127 F70, which keeps the MintPy reference (36.057 N, 83.890 W) because its centre is noisy. Made by `scripts/make_images_frames.bash`.
 
-### Ascending (A47, A119)
+#### Ascending (A47, A119)
 
 | | West (A47) | East (A119) |
 |---|---|---|
 | **North** | **A47 F20**<br>[![](images/insarmaps/frame_AppalachiaF20NisarA47.jpg)](http://149.165.153.50/start/36.6129/-84.3413/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_047_mintpy_2-2_20251219-20261214&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=36.53651&refPointLon=-84.29662) | **A119 F20**<br>[![](images/insarmaps/frame_AppalachiaF20NisarA119.jpg)](http://149.165.153.50/start/36.6181/-82.2414/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_119_mintpy_2-2_20260622-20261207&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=36.46458&refPointLon=-81.99188) |
 | **South** | **A47 F19**<br>[![](images/insarmaps/frame_AppalachiaF19NisarA47.jpg)](http://149.165.153.50/start/34.6413/-83.5867/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_047_mintpy_2-2_20260617-20261214&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.90381&refPointLon=-83.92525) | **A119 F19**<br>[![](images/insarmaps/frame_AppalachiaF19NisarA119.jpg)](http://149.165.153.50/start/34.6294/-81.4616/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_119_mintpy_2-2_20260622-20261207_F19&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.73757&refPointLon=-81.34204) |
 
-### Descending (D127, D26)
+#### Descending (D127, D26)
 
 | | West (D127) | East (D26) |
 |---|---|---|
