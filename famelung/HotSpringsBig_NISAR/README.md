@@ -2,11 +2,11 @@
 
 ## Summary
 
-Which NISAR ascending and descending time series can be combined for horizontal and vertical deformation of the Hot Springs area (35.657 to 36.125 N, 83.296 to 82.510 W, 3660 km²), checked for 8 frames and processed with dolphin at 15 m on tracks A47, A119 and D127.
+Which NISAR ascending and descending time series can be combined for horizontal and vertical deformation of the Hot Springs area (35.657 to 36.125 N, 83.296 to 82.510 W, 3660 km²), checked for 8 frames and processed with dolphin at 15 m on tracks A47 (frame 20) and A119 (frame 20), ascending, and D127 (frame 70), descending.
 
 ## Conclusion
 
-A47 F20 with D127 F70 has the longest common coverage, 318 days in two periods, but only in the northern half. A119 F20 with D127 F70 covers 98% of the area for 168 days. The velocities are not yet reliable enough to combine.
+A47 with D127 has the longest common coverage, 318 days in two periods, but only in the northern half. A119 with D127 covers 98% of the area for 168 days. The velocities are not yet reliable enough to combine.
 
 ## Data available
 
@@ -25,21 +25,21 @@ Periods linked by coherent GUNWs, whose ionosphere screens correct the time seri
 
 ## Combinations to be used for horizontal and vertical
 
-Purple: area and periods covered by both tracks. Velocity maps: line of sight, -10 to +10 cm/yr, positive toward the satellite; click to open in insarmaps.
+Black box: Hot Springs area (AOI). Darker: covered by both tracks. Velocity maps: line of sight, -10 to +10 cm/yr, positive toward the satellite; click to open in insarmaps.
 
-### 1. A47 F20 + D127 F70: longest, 318 days, northern half
+### 1. A47 + D127: 318 days, northern half
 
 ![](images/overlap_1.png)
 
-| Ascending A47, 2025-12-19 to 2026-12-14 | Descending D127, 2025-10-26 to 2026-04-24 | Descending D127, 2026-05-30 to 2026-12-08 |
+| A47<br>2025-12-19 to 2026-12-14 (360 days) | D127<br>2025-10-26 to 2026-04-24 (180 days) | D127<br>2026-05-30 to 2026-12-08 (192 days) |
 |---|---|---|
 | [![](images/insarmaps/hotspringsbig_a47.jpg)](http://149.165.153.50/start/35.8910/-82.9053/10.0?flyToDatasetCenter=false&startDataset=NISAR_asc_047_dolphin_15-13-13-3-3_20251219-XXXXXXXX_N3564W08331_N3614W08331_N3614W08250_N3564W08250&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=35.98883&refPointLon=-82.98195) | [![](images/insarmaps/hotspringsbig_d127_winter.jpg)](http://149.165.153.50/start/35.8910/-82.9053/10.0?flyToDatasetCenter=false&startDataset=NISAR_desc_127_dolphin_15-13-13-3-3_20251026-20260424_N3564W08331_N3614W08331_N3614W08250_N3564W08250&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=35.86717&refPointLon=-82.87430) | [![](images/insarmaps/hotspringsbig_d127.jpg)](http://149.165.153.50/start/35.8910/-82.9053/10.0?flyToDatasetCenter=false&startDataset=NISAR_desc_127_dolphin_15-13-13-3-3_20260530-XXXXXXXX_N3564W08331_N3614W08331_N3614W08250_N3564W08250&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=35.96612&refPointLon=-82.90354) |
 
-### 2. A119 F20 + D127 F70: whole area, 168 days
+### 2. A119 + D127: 168 days, whole area
 
 ![](images/overlap_2.png)
 
-| Ascending A119, 2026-06-22 to 2026-12-07 | Descending D127, 2026-05-30 to 2026-12-08 |
+| A119<br>2026-06-22 to 2026-12-07 (168 days) | D127<br>2026-05-30 to 2026-12-08 (192 days) |
 |---|---|
 | [![](images/insarmaps/hotspringsbig_a119_square.jpg)](http://149.165.153.50/start/35.8910/-82.9053/10.0?flyToDatasetCenter=false&startDataset=NISAR_asc_119_dolphin_15-13-13-3-3_20260622-XXXXXXXX_N3564W08331_N3614W08331_N3614W08250_N3564W08250&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=35.78173&refPointLon=-82.93145) | [![](images/insarmaps/hotspringsbig_d127_square.jpg)](http://149.165.153.50/start/35.8910/-82.9053/10.0?flyToDatasetCenter=false&startDataset=NISAR_desc_127_dolphin_15-13-13-3-3_20260530-XXXXXXXX_N3564W08331_N3614W08331_N3614W08250_N3564W08250&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=35.96612&refPointLon=-82.90354) |
 
