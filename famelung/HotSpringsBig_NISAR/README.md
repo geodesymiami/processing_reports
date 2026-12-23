@@ -6,7 +6,7 @@ The goal is vertical and horizontal deformation at 15 m (`--resolution vfine`), 
 
 ## Conclusion
 
-The best combination is A47 F20 (ascending) with D127 F70 (descending): 39,000 km² in common and nearly 12 months, in two periods separated by a gap in May 2026. In the Hot Springs area A47 F20 covers the northern half; A119 F20 with D127 F70 covers 98%, but only from June 2026. Dolphin is the tool for it, as the GUNWs used by MintPy have 80 m pixels. The velocity maps made so far are not yet reliable: the three tracks show mostly unrelated patterns of 5 to 10 cm/yr.
+The best combination is A47 F20 (ascending) with D127 F70 (descending): 39,000 km² in common and nearly 12 months, in two periods separated by a gap in May 2026. In the Hot Springs area A47 F20 covers the northern half; A119 F20 with D127 F70 covers 98%, but only from June 2026. Dolphin is the tool for it, as the GUNWs used by MintPy have 80 m pixels. The velocity maps are not yet reliable: over the same dates A47 and A119 agree only in part (correlation 0.5), and the first and second half of each series give different velocities.
 
 ## Data available
 
@@ -42,7 +42,7 @@ Each combination needs an ascending and a descending series over the same area a
 - **North:** 1 and 3 together cover nearly 12 months, except for the 5 weeks from 2026-04-24 to 2026-05-30, which D127 cannot bridge. They are two results, not one series.
 - **South and east:** only 2. The 5 winter images of A119 span 10 weeks and are not used.
 - **2 and 3** check each other in the north: the same descending data, independent ascending data.
-- **Before combining:** the velocities of A47 and A119, which look from nearly the same direction, do not agree yet. They have to be compared over the same dates first.
+- **Before combining:** the velocities of A47 and A119, which look from nearly the same direction, agree only in part, see [below](#a47-and-a119-over-the-same-dates).
 
 | Dolphin run | Used in | State (2026-12-23) |
 |---|---|---|
@@ -98,10 +98,10 @@ All combinations by frame:
 ## Next steps
 
 1. **First period of D127 F70:** run the Hot Springs area for 2025-10-26 to 2026-04-24 (13 dates). The existing A47 F20 run covers the same period in the northern half.
-2. **Compare A47 and A119** over the same dates in the north. Vertical and horizontal follow only when the two agree, for the [three combinations](#combinations-used-for-vertical-and-horizontal).
+2. **Vertical and horizontal** are on hold until A47 and A119 [agree better](#a47-and-a119-over-the-same-dates) over the same dates. They follow for the [three combinations](#combinations-used-for-vertical-and-horizontal).
 3. **Larger area:** extend to the 39,200 km² that A47 F20 and D127 F70 share, about 11 times the present area. By memory this needs 3 to 4 tiles on a 1 TB node.
 4. **Join the periods:** repeat the coherence test in January and February 2027 (`scripts/winter_gap_coherence.py`). If two winters are coherent, both periods of D127 F70 and the winter dates of A119 F20 can be linked.
-5. **October screen:** choose between repaired and left out for each run from the whole-frame MintPy comparison.
+5. **October screen:** leave the pair out for A47 F20 and A119 F20, where the repair brings no gain, and repair it for D127 F70.
 
 ## Velocity maps
 
@@ -132,6 +132,23 @@ Both versions were made from the same time series.
 | D127 | 1.5 | 1.7 | 0.9 to 2.4 | 4.6 | 5.1 |
 
 Scatter is half the 16th to 84th percentile range. With the repair the October step is in the range of the other steps, but larger than without any correction. In an area of 50 x 70 km the ionosphere change of this pair is probably small, so that what the repair leaves over is about as large.
+
+For the whole frames, the repair improves the velocity in 5 of 8, but not in A47 F20 (3.4 cm/yr both ways) and A119 F20 (7.0 to 7.3 cm/yr); D127 F70 improves slightly (19.7 to 18.9 cm/yr). See [Appalachia_landslides](../Appalachia_landslides/README.md#whole-frame-mintpy-runs-with-the-october-screen-repaired).
+
+### A47 and A119 over the same dates
+
+Velocities of the three runs from late June to December 2026 (A47 14 dates, A119 and D127 13), on the pixels valid in all, which lie in the north. Made by `scripts/compare_tracks.py`.
+
+| Smoothing | A47 std. (cm/yr) | A119 std. | D127 std. | A47 minus A119 std. | Corr. A47, A119 | Corr. A47, D127 | Corr. A119, D127 |
+|---|---|---|---|---|---|---|---|
+| none | 7.9 | 5.4 | 6.3 | 7.0 | 0.50 | 0.35 | 0.33 |
+| 0.5 km | 6.6 | 4.1 | 5.2 | 5.7 | 0.52 | 0.54 | 0.53 |
+| 5 km | 5.7 | 3.5 | 4.5 | 5.0 | 0.51 | 0.64 | 0.68 |
+
+- **The tracks share a pattern,** also between ascending and descending. The correlation of -0.05 between A47 and A119 given above is for different periods.
+- **It is not steady motion.** The velocities of the first and second half of the period have a correlation of 0.14 (A47), -0.40 (A119) and 0.06 (D127) without smoothing.
+- **Its origin is open.** It does not follow terrain height: removing a linear dependence on height leaves the correlation between the tracks at 0.46 to 0.57 (0.5 km). Atmosphere or a seasonal effect of vegetation and soil moisture are possible.
+- **The difference** between A47 and A119 is about as large as the velocities, so vertical and horizontal would mostly show errors.
 
 ## Ionospheric correction
 
@@ -307,9 +324,9 @@ minsarIsce3App.bash $TE/HotSpringsBigNisarD127.template --stack AppalachiaF70Nis
 - **A47:** broad patches of about ±5 cm/yr, 5 to 10 km wide. No data south-east of the frame edge; the red line along it is an edge artifact.
 - **A119:** covers nearly the whole area, but with patches beyond ±10 cm/yr and a texture that follows the slopes. It has 5.5 months of data.
 - **D127:** a band below -10 cm/yr across the centre and one along the eastern edge, where the frame ends.
-- **Comparison:** the tracks look from different directions, so equal velocities are not expected, but A47 and A119 are both ascending and should be similar. They are not, so the broad patterns are mostly not ground motion. Over 6 months a leftover of 5 cm is 10 cm/yr.
-- **Other frames:** the 8 whole-frame MintPy runs, with the October pair left out, are in [Appalachia_landslides](../Appalachia_landslides/README.md#whole-frame-mintpy-runs-with-ionosphere-correction).
+- **Comparison:** the tracks look from different directions, so equal velocities are not expected, but A47 and A119 are both ascending and should be similar. They are similar only in part (correlation 0.5 over the same dates), and the pattern they share is not steady. Over 6 months a leftover of 5 cm is 10 cm/yr.
+- **Other frames:** the 8 whole-frame MintPy runs, with the October pair left out and repaired, are in [Appalachia_landslides](../Appalachia_landslides/README.md#whole-frame-mintpy-runs-with-ionosphere-correction).
 - **Open questions:**
-  - Whether the repair improves the whole-frame velocities, where the ionosphere change across October is larger than in this area.
+  - What causes the pattern shared by the three tracks from June to December 2026.
   - Whether images of two winters are coherent, which would link the dates of last winter.
   - Whether other NISAR projects have the same October error: it follows the product version, so any frame with images on both sides of the change is likely affected.

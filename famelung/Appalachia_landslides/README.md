@@ -142,6 +142,43 @@ LOS velocity in cm/yr over all valid pixels: standard deviation, and 2nd to 98th
 - **A47 F19** has a larger velocity scatter although the correction works: the scatter of the single dates drops from about 4 to 2-3 cm. The step across the excluded October pair stays uncorrected and, with 7 weeks of data after it, maps into velocity (correlation 0.63). With a step solved for in October, the velocity scatter is 7.7 cm/yr without and 5.7 cm/yr with the correction.
 - **D127 F70** is not a direct comparison, as the dates differ. The noisy points in the centre and south-west are gone with the May pairs; bands along the northern and southern edges remain.
 
+## Whole-frame MintPy runs with the October screen repaired
+
+The same runs, but the screen of the pair across late October 2026 is repaired (`mintpy.ionosphericDelay.repairDate12`) instead of left out: its error along slant range, common to all frames, is removed before the screen is subtracted (see [HotSpringsBig_NISAR](../HotSpringsBig_NISAR/README.md#ionospheric-correction)). All other steps and dates are the same. The insarmaps datasets end in `_repaired`. Same color scale, -20 to +20 cm/yr, and same reference pixels as above. Made by `scripts/make_images_frames_repaired.bash`.
+
+### Ascending, repaired (A47, A119)
+
+| | A47 | A119 |
+|---|---|---|
+| **F20** | [![](images/insarmaps/frame_repaired_AppalachiaF20NisarA47.jpg)](http://149.165.153.50/start/36.6129/-84.3413/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_047_mintpy_2-2_20251219-20261214_repaired&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=36.67315&refPointLon=-84.39888) | [![](images/insarmaps/frame_repaired_AppalachiaF20NisarA119.jpg)](http://149.165.153.50/start/36.6181/-82.2414/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_119_mintpy_2-2_20260622-20261207_repaired&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=36.57660&refPointLon=-82.18656) |
+| **F19** | [![](images/insarmaps/frame_repaired_AppalachiaF19NisarA47.jpg)](http://149.165.153.50/start/34.6413/-83.5867/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_047_mintpy_2-2_20260617-20261214_repaired&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.72317&refPointLon=-83.43317) | [![](images/insarmaps/frame_repaired_AppalachiaF19NisarA119.jpg)](http://149.165.153.50/start/34.6294/-81.4616/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_119_mintpy_2-2_20260622-20261207_repaired_F19&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.57541&refPointLon=-81.30004) |
+
+### Descending, repaired (D127, D26)
+
+| | D127 | D26 |
+|---|---|---|
+| **F70** | [![](images/insarmaps/frame_repaired_AppalachiaF70NisarD127.jpg)](http://149.165.153.50/start/36.6653/-83.6825/7.6?flyToDatasetCenter=false&startDataset=NISAR_desc_127_mintpy_2-2_20260530-20261208_repaired&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=36.67515&refPointLon=-83.53890) | [![](images/insarmaps/frame_repaired_AppalachiaF70NisarD26.jpg)](http://149.165.153.50/start/36.6574/-81.5339/7.6?flyToDatasetCenter=false&startDataset=NISAR_desc_026_mintpy_2-2_20260628-20261213_repaired_F70&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=37.00321&refPointLon=-81.33179) |
+| **F71** | [![](images/insarmaps/frame_repaired_AppalachiaF71NisarD127.jpg)](http://149.165.153.50/start/34.6999/-84.2985/7.6?flyToDatasetCenter=false&startDataset=NISAR_desc_127_mintpy_2-2_20260623-20261208_repaired&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.89120&refPointLon=-84.71505) | [![](images/insarmaps/frame_repaired_AppalachiaF71NisarD26.jpg)](http://149.165.153.50/start/34.6912/-82.3063/7.6?flyToDatasetCenter=false&startDataset=NISAR_desc_026_mintpy_2-2_20260628-20261213_repaired_F71&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.85704&refPointLon=-81.85066) |
+
+### Repaired or left out
+
+Standard deviation of the LOS velocity, and scatter of the displacement step across the October pair (half the 16th to 84th percentile range), over the pixels valid in all versions.
+
+| Run | Velocity, left out (cm/yr) | Velocity, repaired (cm/yr) | October step, left out (cm) | October step, repaired (cm) |
+|---|---|---|---|---|
+| A47 F20 | 3.4 | 3.4 | 2.2 | 2.5 |
+| A47 F19 | 7.4 | 6.2 | 2.1 | 1.3 |
+| A119 F20 | 7.0 | 7.3 | 1.3 | 1.4 |
+| A119 F19 | 4.9 | 4.6 | 1.8 | 1.3 |
+| D127 F70 | 19.7 | 18.9 | 1.9 | 1.7 |
+| D127 F71 | 9.6 | 8.9 | 1.9 | 1.5 |
+| D26 F70 | 14.5 | 11.6 | 2.0 | 1.2 |
+| D26 F71 | 8.4 | 9.5 | 2.0 | 1.6 |
+
+- **The velocity improves in 5 frames,** most in D26 F70 (20%) and A47 F19 (16%), hardly changes in A47 F20 and gets worse in A119 F20 and D26 F71.
+- **The October step** gets smaller in 6 frames and larger in A47 F20 and A119 F20, the two ascending frames of the Hot Springs area.
+- **A47 F19** is back near the scatter without any ionosphere correction (6.0 cm/yr), while the scatter of the dates about the linear fit is 1.9 instead of 4.4 cm.
+
 ## Runs
 
 | Area | AOI | Project | Pixels | Valid | Run time (wrapped, unwrap, timeseries, he5) |
