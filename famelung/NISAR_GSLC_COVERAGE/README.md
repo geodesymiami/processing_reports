@@ -1,6 +1,6 @@
 # NISAR GSLC, RSLC and GUNW coverage
 
-Interactive maps of NISAR frames per region, colored by the number of GSLC dates since 2025-09-01 ("Color by" switches between GSLC dates, RSLC dates and GUNW pairs). Updated 2026-12-22. Hover a frame for track, frame, direction, mode, GSLC, RSLC dates, GUNW pairs and span; "Draw/plot a box" gives an AOI as S:N,W:E or plots a pasted one; the lower left corner shows the lat/lon under the mouse; click a frame to copy its info, select it and "Create minsar command"; the layer button switches the background map.
+Interactive maps of NISAR frames per region, colored by the number of GSLC dates since 2025-09-01 ("Color by" switches between GSLC dates, RSLC dates and GUNW pairs). Updated 2026-12-22. Hover a frame outline for track, frame, direction, mode, GSLC, RSLC dates, GUNW pairs and span; "Draw/plot a box" gives an AOI as S:N,W:E or plots a pasted one; the lower left corner shows the lat/lon under the mouse; click a frame to copy its info, select it and "Create minsar command"; the layer button switches the background map.
 
 | Region | Frames | Frames with 20+ GSLC dates |
 |---|---|---|

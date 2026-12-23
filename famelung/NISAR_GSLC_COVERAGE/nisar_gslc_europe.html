@@ -118,17 +118,54 @@ function tip(p) {
    </table>`;
 }
 let layer = null;
+let hovered = null;  // frame whose outline is under the mouse
+const hoverTip = L.tooltip();
+const HOVER_PX = 3;
+function clearHover() {
+  if (!hovered) return;
+  layer.resetStyle(hovered);
+  hovered = null;
+  hoverTip.remove();
+}
+function outlineDistance(l, pt) {  // pixels
+  let d = Infinity;
+  const visit = a => {
+    if (Array.isArray(a[0])) return a.forEach(visit);
+    const px = a.map(ll => map.latLngToLayerPoint(ll));
+    px.forEach((q, i) => { d = Math.min(d, L.LineUtil.pointToSegmentDistance(pt, q, px[(i + 1) % px.length])); });
+  };
+  visit(l.getLatLngs());
+  return d;
+}
+function hoverOutline(ev) {
+  if (drawing || ev.originalEvent.buttons || ev.originalEvent.target.closest('.leaflet-control, .leaflet-popup')) return clearHover();
+  const pt = ev.layerPoint;
+  const near = L.latLngBounds(map.layerPointToLatLng(pt.subtract([HOVER_PX, HOVER_PX])), map.layerPointToLatLng(pt.add([HOVER_PX, HOVER_PX])));
+  let best = null, dmin = HOVER_PX;
+  layer.eachLayer(l => {
+    if (!l.getBounds().intersects(near)) return;
+    const d = outlineDistance(l, pt);
+    if (d < dmin || (d === dmin && l === hovered)) { best = l; dmin = d; }
+  });
+  if (!best) return clearHover();
+  if (best !== hovered) {
+    clearHover();
+    hovered = best;
+    hovered.setStyle({ weight: 2.5, color: '#000', opacity: 1 });
+    hovered.bringToFront();
+    hoverTip.setContent(tip(hovered.feature.properties));
+  }
+  hoverTip.setLatLng(ev.latlng).addTo(map);
+}
 function draw() {
+  clearHover();
   if (layer) map.removeLayer(layer);
   data.features.sort((a, b) => count(a.properties) - count(b.properties));  // dense frames drawn last = on top
   layer = L.geoJSON(data, {
     filter: f => count(f.properties) > 0 && (dirFilter === 'ALL' || f.properties.direction === dirFilter),
     style: style,
     onEachFeature: (f, l) => {
-      l.bindTooltip(tip(f.properties), { sticky: true });
-      l.on('mouseover', () => { if (!drawing) { l.setStyle({ weight: 2.5, color: '#000', opacity: 1 }); l.bringToFront(); } });
-      l.on('mouseout',  () => layer.resetStyle(l));
-      l.on('click', ev => { if (!drawing) L.popup({ maxWidth: 400 }).setLatLng(ev.latlng).setContent(framePopup(f.properties)).openOn(map); });
+      l.on('click', ev => { if (!drawing && !hovered) openFrame(l, ev.latlng); });
     }
   }).addTo(map);
   const n = layer.getLayers().length;
@@ -137,9 +174,15 @@ function draw() {
 }
 draw();
 map.fitBounds([[34.0, -25.0], [72.0, 45.0]]);
+map.on('mousemove', hoverOutline);
+map.on('click', ev => { if (hovered) openFrame(hovered, ev.latlng); });
+map.on('mouseout movestart zoomstart', clearHover);
 map.on('popupopen', () => map.getContainer().classList.add('popupopen'));
 map.on('popupclose', () => map.getContainer().classList.remove('popupopen'));
 
+function openFrame(l, latlng) {
+  L.popup({ maxWidth: 400 }).setLatLng(latlng).setContent(framePopup(l.feature.properties)).openOn(map);
+}
 function framePopup(p) {
   const d = document.createElement('div');
   d.innerHTML = tip(p) + '<button class="sel"></button><button class="cmd">Create minsar command</button>';
