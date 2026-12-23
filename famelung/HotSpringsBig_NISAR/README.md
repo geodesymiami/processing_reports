@@ -27,7 +27,31 @@ Images (GSLC) and periods covered by GUNWs at the ASF, 2026-12-23. Made by `scri
 
 D127 F70 has two duplicate GUNWs among the 29. The pair across late October 2026 has a poor ionosphere screen in every frame and is repaired or left out (see [Ionospheric correction](#ionospheric-correction)).
 
-### Ascending and descending together
+### Combinations used for vertical and horizontal
+
+Each combination needs an ascending and a descending series over the same area and period. Colored: the part of the Hot Springs area (black box) covered by both.
+
+![](images/map_combinations.png)
+
+| | Ascending | Descending | Area | Common period | Images (ascending / descending) |
+|---|---|---|---|---|---|
+| **1. Winter** | A47 F20 | D127 F70 | north, 49% | 2025-12-19 to 2026-04-24, 4 months | 10 / 10 |
+| **2. Summer to autumn, whole area** | A119 F20 | D127 F70 | 98% | 2026-06-22 to 2026-12-08, 5.5 months | 13 / 13 |
+| **3. Summer to autumn, north** | A47 F20 | D127 F70 | north, 49% | 2026-05-30 to 2026-12-08, 6 months | 15 / 15 |
+
+- **North:** 1 and 3 together cover nearly 12 months, except for the 5 weeks from 2026-04-24 to 2026-05-30, which D127 cannot bridge. They are two results, not one series.
+- **South and east:** only 2. The 5 winter images of A119 span 10 weeks and are not used.
+- **2 and 3** check each other in the north: the same descending data, independent ascending data.
+- **Before combining:** the velocities of A47 and A119, which look from nearly the same direction, do not agree yet. They have to be compared over the same dates first.
+
+| Dolphin run | Used in | State (2026-12-23) |
+|---|---|---|
+| HotSpringsBigNisarA47, one series 2025-12-19 to 2026-12-14 | 1, 3 | done |
+| HotSpringsBigNisarA119 | 2 | done |
+| HotSpringsBigNisarD127 | 2, 3 | done |
+| HotSpringsBigWinterNisarD127, 2025-10-26 to 2026-04-24 | 1 | queued |
+
+### All possible combinations
 
 Frame boundaries, and the ascending/descending combination that covers each part in the two periods. Where several cover it, the one with the longest common period is shown. Made by `scripts/coverage_map.py`.
 
@@ -74,7 +98,7 @@ All combinations by frame:
 ## Next steps
 
 1. **First period of D127 F70:** run the Hot Springs area for 2025-10-26 to 2026-04-24 (13 dates). The existing A47 F20 run covers the same period in the northern half.
-2. **Vertical and horizontal:** combine A47 F20 with D127 F70 for each of the two periods in the northern half, and A119 F20 with D127 F70 from June 2026 in the whole area. The two periods check each other.
+2. **Compare A47 and A119** over the same dates in the north. Vertical and horizontal follow only when the two agree, for the [three combinations](#combinations-used-for-vertical-and-horizontal).
 3. **Larger area:** extend to the 39,200 km² that A47 F20 and D127 F70 share, about 11 times the present area. By memory this needs 3 to 4 tiles on a 1 TB node.
 4. **Join the periods:** repeat the coherence test in January and February 2027 (`scripts/winter_gap_coherence.py`). If two winters are coherent, both periods of D127 F70 and the winter dates of A119 F20 can be linked.
 5. **October screen:** choose between repaired and left out for each run from the whole-frame MintPy comparison.
