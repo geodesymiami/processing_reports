@@ -6,11 +6,11 @@ The area 35.657 to 36.125 N, 83.296 to 82.510 W was processed with dolphin at 15
 
 ## Conclusion
 
-The velocity maps are not yet reliable: the three tracks show mostly unrelated patterns of 5 to 10 cm/yr. A47, with a full year, is the cleanest but covers half of the area. Repairing the October screen removes most of its error, but in this area it gives no better velocities than leaving the screen out. The time series cannot be made longer by removing more GUNWs; split-spectrum on the images could bridge the winter gaps of the frames A119, D127 F71 and D26, if they are coherent.
+The velocity maps are not yet reliable: the three tracks show mostly unrelated patterns of 5 to 10 cm/yr. A47, with a full year, is the cleanest but covers half of the area. Repairing the October screen removes most of its error, but in this area it gives no better velocities than leaving the screen out. The time series cannot be made longer by removing more GUNWs; split-spectrum on the images cannot bridge the winter gap of A119 F20 either, as the images are incoherent across it.
 
 ## Next steps
 
-1. **Winter gaps:** measure the coherence of A119 F20 between 2026-01-17 and 2026-06-22 (156 days) on a small area. If it is sufficient, run A119 with `--iono-method split` from 2025-11-06, which gives 18 dates over 13 months instead of 13 over 5.5; then D127 F71 and D26 the same way.
+1. **Winter gaps:** repeat the coherence test of A119 F20 in January and February 2027 (`scripts/winter_gap_coherence.py`). Images of two winters may be coherent, as the leaves are off in both; that would link the 5 dates of last winter. Until then the series starts in June 2026.
 2. **Landslide candidates:** pick them in A47 only, the track with a full year. Use A119 and D127 to check a candidate, not to find one.
 3. **October screen on the whole frames:** bring the repair to the MintPy runs, which leave the pair out. Try A47 F19 first, where the uncorrected October step is known to leak into the velocity.
 4. **New dates:** extend A119 and D127 when the GUNWs of 2026-12-19 and 2026-12-20 are at the ASF. A longer series helps the 6-month runs more than any further correction.
@@ -124,14 +124,24 @@ Longest period with an ionosphere correction from GUNWs. A gap is a period that 
 |---|---|---|---|---|
 | A47 F20 | 29 of 32 | 20251219-20261214 | 3 before 2025-12-19, incoherent | no |
 | A47 F19 | 15 of 16 | 20260617-20261214 | 20251219, gap of 180 days | only by one isolated date |
-| A119 F20 | 13 of 19 | 20260622-20261207 | 5 dates 20251106-20260117, gap of 156 days; 20261219, no GUNW yet | with split-spectrum, untested |
-| A119 F19 | 13 of 19 | 20260622-20261207 | as A119 F20 | with split-spectrum, untested |
+| A119 F20 | 13 of 19 | 20260622-20261207 | 5 dates 20251106-20260117, gap of 156 days; 20261219, no GUNW yet | no: incoherent across the gap (see below) |
+| A119 F19 | 13 of 19 | 20260622-20261207 | as A119 F20 | probably not: the same 156 to 180 days, not measured |
 | D127 F70 | 15 of 30 | 20260530-20261208 | 14 dates 20251026-20260518, separated by incoherent pairs; 20261220, no GUNW yet | no; 20251026-20260424 (13 dates) is good as a separate series |
-| D127 F71 | 13 of 19 | 20260623-20261208 | 5 dates 20251026-20260118, gap of 156 days; 20261220, no GUNW yet | with split-spectrum, untested |
-| D26 F70 | 11 of 14 | 20260628-20261213 | 3 dates 20251112-20251230, gap of 180 days | with split-spectrum, untested |
-| D26 F71 | 11 of 14 | 20260628-20261213 | as D26 F70 | with split-spectrum, untested |
+| D127 F71 | 13 of 19 | 20260623-20261208 | 5 dates 20251026-20260118, gap of 156 days; 20261220, no GUNW yet | probably not: the same 156 to 180 days, not measured |
+| D26 F70 | 11 of 14 | 20260628-20261213 | 3 dates 20251112-20251230, gap of 180 days | probably not: the same 156 to 180 days, not measured |
+| D26 F71 | 11 of 14 | 20260628-20261213 | as D26 F70 | probably not: the same 156 to 180 days, not measured |
 
 The screens of the pairs before the gaps are good; only the link across the gap is missing.
+
+**Coherence across the winter gap, A119 F20.** All 65 combinations of the 5 winter images with the 13 later ones were measured on 60 patches of 5 x 5 km over the frame (100 m window, median of the patches; `scripts/winter_gap_coherence.py`). The noise level of the estimate is 0.04.
+
+| Pair | Coherence | Area with coherence above 0.3 |
+|---|---|---|
+| 20260622_20260704, normal 12-day pair | 0.49 | 84% |
+| 20260117_20260622, across the gap | 0.08 | 2.5% |
+| 20260105_20261101, best of the 65 | 0.13 | 6% |
+
+The best links are from winter to late October and November, when the leaves are off, in spite of the longer time. The coherent area is scattered and too small to unwrap.
 
 ### What was tried
 
@@ -142,8 +152,8 @@ The screens of the pairs before the gaps are good; only the link across the gap 
 | Later start date | done, A47 F20 and D127 F70 | needed for the incoherent pairs |
 | Split-spectrum from the images (`--iono-method split`) | done for A47 F20 only | as good as the GUNW screens on some steps, worse on others; same October error |
 | October screens with the range curve removed | done, the 3 runs here | removes the error; velocities no better than with the pair left out. Not done for the whole frames |
-| Split-spectrum across the winter gaps (A119, D127 F71, D26) | **not tried** | could add 3 to 5 dates and 6 to 8 months, if the images are coherent over 156 to 180 days |
-| Own GUNWs across the gaps | **not tried** | same condition |
+| Split-spectrum across the winter gaps | coherence measured for A119 F20 | not possible: the images are incoherent across the gap. A119 F19, D127 F71 and D26 not measured |
+| Own GUNWs across the gaps | not tried | not possible for the same reason |
 | GUNWs reprocessed with one version | not available at the ASF | would remove the October error |
 
 ### ASF previews of the bad GUNWs
@@ -214,5 +224,5 @@ minsarIsce3App.bash $TE/HotSpringsBigNisarD127.template --stack AppalachiaF70Nis
 - **Other frames:** the 8 whole-frame MintPy runs, with the October pair left out, are in [Appalachia_landslides](../Appalachia_landslides/README.md#whole-frame-mintpy-runs-with-ionosphere-correction).
 - **Open questions:**
   - Whether the repair improves the whole-frame velocities, where the ionosphere change across October is larger than in this area.
-  - Whether the images are coherent across the winter gaps, which decides if split-spectrum can lengthen five frames.
+  - Whether images of two winters are coherent, which would link the dates of last winter.
   - Whether other NISAR projects have the same October error: it follows the product version, so any frame with images on both sides of the change is likely affected.
