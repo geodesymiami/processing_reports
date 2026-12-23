@@ -8,7 +8,7 @@ Reports on InSAR processing: landslide and volcano studies, NISAR data coverage,
 |---|---|---|
 | [Landslides_NorthernCalifornia](famelung/Landslides_NorthernCalifornia/README.md) | Northern California landslides: Boulder Creek and Graham (ALOS-2 D169 vs NISAR D71/A135), ALOS-2 D169/D170 MintPy frames, NISAR D143 Mendocino National Forest and the ascending frames (A135) to combine with it | 2026-12-23 |
 | [Appalachia_landslides](famelung/Appalachia_landslides/README.md) | Appalachia landslides: Hot Springs West and East, NISAR A47 vvfine (5 m) `--stack` children of the frame 20 run, parent ionosphere correction; Pigeon River Gorge vvfine on A47 and D127; MintPy (GUNW) of 8 whole frames A47, A119, D127, D26, without and with ionosphere correction | 2026-12-22 |
-| [HotSpringsBig_NISAR](famelung/HotSpringsBig_NISAR/README.md) | Hot Springs area at 15 m (vfine) on NISAR A47, A119 and D127; ionosphere correction of the 8 Appalachia frames: bad GUNWs, longest time series, ASF previews | 2026-12-23 |
+| [HotSpringsBig_NISAR](famelung/HotSpringsBig_NISAR/README.md) | Hot Springs area at 15 m on NISAR A47, A119 and D127: data with effective ionospheric correction, and the combinations for horizontal and vertical | 2026-12-23 |
 
 ## Volcanoes
 
