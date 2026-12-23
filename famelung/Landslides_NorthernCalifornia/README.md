@@ -2,13 +2,15 @@
 
 ## Summary
 
-The Boulder Creek and Graham landslides were processed with ALOS-2 (descending track 169, 2015-2025) and with NISAR GSLCs plus Dolphin (tracks D71 and A135), once for the dates before the NISAR gap in the ASF archive (2025-10 to 2026-01) and once after it (2026-06 to 2026-12). The Boulder Creek landslide shows in ALOS-2 and in NISAR A135 2026; the 2025 NISAR series are noise, and the NISAR 2026 series carry regional gradients of several cm/yr. The full ALOS-2 frames of tracks 169 and 170 (MintPy, 70x12 looks, ionosphere correction) were added. Two NISAR D143 runs in the Mendocino National Forest (30 dates, 2025-10 to 2026-12) were processed; six zoom-ins show landslide bodies with 10 to 40 cm of displacement.
+The Boulder Creek and Graham landslides were processed with ALOS-2 (descending track 169, 2015-2025) and with NISAR GSLCs plus Dolphin (tracks D71 and A135), once for the dates before the NISAR gap in the ASF archive (2025-10 to 2026-01) and once after it (2026-06 to 2026-12). The Boulder Creek landslide shows in ALOS-2 and in NISAR A135 2026; the 2025 NISAR series are noise, and the NISAR 2026 series carry regional gradients of several cm/yr. The full ALOS-2 frames of tracks 169 and 170 (MintPy, 70x12 looks, ionosphere correction) were added. Two NISAR D143 runs in the Mendocino National Forest (30 dates, 2025-10 to 2026-12) were processed; six zoom-ins show landslide bodies with 10 to 40 cm of displacement. The ascending track to combine with D143 is A135: frame 21 for the South, frame 22 for the North.
 
 ## Conclusion
 
 NISAR can see the Boulder Creek landslide with 14 dates in six months, but not yet reliably: the D71 sign disagrees with ALOS-2 at the landslide, and the regional gradients hide the Graham landslide. The 3-4 date series before the gap are not usable. The ASF has only 18 (A135) and 16 (D71) SLC dates of a 32-cycle record; more dates follow when the ASF reprocesses.
 
 In the Mendocino National Forest the NISAR D143 runs show clear landslide shapes (Black Butte, Plaskett, Blue Slides, Sheet Iron, Lake Pillsbury) with line-of-sight displacement of 10 to 40 cm in 13 months for five of them; the overview images are dominated by regional gradients. At frame scale the MintPy velocities are flat except for the north-east corner of D169 and subsidence-like patches in the south-east of both tracks.
+
+For vertical and horizontal deformation, Mendocino South is covered almost continuously for 12.5 months by A135 F21 and D143 F69. Mendocino North needs A135 F22, which has GUNWs for a usable series only from 2026-06-23 (5.5 months); a longer series with the split-spectrum ionosphere looks possible and has to be tested.
 
 ## Runs
 
@@ -96,6 +98,32 @@ Six landslides in two AOIs of the Mendocino National Forest (MendocinoNF), from 
 |---|---|
 | [![](images/insarmaps/mendocino_sheetiron2.jpg)](http://149.165.153.50/start/39.4658/-122.7212/13.3975?startDataset=NISAR_desc_143_dolphin_13-13_1-1_20251027-XXXXXXXX_N3912W12324_N3955W12324_N3955W12251_N3912W12251&flyToDatasetCenter=false&refPointLat=39.38817&refPointLon=-122.77548&colorscale=velocity&opacity=79&background=satellite&contours=true&minScale=-25&maxScale=25) | [![](images/insarmaps/mendocino_lakepillsbury.jpg)](http://149.165.153.50/start/39.4344/-122.9966/12.9693?startDataset=NISAR_desc_143_dolphin_13-13_1-1_20251027-XXXXXXXX_N3912W12324_N3955W12324_N3955W12251_N3912W12251&flyToDatasetCenter=false&refPointLat=39.43851&refPointLon=-123.01126&colorscale=velocity&background=streets&contours=true&minScale=-25&maxScale=25) |
 
+### Ascending and descending coverage
+
+A135 is the only ascending NISAR track that covers the two AOIs (A34 touches 3% of the North). Its frame boundary runs through them, so each AOI has its own ascending frame; D143 F69 covers both. Data at the ASF on 2026-12-23, made by `scripts/mendocino_coverage.py`.
+
+![](images/mendocino_frames.png)
+
+![](images/mendocino_availability.png)
+
+| AOI | Ascending | Descending | Common period | Images (ascending / descending) | Landslides |
+|---|---|---|---|---|---|
+| **South** | **A135 F21**, covers 99% | D143 F69, 100% | 2025-11-19 to 2026-12-09, 12.5 months | 32 / 28 | Blue Slides, Sheet Iron (2), Lake Pillsbury |
+| **North** | **A135 F22**, covers 100% | D143 F69, 96% | 2026-06-23 to 2026-12-09, 5.5 months | 14 / 13 | Black Butte, Plaskett |
+
+- **F21 cannot replace F22 in the North:** it covers only the south-eastern 18% and neither of the two landslides.
+- **F22 has a gap from 2026-01-06 to 2026-06-23.** The 4 images before it are linked by GUNWs among themselves, but not to the later ones.
+- **The gap may be bridged without GUNWs,** with the split-spectrum ionosphere (`--iono-method split`): 2025-12-13 to 2026-06-23 has a coherence of 0.37 (noise 0.04), measured on F21, which has images on both sides, in the South AOI (`scripts/mendocino_gap_coherence.py`). It depends on the winter date: 2026-01-06 to 2026-06-23 has 0.15. This is not yet shown for F22, and unwrapping across 5.5 months can fail on the fast slides.
+- **Late October 2026:** the ionosphere screens of the GUNW pairs 20261021_20261102 (A135) and 20261010_20261022 (D143) are wrong and have to be repaired or left out. The two D143 runs below were made without this.
+
+Proposed ascending runs, not started. They differ in the AOI, the frame, and the period and ionosphere method.
+
+```
+minsarIsce3App.bash 39.123:39.55,-123.243:-122.512 MendocinoNFSouth --stack NorthCalifF21NisarA135 --resolution vvfine --iono-method gunw --dolphin.ionosphericDelay.repairDate12 20261021_20261102
+minsarIsce3App.bash 39.55:39.917,-123.243:-122.512 MendocinoNFNorth --flight-dir asc --platform NISAR --asf.relativeOrbit 135 --asf.frame 22 --resolution vvfine --start-date 20260601 --iono-method gunw --dolphin.ionosphericDelay.repairDate12 20261021_20261102
+minsarIsce3App.bash 39.55:39.917,-123.243:-122.512 MendocinoNFNorthSplit --flight-dir asc --platform NISAR --asf.relativeOrbit 135 --asf.frame 22 --resolution vvfine --start-date 20251101 --iono-method split
+```
+
 ### Overview
 
 Two AOIs, South (39.123:39.55, -123.243:-122.512) and North (39.55:39.917, -123.243:-122.512), 1.12 yr of data. GSLCs processed with Dolphin (frequency A, window 13x13, strides 1x1), whirlwind unwrapping, same stack for both sites. The images use -10 to +10 cm/yr, one view per site and one reference point per site (`scripts/common_reference.py`, temporal coherence of at least 0.9), made by `scripts/make_images_nisar_d143.bash`.
@@ -128,4 +156,5 @@ Full stripmap frame 2800 of both descending tracks, processed with the ISCE2 alo
 - **Gradients in the NISAR 2026 series:** they are of large scale (several km) and 6 months long, so they are residual atmosphere, ionosphere or orbit errors, not deformation. The runs use OPERA troposphere and GUNW ionosphere corrections and no ramp removal; the ALOS-2 runs apply a linear deramp. The ramp setting for NISAR has not been tested.
 - **ALOS-2 MintPy D169 and D170:** at 70x12 looks most of both frames is within ±1-2 cm/yr. D169 has a gradient to above +5 and then below -5 cm/yr in the north-east corner, at the frame edge, which is more likely residual ionosphere or troposphere than deformation. Both tracks show patches below -5 cm/yr in the south-east, at the same place, probably subsidence in the Sacramento Valley. D170 has a broad +2 to +4 cm/yr band in the north. The landslides are too small to show at this scale; the frames serve as stacks and as a check of the large-scale signal.
 - **Mendocino National Forest NISAR D143:** the zoom-ins at ±25 cm/yr show sharply bounded landslides on a flat background. Displacement over the 13 months at a point picked on each slide: Black Butte +21 cm (a step of 20 cm between January and March 2026, flat afterwards), Plaskett -42 cm (nearly linear, the largest signal, an elongated body of about 500 m), Sheet Iron -22 cm with a partial rebound to -13 cm after September 2026, Sheet Iron 2 -12 cm with a rebound to -4 cm, and Lake Pillsbury -18 cm (two bodies, slowing down after July). The Blue Slides are two elongated positive bodies above +25 cm/yr; no series was read from them. Opposite signs (Black Butte and Blue Slides positive, the others negative) fit slopes facing different directions seen from one look direction; this needs to be checked against slope aspect and the mapped landslides. In the overview (±10 cm/yr) South is positive almost everywhere (the median of the fitted velocities is -0.7 cm/yr, so the level is not reliable) and North is negative in the centre and positive in the west and east, gradients of more than 10 cm/yr that hide the slides; the reference point marker of these views does not sit at the intended point and needs to be checked. North has 78% valid pixels against 98% in South. No ALOS-2 run covers these AOIs for comparison.
+- **Mendocino National Forest, ascending:** the look directions of A135 and D143 separate vertical from east-west motion, which would settle the opposite signs of the slides seen by D143 alone. The South can be done now over nearly the whole D143 period. In the North, the step of Black Butte (January to March 2026) falls into the gap of A135 F22, so only the split-spectrum series could show it.
 - **Open questions:** whether the D71 sign flip at Boulder Creek is a real difference between the 6-month and 10-year motion (the landslide may have reversed or accelerated), a sign convention in the NISAR product conversion, or a reference-point effect; whether a linear deramp removes the gradients; whether the GUNW ionosphere helps or adds noise for such short series (a rerun with `--iono-method no` would show); and what the ASF reprocessing (the planned fill of 2026-01 to 2026-06) will add. ALOS-2 track 170 commands exist in `slides1.bash` but were not run.
