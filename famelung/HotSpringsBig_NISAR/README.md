@@ -49,7 +49,7 @@ Each combination needs an ascending and a descending series over the same area a
 | HotSpringsBigNisarA47, one series 2025-12-19 to 2026-12-14 | 1, 3 | done |
 | HotSpringsBigNisarA119 | 2 | done |
 | HotSpringsBigNisarD127 | 2, 3 | done |
-| HotSpringsBigWinterNisarD127, 2025-10-26 to 2026-04-24 | 1 | queued |
+| HotSpringsBigWinterNisarD127, 2025-10-26 to 2026-04-24 | 1 | done |
 
 ### All possible combinations
 
@@ -97,11 +97,10 @@ All combinations by frame:
 
 ## Next steps
 
-1. **First period of D127 F70:** run the Hot Springs area for 2025-10-26 to 2026-04-24 (13 dates). The existing A47 F20 run covers the same period in the northern half.
-2. **Vertical and horizontal** are on hold until A47 and A119 [agree better](#a47-and-a119-over-the-same-dates) over the same dates. They follow for the [three combinations](#combinations-used-for-vertical-and-horizontal).
-3. **Larger area:** extend to the 39,200 km² that A47 F20 and D127 F70 share, about 11 times the present area. By memory this needs 3 to 4 tiles on a 1 TB node.
-4. **Join the periods:** repeat the coherence test in January and February 2027 (`scripts/winter_gap_coherence.py`). If two winters are coherent, both periods of D127 F70 and the winter dates of A119 F20 can be linked.
-5. **October screen of D127:** compare repaired and left out in the Hot Springs area over the same dates, as done for A47 and A119, where leaving it out is better.
+1. **Vertical and horizontal** are on hold until the tracks [agree better](#a47-and-a119-over-the-same-dates) over the same dates. They follow for the [three combinations](#combinations-used-for-vertical-and-horizontal).
+2. **Larger area:** extend to the 39,200 km² that A47 F20 and D127 F70 share, about 11 times the present area. By memory this needs 3 to 4 tiles on a 1 TB node.
+3. **Join the periods:** repeat the coherence test in January and February 2027 (`scripts/winter_gap_coherence.py`). If two winters are coherent, both periods of D127 F70 and the winter dates of A119 F20 can be linked.
+4. **October screen of D127:** compare repaired and left out in the Hot Springs area over the same dates, as done for A47 and A119, where leaving it out is better.
 
 ## Velocity maps
 
@@ -120,6 +119,16 @@ In the maps and statistics the October pair is left out for A47 and A119 and rep
 | D127 | 89% | -9.5 to 10.9 | 5.4 |
 
 Linear fit on every 4th pixel. Correlation of the velocities between tracks: A47 with A119 -0.11, A47 with D127 -0.01, A119 with D127 0.09.
+
+### D127 F70 in winter
+
+The first period of D127, 2025-10-26 to 2026-04-24 (13 dates), for combination 1. Same color scale; all ionosphere screens of this period are good.
+
+[![](images/insarmaps/hotspringsbig_d127_winter.jpg)](http://149.165.153.50/start/35.8910/-82.9053/10.0?flyToDatasetCenter=false&startDataset=NISAR_desc_127_dolphin_15-13-13-3-3_20251026-20260424_N3564W08331_N3614W08331_N3614W08250_N3564W08250&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=35.86717&refPointLon=-82.87430)
+
+- **Statistics:** 90% valid, 2nd to 98th percentile -8.6 to 9.5 cm/yr, standard deviation 4.3 cm/yr without the 0.2% of the pixels that are more than 30 cm/yr from the median. The steps between dates scatter by 0.6 to 1.9 cm.
+- **No agreement with A47 over the same winter** (10 dates each, 2025-12-19 to 2026-04-24, north): the correlation of the velocities is 0.02, and 0.03 to 0.05 with smoothing over 0.5 to 5 km. With 5 km the standard deviation is 2.0 (A47) and 3.7 cm/yr (D127). The tracks look from opposite sides, so horizontal motion would lower the correlation, but motion that is mostly vertical would raise it.
+- **Halves of the period:** correlation 0.13 for D127 and 0.21 for A47 (0.5 km), so the winter patterns are mostly not steady either.
 
 ### October screen repaired or left out
 
@@ -309,17 +318,19 @@ A good pair for comparison:
 | HotSpringsBigNisarA47 | 3647 x 4867 | 29 | 43 min, 7 min, 4 min, 8 min | 81 GB |
 | HotSpringsBigNisarA119 | 3647 x 4867 | 13 | 25 min, 4 min, 2 min, 5 min | 58 GB |
 | HotSpringsBigNisarD127 | 3647 x 4867 | 15 | 30 min, 5 min, 2 min, 5 min | 72 GB |
+| HotSpringsBigWinterNisarD127 | 3647 x 4867 | 13 | 25 min, 4 min, 2 min, 4 min | 58 GB |
 
 Dolphin with window 13x13, strides 3x3, ministack 15, OPERA troposphere correction, GUNW ionosphere correction, linear deramp. The peak memory is the largest single process, during unwrapping.
 
 ## Commands
 
-The three runs differ in the parent (track and frame), the dates and the excluded pair; the later ones redo the HDF-EOS5 file with the pair repaired, and for A47 and A119 with it left out again.
+The three runs and the winter run differ in the parent (track and frame), the dates and the excluded pair; the later ones redo the HDF-EOS5 file with the pair repaired, and for A47 and A119 with it left out again.
 
 ```
 minsarIsce3App.bash 35.657:36.125,-83.296:-82.510 HotSpringsBig --stack AppalachiaF20NisarA47 --resolution vfine --start-date 20251219 --end-date 20261214 --dolphin.ionosphericDelay.excludeDate12 20261015_20261027 --sleep 200
 minsarIsce3App.bash 35.657:36.125,-83.296:-82.510 HotSpringsBig --stack AppalachiaF20NisarA119 --resolution vfine --start-date 20260622 --end-date 20261207 --dolphin.ionosphericDelay.excludeDate12 20261020_20261101
 minsarIsce3App.bash 35.657:36.125,-83.296:-82.510 HotSpringsBig --stack AppalachiaF70NisarD127 --resolution vfine --start-date 20260530 --end-date 20261208 --dolphin.ionosphericDelay.excludeDate12 20261021_20261102
+minsarIsce3App.bash 35.657:36.125,-83.296:-82.510 HotSpringsBigWinter --stack AppalachiaF70NisarD127 --resolution vfine --start-date 20251026 --end-date 20260424 --iono-method gunw
 minsarIsce3App.bash $TE/HotSpringsBigNisarA47.template --stack AppalachiaF20NisarA47 --dostep dolphin_2_he5 --dolphin.ionosphericDelay.excludeDate12 no --dolphin.ionosphericDelay.repairDate12 20261015_20261027
 minsarIsce3App.bash $TE/HotSpringsBigNisarA119.template --stack AppalachiaF20NisarA119 --dostep dolphin_2_he5 --dolphin.ionosphericDelay.excludeDate12 no --dolphin.ionosphericDelay.repairDate12 20261020_20261101
 minsarIsce3App.bash $TE/HotSpringsBigNisarD127.template --stack AppalachiaF70NisarD127 --dostep dolphin_2_he5 --dolphin.ionosphericDelay.excludeDate12 no --dolphin.ionosphericDelay.repairDate12 20261021_20261102

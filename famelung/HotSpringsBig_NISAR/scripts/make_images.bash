@@ -3,15 +3,17 @@
 set -eo pipefail
 if [[ "$1" == "-h" || "$1" == "--help" ]]; then
   cat <<'H'
-usage: make_images.bash [-h]
+usage: make_images.bash [-h] [NAME...]
 
-Insarmaps screenshots of the 3 HotSpringsBig runs, one color scale (cm/yr).
+Insarmaps screenshots of the 4 HotSpringsBig runs, one color scale (cm/yr).
 
 options:
   -h, --help     show this help
+  NAME           a47, a119, d127, d127_winter (default: all)
 
 Examples:
   make_images.bash
+  make_images.bash d127 d127_winter
 H
   exit 0
 fi
@@ -24,6 +26,7 @@ RUNS="
 a47  NISAR_asc_047_dolphin_15-13-13-3-3_20251219-XXXXXXXX_$AREA  35.98883 -82.98195
 a119 NISAR_asc_119_dolphin_15-13-13-3-3_20260622-XXXXXXXX_$AREA  35.78173 -82.93145
 d127 NISAR_desc_127_dolphin_15-13-13-3-3_20260530-XXXXXXXX_$AREA 35.90718 -82.78192
+d127_winter NISAR_desc_127_dolphin_15-13-13-3-3_20251026-20260424_$AREA 35.86717 -82.87430
 "
 : > "$OUT/urls.txt"
 pids=()
@@ -31,6 +34,7 @@ while read -r name dataset lat lon; do
   [[ -z "$name" ]] && continue
   url="http://149.165.153.50/start/35.8910/-82.9053/10.0?flyToDatasetCenter=false&startDataset=$dataset&colorscale=velocity&minScale=-$SCALE&maxScale=$SCALE&background=satellite&refPointLat=$lat&refPointLon=$lon"
   echo "$name $url" >> "$OUT/urls.txt"
+  [[ $# -gt 0 && " $* " != *" $name "* ]] && continue
   $SCRATCHDIR/pw_venv/bin/python $MINSAR_HOME/minsar/utils/insarmaps_screenshot.py "$url" "$OUT/hotspringsbig_$name.jpg" --size 1200x1440 --wait 50 &
   pids+=($!)
 done <<< "$RUNS"
