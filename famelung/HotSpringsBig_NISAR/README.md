@@ -10,6 +10,10 @@ A47 with D127 has the longest common coverage, 318 days in two periods, but only
 
 ## Data available
 
+Full frames of the 4 tracks and the Hot Springs area (AOI):
+
+![](images/map_frames.png)
+
 GSLC images and GUNW pairs at the ASF, 2026-12-23.
 
 ![](images/availability.png)
