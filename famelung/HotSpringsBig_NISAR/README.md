@@ -2,19 +2,64 @@
 
 ## Summary
 
-The area 35.657 to 36.125 N, 83.296 to 82.510 W was processed with dolphin at 15 m pixels on NISAR tracks A47, A119 and D127, with the failed ionosphere screen of late October 2026 repaired. For the 8 whole Appalachia frames behind it, 146 of the 148 GUNW pairs at the ASF were checked for a usable ionosphere screen: 13 are bad, one per frame in October 2026 plus 5 incoherent ones.
+The goal is vertical and horizontal deformation at 15 m (`--resolution vfine`), from ascending and descending time series that cover the same area, as large as possible, over the same period, as long as possible. The images and GUNWs of 8 frames were checked for this, and the Hot Springs area (35.657 to 36.125 N, 83.296 to 82.510 W, 3660 km²) was processed with dolphin on NISAR tracks A47, A119 and D127.
 
 ## Conclusion
 
-The velocity maps are not yet reliable: the three tracks show mostly unrelated patterns of 5 to 10 cm/yr. A47, with a full year, is the cleanest but covers half of the area. Repairing the October screen removes most of its error, but in this area it gives no better velocities than leaving the screen out. The time series cannot be made longer by removing more GUNWs; split-spectrum on the images cannot bridge the winter gap of A119 F20 either, as the images are incoherent across it.
+The best combination is A47 F20 (ascending) with D127 F70 (descending): 39,000 km² in common and nearly 12 months, in two periods separated by a gap in May 2026. In the Hot Springs area A47 F20 covers the northern half; A119 F20 with D127 F70 covers 98%, but only from June 2026. Dolphin is the tool for it, as the GUNWs used by MintPy have 80 m pixels. The velocity maps made so far are not yet reliable: the three tracks show mostly unrelated patterns of 5 to 10 cm/yr.
+
+## Data available
+
+Images (GSLC) and periods covered by GUNWs at the ASF, 2026-12-23. Made by `scripts/availability.py`.
+
+![](images/availability.png)
+
+| Frame | Images | First and last image | GUNW pairs | Periods linked by usable GUNWs |
+|---|---|---|---|---|
+| A47 F20 | 32 | 20251101, 20261214 | 31 | **20251219-20261214 (29 dates)** |
+| A47 F19 | 16 | 20251219, 20261214 | 14 | 20260617-20261214 (15) |
+| A119 F20 | 19 | 20251106, 20261219 | 16 | 20251106-20260117 (5), 20260622-20261207 (13) |
+| A119 F19 | 19 | 20251106, 20261219 | 16 | 20251106-20260117 (5), 20260622-20261207 (13) |
+| D127 F70 | 30 | 20251026, 20261220 | 29 | **20251026-20260424 (13), 20260530-20261208 (15)** |
+| D127 F71 | 19 | 20251026, 20261220 | 16 | 20251026-20260118 (5), 20260623-20261208 (13) |
+| D26 F70 | 14 | 20251112, 20261213 | 12 | 20251112-20251230 (3), 20260628-20261213 (11) |
+| D26 F71 | 14 | 20251112, 20261213 | 12 | 20251112-20251230 (3), 20260628-20261213 (11) |
+
+D127 F70 has two duplicate GUNWs among the 29. The pair across late October 2026 has a poor ionosphere screen in every frame and is repaired or left out (see [Ionospheric correction](#ionospheric-correction)).
+
+### Ascending and descending together
+
+| Ascending | Descending | Common area | Share of the Hot Springs area | Common periods |
+|---|---|---|---|---|
+| **A47 F20** | **D127 F70** | 39,200 km² | 49% (north) | 20251219-20260424 and 20260530-20261208 |
+| **A119 F20** | **D127 F70** | 25,600 km² | 98% | 20251106-20260117 and 20260622-20261207 |
+| A119 F20 | D26 F70 | 39,600 km² | 44% | 20251112-20251230 and 20260628-20261207 |
+| A47 F19 | D127 F71 | 36,500 km² | 0% | 20260623-20261208 |
+| A119 F19 | D26 F71 | 37,000 km² | 0% | 20251112-20251230 and 20260628-20261207 |
+| A47 F19 | D127 F70 | 4,000 km² | 42% (south) | 20260617-20261208 |
+
+- **D127 F70 cannot be joined across May 2026.** In the Hot Springs area the image of 2026-05-18 is incoherent with all others (0.05, the noise level), and 2026-04-24 to 2026-05-30 has 0.07. The two periods have to be processed separately, each with its own velocity.
+- **Images of two winters may close the gaps:** 2025-12-13 to 2026-12-08 has a coherence of 0.22 on D127 F70, the highest of all pairs across May 2026.
+- **A47 F19 is not needed** for the Hot Springs area: it covers the southern 43%, in a period in which A119 F20 covers all of it.
+
+### Dolphin or MintPy
+
+| | Dolphin (GSLC) | MintPy (GUNW) |
+|---|---|---|
+| Pixel | 15 m (`vfine`) | 80 m, here 160 m (2 x 2 looks) |
+| Area per run | limited by memory: 81 GB for the 3660 km² and 29 dates | whole frame, about 56,000 km² |
+| Run time | 45 to 60 min for the Hot Springs area | about 10 min per frame |
+| Ionosphere | GUNW screens, October pair repaired or left out | the same screens, the same options |
+
+**Dolphin** gives the result; MintPy cannot, because of its pixel size. MintPy is useful to check the ionosphere correction of a whole frame before the long dolphin runs, as both use the same screens.
 
 ## Next steps
 
-1. **Winter gaps:** repeat the coherence test of A119 F20 in January and February 2027 (`scripts/winter_gap_coherence.py`). Images of two winters may be coherent, as the leaves are off in both; that would link the 5 dates of last winter. Until then the series starts in June 2026.
-2. **Landslide candidates:** pick them in A47 only, the track with a full year. Use A119 and D127 to check a candidate, not to find one.
-3. **October screen on the whole frames:** bring the repair to the MintPy runs, which leave the pair out. Try A47 F19 first, where the uncorrected October step is known to leak into the velocity.
-4. **New dates:** extend A119 and D127 when the GUNWs of 2026-12-19 and 2026-12-20 are at the ASF. A longer series helps the 6-month runs more than any further correction.
-5. **Other NISAR projects:** set `repairDate12` or `excludeDate12` for the pair from P05023 to P05036 wherever a series crosses late October 2026.
+1. **First period of D127 F70:** run the Hot Springs area for 2025-10-26 to 2026-04-24 (13 dates). The existing A47 F20 run covers the same period in the northern half.
+2. **Vertical and horizontal:** combine A47 F20 with D127 F70 for each of the two periods in the northern half, and A119 F20 with D127 F70 from June 2026 in the whole area. The two periods check each other.
+3. **Larger area:** extend to the 39,200 km² that A47 F20 and D127 F70 share, about 11 times the present area. By memory this needs 3 to 4 tiles on a 1 TB node.
+4. **Join the periods:** repeat the coherence test in January and February 2027 (`scripts/winter_gap_coherence.py`). If two winters are coherent, both periods of D127 F70 and the winter dates of A119 F20 can be linked.
+5. **October screen:** choose between repaired and left out for each run from the whole-frame MintPy comparison.
 
 ## Velocity maps
 
@@ -126,7 +171,7 @@ Longest period with an ionosphere correction from GUNWs. A gap is a period that 
 | A47 F19 | 15 of 16 | 20260617-20261214 | 20251219, gap of 180 days | only by one isolated date |
 | A119 F20 | 13 of 19 | 20260622-20261207 | 5 dates 20251106-20260117, gap of 156 days; 20261219, no GUNW yet | no: incoherent across the gap (see below) |
 | A119 F19 | 13 of 19 | 20260622-20261207 | as A119 F20 | probably not: the same 156 to 180 days, not measured |
-| D127 F70 | 15 of 30 | 20260530-20261208 | 14 dates 20251026-20260518, separated by incoherent pairs; 20261220, no GUNW yet | no; 20251026-20260424 (13 dates) is good as a separate series |
+| D127 F70 | 15 of 30 | 20260530-20261208 | 14 dates 20251026-20260518, separated by incoherent pairs; 20261220, no GUNW yet | not as one series; 20251026-20260424 (13 dates) is good as a separate one |
 | D127 F71 | 13 of 19 | 20260623-20261208 | 5 dates 20251026-20260118, gap of 156 days; 20261220, no GUNW yet | probably not: the same 156 to 180 days, not measured |
 | D26 F70 | 11 of 14 | 20260628-20261213 | 3 dates 20251112-20251230, gap of 180 days | probably not: the same 156 to 180 days, not measured |
 | D26 F71 | 11 of 14 | 20260628-20261213 | as D26 F70 | probably not: the same 156 to 180 days, not measured |
