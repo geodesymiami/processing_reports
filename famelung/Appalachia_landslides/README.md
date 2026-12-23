@@ -1,12 +1,12 @@
-# Appalachia landslides: Hot Springs area, NISAR A47 at 5 m (vvfine)
+# Appalachia landslides: Hot Springs and Pigeon River Gorge, NISAR at 5 m (vvfine)
 
 ## Summary
 
-Two areas near Hot Springs (Tennessee–North Carolina border) were processed at 5 m pixels (`--resolution vvfine`) as `--stack` children of the whole-frame run of NISAR ascending track 47, frame 20, with the ionosphere correction of that frame. Two possible slides stand out, Del Rio (TN) and Jones Meadow (NC); elsewhere the velocities of ±10 cm/yr over 10 months follow slope direction rather than landslide shapes. MintPy runs on the NISAR GUNWs of 8 whole frames (tracks A47, A119, D127, D26) have 11 to 29 dates; only A47 frame 20 is clean, the others show frame-wide signals of 10 to 50 cm/yr.
+Two areas near Hot Springs (Tennessee–North Carolina border) were processed at 5 m pixels (`--resolution vvfine`) as `--stack` children of the whole-frame run of NISAR ascending track 47, frame 20, with the ionosphere correction of that frame. Two possible slides stand out, Del Rio (TN) and Jones Meadow (NC); elsewhere the velocities of ±10 cm/yr over 10 months follow slope direction rather than landslide shapes. The Pigeon River Gorge was processed the same way on ascending track 47 and descending track 127: the ascending run is usable where the frame covers it (61% of the area), the descending velocity is not usable because its ionosphere correction jumps in May 2026. MintPy runs on the NISAR GUNWs of 8 whole frames (tracks A47, A119, D127, D26) have 11 to 29 dates; only A47 frame 20 is clean, the others show frame-wide signals of 10 to 50 cm/yr.
 
 ## Conclusion
 
-Del Rio (about -10 cm/yr over a 350 m wide slope) and Jones Meadow (about +10 cm/yr next to -5 cm/yr within 150 m) are candidates, not confirmed slides. Across both areas the velocity changes sign between opposite valley sides (correlation with the east-west slope -0.32 and -0.35), and the two runs reproduce the same pattern where they overlap (correlation 0.68). Whether this is downslope creep or an artifact of the geometry or the DEM is open; the series has 24 dates in 10 months and no second track yet.
+Del Rio (about -10 cm/yr over a 350 m wide slope) and Jones Meadow (about +10 cm/yr next to -5 cm/yr within 150 m) are candidates, not confirmed slides. Across both areas the velocity changes sign between opposite valley sides (correlation with the east-west slope -0.32 and -0.35), and the two runs reproduce the same pattern where they overlap (correlation 0.68). Whether this is downslope creep or an artifact of the geometry or the DEM is open; the series has 24 dates in 10 months. The descending run of the Pigeon River Gorge, meant as the second track, first needs a corrected ionosphere.
 
 ## Possible slides
 
@@ -26,6 +26,22 @@ Same color scale, satellite background and contours; each run keeps its own refe
 | Hot Springs West, 2025-12-19 to 2026-10-15 (24 dates) | Hot Springs East, 2025-12-19 to 2026-10-15 (24 dates) |
 |---|---|
 | [![](images/insarmaps/hotsprings_west.jpg)](http://149.165.153.50/start/35.9350/-83.0381/12.0?flyToDatasetCenter=false&startDataset=NISAR_asc_047_dolphin_15-13-13-1-1_20251219-20261015_N3589W08317_N3598W08317_N3598W08291_N3589W08291&colorscale=velocity&minScale=-10&maxScale=10&contours=true&background=satellite) | [![](images/insarmaps/hotsprings_east.jpg)](http://149.165.153.50/start/35.9950/-82.8154/11.4?flyToDatasetCenter=false&startDataset=NISAR_asc_047_dolphin_15-13-13-1-1_20251219-20261015_N3588W08300_N3611W08300_N3611W08264_N3588W08264&colorscale=velocity&minScale=-10&maxScale=10&contours=true&background=satellite) |
+
+## Pigeon River Gorge, ascending and descending
+
+Same color scale, background and contours as the Hot Springs images; each run keeps its own reference point. Made by `scripts/make_images.bash`.
+
+| A47 F20, 2025-12-19 to 2026-10-15 (24 dates) | D127 F70, 2025-10-26 to 2026-12-08 (29 dates), **not usable** |
+|---|---|
+| [![](images/insarmaps/pigeonriver_a47.jpg)](http://149.165.153.50/start/35.8870/-82.9045/11.4?flyToDatasetCenter=false&startDataset=NISAR_asc_047_dolphin_15-13-13-1-1_20251219-20261015_N3579W08312_N3598W08312_N3598W08269_N3579W08269&colorscale=velocity&minScale=-10&maxScale=10&contours=true&background=satellite) | [![](images/insarmaps/pigeonriver_d127.jpg)](http://149.165.153.50/start/35.8870/-82.9045/11.4?flyToDatasetCenter=false&startDataset=NISAR_desc_127_dolphin_15-13-13-1-1_20251026-XXXXXXXX_N3579W08312_N3598W08312_N3598W08269_N3579W08269&colorscale=velocity&minScale=-10&maxScale=10&contours=true&background=satellite) |
+
+- **A47:** no data in the south-east, where frame 20 ends. The narrow red line along that edge is an edge artifact.
+- **D127:** the whole area is below -10 cm/yr (median -96 cm/yr). This is an error of the ionosphere correction, not motion: the median displacement is within 2 cm until 2026-04-24, then drops to -21 cm on 2026-05-18 and -75 cm on 2026-05-30 and stays there.
+
+| D127, spread over the area (2nd to 98th percentile) | 2026-04-24 | 2026-05-18 | 2026-05-30 | 2026-12-08 |
+|---|---|---|---|---|
+| Ionosphere correction | 8 cm | 63 cm | 129 cm | 139 cm |
+| Displacement before corrections | 13 cm | 35 cm | 25 cm | 19 cm |
 
 ## Frame used as stack
 
@@ -89,12 +105,17 @@ Velocity of each run relative to its central reference pixel, 2nd and 98th perce
 |---|---|---|---|---|---|
 | Hot Springs West | 35.89:35.98,-83.166:-82.91 | HotSpringsWestNisarA47 | 2191 x 4705 | 84% | 35 min, 6 min, 2 min, 3 min |
 | Hot Springs East | 35.89:36.1,-82.99:-82.64 | HotSpringsEastNisarA47 | 4896 x 6487 | 73% | 1 h 42 min, 16 min, 7 min, 6 min |
+| Pigeon River Gorge | 35.797:35.977,-83.114:-82.694 | PigeonRiverGorgeNisarA47 | 4291 x 7742 | 61% | 1 h 12 min, 12 min, 6 min, 8 min |
+| Pigeon River Gorge | 35.797:35.977,-83.114:-82.694 | PigeonRiverGorgeNisarD127 | 4291 x 7742 | 90% | 1 h 35 min, 17 min, 7 min, 11 min |
 
-- **Data:** NISAR GSLC frequency A, ascending track 47, frame 20, linked from the whole-frame project `AppalachiaF20NisarA47` (no own download).
+The two Pigeon River Gorge runs ran at the same time on one 96-core, 1 TB node, with a peak memory of 224 GB each (phase linking).
+
+- **Data:** NISAR GSLC frequency A, ascending track 47, frame 20, linked from the whole-frame project `AppalachiaF20NisarA47` (no own download); PigeonRiverGorgeNisarD127 uses descending track 127, frame 70, from `AppalachiaF70NisarD127`.
 - **Dolphin:** half-window 6x6 (window 13x13), strides 1x1, ministack 15, 5 m pixels, OPERA troposphere correction, linear deramp.
-- **Dates:** 24 dates, 2025-12-19 to 2026-10-15 (`--start-date 20251214 --end-date 20261016`): of the 32 dates of the frame, 3 at the beginning and 5 at the end were removed because the ionospheric correction failed on them. Dolphin of the Hot Springs runs ran on all 32 dates; the HDF-EOS5 files keep the 24.
-- **Ionosphere:** GUNW correction of the whole frame with all 32 dates (`AppalachiaF20NisarA47/dolphin_coarse_ms15_all/iono_gunw`, 100 m pixels, reference 2025-11-01), warped onto the 5 m grid of each child. The Hot Springs time series have all 32 dates, which only this correction covers; the 24-date frame run's correction (`dolphin_coarse_ms15/iono_gunw`) would need the Hot Springs runs redone with the date window from `dolphin_wrapped`.
-- **Coverage:** both images have no data south of a diagonal line (about 35.92 N in the east to 35.89 N in the west); the cause is not checked. With all 32 dates the frame run's valid area was only a strip of frame 20; the 24-date run covers the whole frame.
+- **Dates (Hot Springs):** 24 dates, 2025-12-19 to 2026-10-15 (`--start-date 20251214 --end-date 20261016`): of the 32 dates of the frame, 3 at the beginning and 5 at the end were removed because the ionospheric correction failed on them. Dolphin of the Hot Springs runs ran on all 32 dates; the HDF-EOS5 files keep the 24.
+- **Ionosphere (Hot Springs):** GUNW correction of the whole frame with all 32 dates (`AppalachiaF20NisarA47/dolphin_coarse_ms15_all/iono_gunw`, 100 m pixels, reference 2025-11-01), warped onto the 5 m grid of each child. The Hot Springs time series have all 32 dates, which only this correction covers; the 24-date frame run's correction (`dolphin_coarse_ms15/iono_gunw`) would need the Hot Springs runs redone with the date window from `dolphin_wrapped`.
+- **Dates and ionosphere (Pigeon River Gorge):** A47 has the same 24 dates, used from `dolphin_wrapped` on, with its own GUNW correction (`iono_gunw`, reference 2025-12-19). D127 has 29 dates and uses the correction of its parent (`AppalachiaF70NisarD127/dolphin_coarse/iono_gunw`, reference 2025-10-26).
+- **Coverage:** the A47 images have no data south of a diagonal line, the southern edge of frame 20. With all 32 dates the frame run's valid area was only a strip of frame 20; the 24-date run covers the whole frame.
 
 ## Commands
 
@@ -107,6 +128,13 @@ minsarIsce3App.bash 35.89:35.98,-83.166:-82.91 HotSpringsWest --flight-dir asc -
 minsarIsce3App.bash 35.89:35.98,-83.166:-82.91 HotSpringsWest --flight-dir asc --platform NISAR --stack AppalachiaF20NisarA47 --resolution vvfine --start dolphin_2_he5 --start-date 20251214 --end-date 20261016
 minsarIsce3App.bash 35.89:36.1,-82.99:-82.64 HotSpringsEast --flight-dir asc --platform NISAR --stack AppalachiaF20NisarA47 --resolution vvfine --start dolphin_wrapped
 minsarIsce3App.bash 35.89:36.1,-82.99:-82.64 HotSpringsEast --flight-dir asc --platform NISAR --stack AppalachiaF20NisarA47 --resolution vvfine --start dolphin_2_he5 --start-date 20251214 --end-date 20261016
+```
+
+The two Pigeon River Gorge runs differ in the parent (track and frame) and the date window.
+
+```
+minsarIsce3App.bash 35.797:35.977,-83.114:-82.694 PigeonRiverGorge --stack AppalachiaF20NisarA47 --resolution vvfine --tropo-method opera --start-date 20251214 --end-date 20261016
+minsarIsce3App.bash 35.797:35.977,-83.114:-82.694 PigeonRiverGorge --stack AppalachiaF70NisarD127 --resolution vvfine --tropo-method opera --start-date 20251001 --end-date 20261208
 ```
 
 The 8 whole-frame runs differ in track, frame and start date; F20 A119 and F71 D127 were restarted from their templates.
@@ -131,6 +159,13 @@ Linear fit of the displacement time series over all valid pixels, LOS velocity i
 |---|---|---|---|---|---|---|
 | Hot Springs West | -9.9 | -1.7 | 4.0 | 0.06 | -0.32 | 0.02 |
 | Hot Springs East | -9.7 | -1.7 | 4.6 | 0.08 | -0.35 | -0.01 |
+| Pigeon River Gorge A47 | -12.1 | -3.1 | 3.4 | -0.04 | -0.28 | 0.00 |
+| Pigeon River Gorge D127 (not usable) | -182.5 | -95.6 | -15.4 | -0.35 | -0.02 | -0.03 |
+| Pigeon River Gorge D127, no ionosphere correction | -11.0 | 0.4 | 10.0 | | 0.06 | |
+
+The Pigeon River Gorge rows use every 4th pixel in both directions. The last row is a test outside the workflow: the time series before correction, minus the OPERA troposphere, with a linear ramp removed from the velocity; it is not in insarmaps.
+
+Pigeon River Gorge A47 against the Hot Springs runs in their overlap: correlation 0.80 with West (median difference -1.0, standard deviation of the difference 2.8 cm/yr) and 0.50 with East (-1.7 and 5.4 cm/yr).
 
 Overlap of the two runs (35.89 to 35.98 N, 82.99 to 82.91 W, 155,000 sample points): correlation 0.68, median difference -2.0 cm/yr (different reference points), standard deviation of the difference 3.9 cm/yr against 5.3 (West) and 3.8 (East) cm/yr.
 
@@ -141,7 +176,10 @@ Overlap of the two runs (35.89 to 35.98 N, 82.99 to 82.91 W, 155,000 sample poin
 - **Hot Springs West:** the map is a mosaic of blue and yellow-red patches a few hundred meters across that follow the valley sides along the French Broad River; the river itself and the flat valley floor are near zero. A few compact red spots sit on steep slopes (e.g. at the north-west corner), but they are no stronger than the slope pattern around them.
 - **Hot Springs East:** the same slope pattern in the south (the Unaka Mountains), plus broader areas of -5 to -10 cm/yr in the north-east and centre that do not follow single slopes. These broad areas are larger than a landslide and look like residual atmosphere or ionosphere.
 - **Comparison:** the two runs share the slope pattern in their overlap (correlation 0.68), so it is in the data and not noise of one phase linking. The velocity does not depend on height (correlation below 0.1), which rules out a height-dependent troposphere, but it depends on the east-west slope: slopes rising to the east have lower values. NISAR looks left, so on this ascending track it looks west from the east; these slopes face away from the satellite.
+- **Pigeon River Gorge A47:** the same slope pattern as in the Hot Springs runs, with a wide area of -5 to below -10 cm/yr on both sides of the gorge in the centre. No single landslide was picked. Its ionosphere correction comes from the 24 good dates only, unlike that of the Hot Springs runs; the good agreement with Hot Springs West shows that the slope pattern there does not depend on that choice. The agreement with Hot Springs East is weaker, cause not checked.
+- **Pigeon River Gorge D127:** the jump of May 2026 is in the ionosphere correction of the parent frame (`AppalachiaF70NisarD127`), so every `--stack` child of that frame has it. Without the correction the velocity is within about ±10 cm/yr and hardly depends on the east-west slope (0.06, against -0.28 in A47). Its correlation with A47 is 0.21. As ionosphere is then left in, this version is not good enough to decide between creep and artifact.
 - **Open questions:**
-  - Downslope creep or artifact? Downslope motion on a slope facing away from the satellite (west and down) is away from it, as seen, and on slopes facing it the horizontal part is toward it; but a DEM or geolocation error would also give opposite signs on opposite slopes. The HDF-EOS5 files carry no perpendicular baseline (0), so a DEM error cannot be fitted. A descending track (or a longer series) would separate the two.
+  - Which GUNW causes the jump of the D127 ionosphere correction (the pairs around 2026-05-18 are the first to check), and whether it also explains the values below -20 cm/yr of the D127 F70 MintPy run.
+  - Downslope creep or artifact? Downslope motion on a slope facing away from the satellite (west and down) is away from it, as seen, and on slopes facing it the horizontal part is toward it; but a DEM or geolocation error would also give opposite signs on opposite slopes. The HDF-EOS5 files carry no perpendicular baseline (0), so a DEM error cannot be fitted. A descending track with a working ionosphere correction (or a longer series) would separate the two.
   - The ionosphere correction comes from a 100 m frame run whose early dates jump by up to 0.7 m; the date window removes those dates from the files, but the correction is still referenced to 2025-11-01.
-  - Why the Hot Springs runs have no data south of the diagonal line, and the all-dates frame run only a strip.
+  - Why the all-dates frame run has only a strip of valid data.

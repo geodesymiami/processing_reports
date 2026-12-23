@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Insarmaps screenshots: possible slides (URLs as picked in insarmaps), the HotSprings vvfine --stack runs, and the frame run used as stack (small).
+# Insarmaps screenshots: possible slides (URLs as picked in insarmaps), the HotSprings and PigeonRiverGorge vvfine --stack runs, and the frame run used as stack (small).
 # One color scale (cm/yr); each run keeps its own reference point.
 # Dataset names come from the insarmaps.log of each project.
 set -eo pipefail
@@ -10,17 +10,18 @@ OUT="$(cd "$(dirname "$0")/.." && pwd)/images/insarmaps"
 SHOT="$SCRATCHDIR/pw_venv/bin/python $MINSAR_HOME/minsar/utils/insarmaps_screenshot.py"
 export PLAYWRIGHT_BROWSERS_PATH=$SCRATCHDIR/pw_browsers
 
-declare -A VIEW=( [west]="35.9350/-83.0381/12.0" [east]="35.9950/-82.8154/11.4" )
-declare -A PROJECT=( [west]="HotSpringsWestNisarA47" [east]="HotSpringsEastNisarA47" )
+declare -A VIEW=( [west]="35.9350/-83.0381/12.0" [east]="35.9950/-82.8154/11.4" [a47]="35.8870/-82.9045/11.4" [d127]="35.8870/-82.9045/11.4" )
+declare -A PROJECT=( [west]="HotSpringsWestNisarA47" [east]="HotSpringsEastNisarA47" [a47]="PigeonRiverGorgeNisarA47" [d127]="PigeonRiverGorgeNisarD127" )
+declare -A IMAGE=( [west]="hotsprings_west" [east]="hotsprings_east" [a47]="pigeonriver_a47" [d127]="pigeonriver_d127" )
 
 args=()
 : > "$OUT/urls.txt"
-for site in west east; do
+for site in west east a47 d127; do
   log="$SCRATCHDIR/${PROJECT[$site]}/insarmaps.log"
   dataset=$(grep -o "startDataset=[^& ]*" "$log" | tail -n 1 | cut -d= -f2)
   url="$HOST/start/${VIEW[$site]}?flyToDatasetCenter=false&startDataset=$dataset&colorscale=velocity&minScale=-$SCALE&maxScale=$SCALE&contours=true&background=satellite"
   echo "$site $url" >> "$OUT/urls.txt"
-  args+=("$url" "$OUT/hotsprings_$site.jpg")
+  args+=("$url" "$OUT/${IMAGE[$site]}.jpg")
 done
 declare -A SLIDE=(
   [jonesmeadow]="$HOST/start/36.0236/-82.7002/16.6209?startDataset=NISAR_asc_047_dolphin_15-13-13-1-1_20251219-20261015_N3588W08300_N3611W08300_N3611W08264_N3588W08264&flyToDatasetCenter=false&colorscale=velocity&pixelSize=10&background=satellite&contours=true&minScale=-$SCALE&maxScale=$SCALE&profile=36.02332%2C-82.70338%2C36.02466%2C-82.70022"
