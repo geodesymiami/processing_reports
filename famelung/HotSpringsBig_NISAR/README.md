@@ -29,7 +29,7 @@ Periods linked by coherent GUNWs, whose ionosphere screens correct the time seri
 
 ## Combinations to be used for horizontal and vertical
 
-Black box: Hot Springs area (AOI). Darker: covered by both tracks. Velocity maps: line of sight, -10 to +10 cm/yr, positive toward the satellite; click to open in insarmaps.
+Black box: Hot Springs area (AOI). Darker: covered by both tracks. Red: interstates, blue lines: rivers (© OpenStreetMap contributors). Velocity maps: line of sight, -10 to +10 cm/yr, positive toward the satellite; click to open in insarmaps.
 
 ### 1. A47 + D127: 318 days, northern half
 

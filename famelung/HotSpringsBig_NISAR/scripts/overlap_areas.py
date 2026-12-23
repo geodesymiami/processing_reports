@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Common area (zoom on the Hot Springs area) and common periods of the ascending/descending combinations (images/overlap_N.png)."""
-import argparse
+import argparse, json
 from datetime import datetime as T
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt, matplotlib.dates as mdates
+from matplotlib.patheffects import withStroke
 from matplotlib.patches import Patch
 import cartopy.crs as ccrs
 import numpy as np
@@ -11,6 +12,19 @@ ASC, DESC, ALPHA = "#f4a07a", "#7fb2e5", .6
 COMMON = "#9f8fcb"
 PERIODS = {"F20 A47": ["20251219-20261214"], "F20 A119": ["20251106-20260117", "20260622-20261207"], "F70 D127": ["20251026-20260424", "20260530-20261208"]}
 PAIRS = [("F20 A47", "F70 D127"), ("F20 A119", "F70 D127")]
+
+ROAD, RIVER = "#c62828", "#0b4f9e"
+# label: lon, lat
+LABELS = {"I-40": (-83.06, 35.80), "I-26": (-82.56, 35.90), "I-81": (-83.10, 36.19),
+          "French Broad": (-82.98, 35.945), "Pigeon": (-83.235, 35.87), "Nolichucky": (-82.95, 36.12)}
+
+def roads_rivers(ax):
+    for name, parts in json.loads((ROOT / "data/map_lines.json").read_text()).items():
+        road = name.startswith("I-")
+        for p in parts: ax.plot(*zip(*p), color=ROAD if road else RIVER, lw=1.6 if road else 1.3, zorder=3)
+    for name, (lo, la) in LABELS.items():
+        ax.text(lo, la, name, color=ROAD if name.startswith("I-") else RIVER, fontsize=8.5, ha="center", va="center", weight="bold" if name.startswith("I-") else "normal",
+                style="normal" if name.startswith("I-") else "italic", zorder=5, path_effects=[withStroke(linewidth=2.5, foreground="white")])
 
 def periods(frame):
     return [tuple(T.strptime(d, "%Y%m%d") for d in p.split("-")) for p in PERIODS[frame]]
@@ -26,6 +40,7 @@ def draw(n, lon, lat, masks, asc, desc):
     base(ax, (-83.45, -82.35, 35.55, 36.23)); towns(ax)
     for k, c in ((asc, ASC), (desc, DESC)): ax.contourf(lon, lat, masks[k].astype(float), [.5, 1.5], colors=[c], alpha=ALPHA)
     ax.contourf(lon, lat, (masks[asc] & masks[desc]).astype(float), [.5, 1.5], colors=[COMMON])
+    roads_rivers(ax)
     ax.legend(handles=[Patch(color=c, alpha=ALPHA, label=name(k)) for k, c in ((asc, ASC), (desc, DESC))] + [Patch(color=COMMON, label="both")], loc="lower left", ncol=3, fontsize=9, columnspacing=1)
     ax.set_title(f"{round(area, -1):,.0f} km², {share:.0f}% of the AOI", fontsize=12)
     bx = fig.add_axes([.58, .2, .40, .55])

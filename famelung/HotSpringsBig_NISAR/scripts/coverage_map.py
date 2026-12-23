@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 import cartopy.crs as ccrs, cartopy.feature as cfeature
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+from matplotlib.patheffects import withStroke
 import numpy as np
 from scipy.ndimage import binary_fill_holes
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,7 +19,7 @@ def base(ax, extent):
     s, n, w, e = AOI; ax.plot([w, e, e, w, w], [s, s, n, n, s], "k", lw=2)
 
 def towns(ax):
-    for t, (la, lo) in TOWNS.items(): ax.plot(lo, la, "k.", ms=5); ax.text(lo + .015, la + .008, t, fontsize=9)
+    for t, (la, lo) in TOWNS.items(): ax.plot(lo, la, "k.", ms=6, zorder=6); ax.text(lo + .015, la + .008, t, fontsize=9, zorder=6, path_effects=[withStroke(linewidth=2.5, foreground="white")])
 
 def main():
     argparse.ArgumentParser(description=__doc__, epilog="Examples:\n  coverage_map.py", formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
