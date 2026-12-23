@@ -100,7 +100,7 @@ All combinations by frame:
 1. **Vertical and horizontal** are on hold until the tracks [agree better](#a47-and-a119-over-the-same-dates) over the same dates. They follow for the [three combinations](#combinations-used-for-vertical-and-horizontal).
 2. **Larger area:** extend to the 39,200 km² that A47 F20 and D127 F70 share, about 11 times the present area. By memory this needs 3 to 4 tiles on a 1 TB node.
 3. **Join the periods:** repeat the coherence test in January and February 2027 (`scripts/winter_gap_coherence.py`). If two winters are coherent, both periods of D127 F70 and the winter dates of A119 F20 can be linked.
-4. **October screen of D127:** compare repaired and left out in the Hot Springs area over the same dates, as done for A47 and A119, where leaving it out is better.
+4. **Frame edges:** mask the stripes and the rim along the eastern edge of D127 before combining it with an ascending track.
 
 ## Velocity maps
 
@@ -108,17 +108,17 @@ Line-of-sight velocity, -10 to +10 cm/yr, positive toward the satellite. The ref
 
 | A47 F20, 2025-12-19 to 2026-12-14 (29 dates) | A119 F20, 2026-06-22 to 2026-12-07 (13 dates) | D127 F70, 2026-05-30 to 2026-12-08 (15 dates) |
 |---|---|---|
-| [![](images/insarmaps/hotspringsbig_a47.jpg)](http://149.165.153.50/start/35.8910/-82.9053/10.0?flyToDatasetCenter=false&startDataset=NISAR_asc_047_dolphin_15-13-13-3-3_20251219-XXXXXXXX_N3564W08331_N3614W08331_N3614W08250_N3564W08250&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=35.98883&refPointLon=-82.98195) | [![](images/insarmaps/hotspringsbig_a119.jpg)](http://149.165.153.50/start/35.8910/-82.9053/10.0?flyToDatasetCenter=false&startDataset=NISAR_asc_119_dolphin_15-13-13-3-3_20260622-XXXXXXXX_N3564W08331_N3614W08331_N3614W08250_N3564W08250&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=35.78173&refPointLon=-82.93145) | [![](images/insarmaps/hotspringsbig_d127.jpg)](http://149.165.153.50/start/35.8910/-82.9053/10.0?flyToDatasetCenter=false&startDataset=NISAR_desc_127_dolphin_15-13-13-3-3_20260530-XXXXXXXX_N3564W08331_N3614W08331_N3614W08250_N3564W08250&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=35.90718&refPointLon=-82.78192) |
+| [![](images/insarmaps/hotspringsbig_a47.jpg)](http://149.165.153.50/start/35.8910/-82.9053/10.0?flyToDatasetCenter=false&startDataset=NISAR_asc_047_dolphin_15-13-13-3-3_20251219-XXXXXXXX_N3564W08331_N3614W08331_N3614W08250_N3564W08250&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=35.98883&refPointLon=-82.98195) | [![](images/insarmaps/hotspringsbig_a119.jpg)](http://149.165.153.50/start/35.8910/-82.9053/10.0?flyToDatasetCenter=false&startDataset=NISAR_asc_119_dolphin_15-13-13-3-3_20260622-XXXXXXXX_N3564W08331_N3614W08331_N3614W08250_N3564W08250&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=35.78173&refPointLon=-82.93145) | [![](images/insarmaps/hotspringsbig_d127.jpg)](http://149.165.153.50/start/35.8910/-82.9053/10.0?flyToDatasetCenter=false&startDataset=NISAR_desc_127_dolphin_15-13-13-3-3_20260530-XXXXXXXX_N3564W08331_N3614W08331_N3614W08250_N3564W08250&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=35.96612&refPointLon=-82.90354) |
 
-In the maps and statistics the October pair is left out for A47 and A119 and repaired for D127:
+In the maps and statistics the October pair is left out:
 
 | Run | Valid | 2nd to 98th percentile about the median (cm/yr) | Std. (cm/yr) |
 |---|---|---|---|
 | A47 | 49% | -5.6 to 4.8 | 4.3 |
 | A119 | 90% | -9.4 to 11.4 | 5.0 |
-| D127 | 89% | -9.5 to 10.9 | 5.4 |
+| D127 | 89% | -9.0 to 10.1 | 5.3 |
 
-Linear fit on every 4th pixel. Correlation of the velocities between tracks: A47 with A119 -0.11, A47 with D127 -0.01, A119 with D127 0.09.
+Linear fit on every 4th pixel. Correlation of the velocities between tracks: A47 with A119 -0.11, A47 with D127 0.01, A119 with D127 0.08.
 
 ### D127 F70 in winter
 
@@ -150,20 +150,22 @@ Velocities of the three runs from late June to December 2026 (A47 14 dates, A119
 
 | Smoothing | A47 std. (cm/yr) | A119 std. | D127 std. | A47 minus A119 std. | Corr. A47, A119 | Corr. A47, D127 | Corr. A119, D127 |
 |---|---|---|---|---|---|---|---|
-| none | 6.8 | 4.9 | 6.3 | 6.6 | 0.38 | 0.23 | 0.15 |
-| 0.5 km | 5.2 | 3.5 | 5.2 | 5.2 | 0.32 | 0.39 | 0.27 |
-| 5 km | 4.2 | 2.8 | 4.5 | 4.5 | 0.21 | 0.48 | 0.37 |
+| none | 6.8 | 4.9 | 5.7 | 6.6 | 0.38 | 0.20 | 0.14 |
+| 0.5 km | 5.2 | 3.5 | 4.5 | 5.2 | 0.32 | 0.37 | 0.26 |
+| 5 km | 4.2 | 2.8 | 3.7 | 4.5 | 0.21 | 0.49 | 0.37 |
 
-With the October screens of A47 and A119 repaired instead of left out:
+The October pair is left out in all three. With 0.5 km smoothing, by the handling of the pair:
 
-| Smoothing | A47 std. (cm/yr) | A119 std. | D127 std. | A47 minus A119 std. | Corr. A47, A119 | Corr. A47, D127 | Corr. A119, D127 |
-|---|---|---|---|---|---|---|---|
-| none | 7.9 | 5.4 | 6.3 | 7.0 | 0.50 | 0.35 | 0.33 |
-| 0.5 km | 6.6 | 4.1 | 5.2 | 5.7 | 0.52 | 0.54 | 0.53 |
-| 5 km | 5.7 | 3.5 | 4.5 | 5.0 | 0.51 | 0.64 | 0.68 |
+| October pair | A47 std. (cm/yr) | A119 std. | D127 std. | Corr. A47, A119 | Corr. A47, D127 | Corr. A119, D127 |
+|---|---|---|---|---|---|---|
+| repaired in all three | 6.6 | 4.1 | 5.2 | 0.52 | 0.54 | 0.53 |
+| left out in A47 and A119, repaired in D127 | 5.2 | 3.5 | 5.2 | 0.32 | 0.39 | 0.27 |
+| left out in all three | 5.2 | 3.5 | 4.5 | 0.32 | 0.37 | 0.26 |
 
-- **The tracks agree only weakly.** Part of the pattern they shared came from the repaired October screens: without them all correlations and the scatter are lower.
-- **It is not steady motion.** The velocities of the first and second half of the period have a correlation of 0.17 (A47), -0.29 (A119) and 0.06 (D127) without smoothing.
+- **Leaving the pair out is better in this area for all three tracks:** the velocity scatter is 15 to 20% lower.
+- **The tracks agree only weakly.** Part of the pattern they shared came from the repaired screens of A47 and A119. The repaired screen of D127 added scatter, but hardly any agreement.
+- **A47 and D127** keep a correlation of 0.5 over 5 km and more, although they look from opposite sides.
+- **It is not steady motion.** The velocities of the first and second half of the period have a correlation of 0.17 (A47), -0.29 (A119) and 0.03 (D127) without smoothing.
 - **Terrain height** does not explain what is left: removing a linear dependence on it does not lower the correlation between the tracks.
 - **The difference** between A47 and A119 is about as large as the velocities, so vertical and horizontal would mostly show errors.
 
@@ -206,7 +208,7 @@ Two keys handle the October pair, both keep all dates. They exist for MintPy (`m
 | A47 F19 | 20261015_20261027 | repaired |  |
 | A119 F20 | 20261020_20261101 | repaired | HotSpringsBigNisarA119: left out |
 | A119 F19 | 20261020_20261101 | repaired |  |
-| D127 F70 | 20261021_20261102 | repaired | HotSpringsBigNisarD127: repaired |
+| D127 F70 | 20261021_20261102 | repaired | HotSpringsBigNisarD127: left out |
 | D127 F71 | 20261021_20261102 | repaired |  |
 | D26 F70 | 20261014_20261026 | repaired |  |
 | D26 F71 | 20261014_20261026 | repaired |  |
@@ -324,7 +326,7 @@ Dolphin with window 13x13, strides 3x3, ministack 15, OPERA troposphere correcti
 
 ## Commands
 
-The three runs and the winter run differ in the parent (track and frame), the dates and the excluded pair; the later ones redo the HDF-EOS5 file with the pair repaired, and for A47 and A119 with it left out again.
+The three runs and the winter run differ in the parent (track and frame), the dates and the excluded pair; the later ones redo the HDF-EOS5 file with the pair repaired, and then left out again, which is the final version.
 
 ```
 minsarIsce3App.bash 35.657:36.125,-83.296:-82.510 HotSpringsBig --stack AppalachiaF20NisarA47 --resolution vfine --start-date 20251219 --end-date 20261214 --dolphin.ionosphericDelay.excludeDate12 20261015_20261027 --sleep 200
@@ -339,6 +341,7 @@ minsarIsce3App.bash $TE/HotSpringsBigNisarA119.template --stack AppalachiaF20Nis
 minsarIsce3App.bash $TE/HotSpringsBigNisarD127.template --stack AppalachiaF70NisarD127 --start ingest_insarmaps --end upload
 minsarIsce3App.bash $TE/HotSpringsBigNisarA47.template --stack AppalachiaF20NisarA47 --start dolphin_2_he5 --end upload --dolphin.ionosphericDelay.excludeDate12 20261015_20261027 --dolphin.ionosphericDelay.repairDate12 no
 minsarIsce3App.bash $TE/HotSpringsBigNisarA119.template --stack AppalachiaF20NisarA119 --start dolphin_2_he5 --end upload --dolphin.ionosphericDelay.excludeDate12 20261020_20261101 --dolphin.ionosphericDelay.repairDate12 no
+minsarIsce3App.bash $TE/HotSpringsBigNisarD127.template --stack AppalachiaF70NisarD127 --start dolphin_2_he5 --end upload --dolphin.ionosphericDelay.excludeDate12 20261021_20261102 --dolphin.ionosphericDelay.repairDate12 no
 ```
 
 ## Detailed conclusions
@@ -349,6 +352,6 @@ minsarIsce3App.bash $TE/HotSpringsBigNisarA119.template --stack AppalachiaF20Nis
 - **Comparison:** the tracks look from different directions, so equal velocities are not expected, but A47 and A119 are both ascending and should be similar. They are similar only weakly (correlation 0.4 over the same dates), and what they share is not steady. Over 6 months a leftover of 5 cm is 10 cm/yr.
 - **Other frames:** the 8 whole-frame MintPy runs, with the October pair left out and repaired, are in [Appalachia_landslides](../Appalachia_landslides/README.md#whole-frame-mintpy-runs-with-ionosphere-correction).
 - **Open questions:**
-  - What causes the patterns of June to December 2026, and how much of the D127 pattern comes from its repaired October screen.
+  - What causes the patterns of June to December 2026.
   - Whether images of two winters are coherent, which would link the dates of last winter.
   - Whether other NISAR projects have the same October error: it follows the product version, so any frame with images on both sides of the change is likely affected.
