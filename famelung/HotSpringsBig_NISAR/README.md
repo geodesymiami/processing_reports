@@ -29,6 +29,24 @@ D127 F70 has two duplicate GUNWs among the 29. The pair across late October 2026
 
 ### Ascending and descending together
 
+Frame boundaries, and the ascending/descending combination that covers each part in the two periods. Where several cover it, the one with the longest common period is shown. Made by `scripts/coverage_map.py`.
+
+![](images/map_frames.png)
+
+The Hot Springs area (black box):
+
+![](images/map_hotsprings.png)
+
+| Hot Springs area | Winter 2025/26 | June to December 2026 |
+|---|---|---|
+| North (49%) | **A47 F20 + D127 F70**, 2025-12-19 to 2026-04-24 | **A47 F20 + D127 F70**, 2026-05-30 to 2026-12-08 |
+| South and east (49%) | A119 F20 + D127 F70, 2025-11-06 to 2026-01-17 (5 ascending dates) | **A119 F20 + D127 F70**, 2026-06-22 to 2026-12-07 |
+| Eastern edge (2%) | A119 F20 + D26, 2025-11-12 to 2025-12-30 (3 descending dates) | A119 F20 + D26, 2026-06-28 to 2026-12-07 |
+
+In the south, A47 F19 could replace A119 F20 from 2026-06-17, without a longer period.
+
+All combinations by frame:
+
 | Ascending | Descending | Common area | Share of the Hot Springs area | Common periods |
 |---|---|---|---|---|
 | **A47 F20** | **D127 F70** | 39,200 km² | 49% (north) | 20251219-20260424 and 20260530-20261208 |
