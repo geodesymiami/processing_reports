@@ -267,6 +267,40 @@ The screens of the pairs before the gaps are good; only the link across the gap 
 
 The best links are from winter to late October and November, when the leaves are off, in spite of the longer time. The coherent area is scattered and too small to unwrap.
 
+**Velocity maps of these periods.** Whole-frame MintPy runs from [Appalachia_landslides](../Appalachia_landslides/README.md#whole-frame-mintpy-runs-with-the-october-screen-repaired), with the ionosphere correction and the October screen repaired. Line-of-sight velocity, -20 to +20 cm/yr, positive toward the satellite; the reference is a central pixel at the median velocity of each run. North on top, west on the left.
+
+| Ascending, A47 | Ascending, A119 |
+|---|---|
+| **A47 F20**, 2025-12-19 to 2026-12-14 (29 dates)<br>[![](../Appalachia_landslides/images/insarmaps/frame_repaired_AppalachiaF20NisarA47.jpg)](http://149.165.153.50/start/36.6129/-84.3413/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_047_mintpy_2-2_20251219-20261214_repaired&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=36.67315&refPointLon=-84.39888) | **A119 F20**, 2026-06-22 to 2026-12-07 (13 dates)<br>[![](../Appalachia_landslides/images/insarmaps/frame_repaired_AppalachiaF20NisarA119.jpg)](http://149.165.153.50/start/36.6181/-82.2414/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_119_mintpy_2-2_20260622-20261207_repaired&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=36.57660&refPointLon=-82.18656) |
+| **A47 F19**, 2026-06-17 to 2026-12-14 (15 dates)<br>[![](../Appalachia_landslides/images/insarmaps/frame_repaired_AppalachiaF19NisarA47.jpg)](http://149.165.153.50/start/34.6413/-83.5867/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_047_mintpy_2-2_20260617-20261214_repaired&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.72317&refPointLon=-83.43317) | **A119 F19**, 2026-06-22 to 2026-12-07 (13 dates)<br>[![](../Appalachia_landslides/images/insarmaps/frame_repaired_AppalachiaF19NisarA119.jpg)](http://149.165.153.50/start/34.6294/-81.4616/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_119_mintpy_2-2_20260622-20261207_repaired_F19&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.57541&refPointLon=-81.30004) |
+
+| Descending, D127 | Descending, D26 |
+|---|---|
+| **D127 F70**, 2026-05-30 to 2026-12-08 (15 dates)<br>[![](../Appalachia_landslides/images/insarmaps/frame_repaired_AppalachiaF70NisarD127.jpg)](http://149.165.153.50/start/36.6653/-83.6825/7.6?flyToDatasetCenter=false&startDataset=NISAR_desc_127_mintpy_2-2_20260530-20261208_repaired&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=36.67515&refPointLon=-83.53890) | **D26 F70**, 2026-06-28 to 2026-12-13 (11 dates)<br>[![](../Appalachia_landslides/images/insarmaps/frame_repaired_AppalachiaF70NisarD26.jpg)](http://149.165.153.50/start/36.6574/-81.5339/7.6?flyToDatasetCenter=false&startDataset=NISAR_desc_026_mintpy_2-2_20260628-20261213_repaired_F70&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=37.00321&refPointLon=-81.33179) |
+| **D127 F71**, 2026-06-23 to 2026-12-08 (13 dates)<br>[![](../Appalachia_landslides/images/insarmaps/frame_repaired_AppalachiaF71NisarD127.jpg)](http://149.165.153.50/start/34.6999/-84.2985/7.6?flyToDatasetCenter=false&startDataset=NISAR_desc_127_mintpy_2-2_20260623-20261208_repaired&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.89120&refPointLon=-84.71505) | **D26 F71**, 2026-06-28 to 2026-12-13 (11 dates)<br>[![](../Appalachia_landslides/images/insarmaps/frame_repaired_AppalachiaF71NisarD26.jpg)](http://149.165.153.50/start/34.6912/-82.3063/7.6?flyToDatasetCenter=false&startDataset=NISAR_desc_026_mintpy_2-2_20260628-20261213_repaired_F71&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.85704&refPointLon=-81.85066) |
+
+Only A47 F20, with a full year, is nearly free of frame-wide patterns. The others cover 5.5 to 6.5 months and have patterns of 10 to 20 cm/yr and more, too large and smooth for deformation.
+
+### Three largest overlap areas
+
+The ascending/descending frame pairs with the largest common area times longest common period. Map: common area in purple, Hot Springs area as black box. Bars: periods linked by usable GUNWs, with the common periods shaded. The velocity maps show the longest period of each frame, with the same color scale (-20 to +20 cm/yr) and references as above. Made by `scripts/overlap_areas.py` and `scripts/make_images_overlap.bash`.
+
+| Overlap in space and time | Ascending | Descending |
+|---|---|---|
+| ![](images/overlap_1.png) | **A47 F20**, 2025-12-19 to 2026-12-14 (29 dates)<br>[![](images/insarmaps/overlap_F20NisarA47.jpg)](http://149.165.153.50/start/36.6129/-84.3413/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_047_mintpy_2-2_20251219-20261214_repaired&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=36.67315&refPointLon=-84.39888) | **D127 F70**, 2026-05-30 to 2026-12-08 (15 dates)<br>[![](images/insarmaps/overlap_F70NisarD127.jpg)](http://149.165.153.50/start/36.6653/-83.6825/7.6?flyToDatasetCenter=false&startDataset=NISAR_desc_127_mintpy_2-2_20260530-20261208_repaired&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=36.67515&refPointLon=-83.53890) |
+| ![](images/overlap_2.png) | **A119 F20**, 2026-06-22 to 2026-12-07 (13 dates)<br>[![](images/insarmaps/overlap_F20NisarA119.jpg)](http://149.165.153.50/start/36.6181/-82.2414/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_119_mintpy_2-2_20260622-20261207_repaired&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=36.57660&refPointLon=-82.18656) | **D26 F70**, 2026-06-28 to 2026-12-13 (11 dates)<br>[![](images/insarmaps/overlap_F70NisarD26.jpg)](http://149.165.153.50/start/36.6574/-81.5339/7.6?flyToDatasetCenter=false&startDataset=NISAR_desc_026_mintpy_2-2_20260628-20261213_repaired_F70&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=37.00321&refPointLon=-81.33179) |
+| ![](images/overlap_3.png) | **A47 F19**, 2026-06-17 to 2026-12-14 (15 dates)<br>[![](images/insarmaps/overlap_F19NisarA47.jpg)](http://149.165.153.50/start/34.6413/-83.5867/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_047_mintpy_2-2_20260617-20261214_repaired&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.72317&refPointLon=-83.43317) | **D127 F71**, 2026-06-23 to 2026-12-08 (13 dates)<br>[![](images/insarmaps/overlap_F71NisarD127.jpg)](http://149.165.153.50/start/34.6999/-84.2985/7.6?flyToDatasetCenter=false&startDataset=NISAR_desc_127_mintpy_2-2_20260623-20261208_repaired&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.89120&refPointLon=-84.71505) |
+
+| | Pair | Common area | Longest common period | Further common period |
+|---|---|---|---|---|
+| **1** | A47 F20 + D127 F70 | 39,200 km² | 2026-05-30 to 2026-12-08, 192 days | 2025-12-19 to 2026-04-24, 126 days |
+| **2** | A119 F20 + D26 F70 | 39,600 km² | 2026-06-28 to 2026-12-07, 162 days | 2025-11-12 to 2025-12-30, 48 days |
+| **3** | A47 F19 + D127 F71 | 36,500 km² | 2026-06-23 to 2026-12-08, 168 days | none |
+
+- **1 is the best by far in time:** 318 days in two periods, at nearly the same area as 2. The D127 map shows only the second period; there is no whole-frame run of the first.
+- **1 and 3 adjoin** (same tracks, north and south), and together cover 75,700 km² from 2026-06-23 to 2026-12-08.
+- **A119 F19 + D26 F71 is nearly equal to 3:** 37,000 km² and 162 days, plus the 48 days of last winter, which have only 3 descending dates.
+
 ### What was tried
 
 | Method | State | Result |
