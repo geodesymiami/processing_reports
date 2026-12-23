@@ -2,11 +2,11 @@
 
 ## Summary
 
-Two areas near Hot Springs (Tennessee–North Carolina border) were processed at 5 m pixels (`--resolution vvfine`) as `--stack` children of the whole-frame run of NISAR ascending track 47, frame 20, with the ionosphere correction of that frame. Two possible slides stand out, Del Rio (TN) and Jones Meadow (NC); elsewhere the velocities of ±10 cm/yr over 10 months follow slope direction rather than landslide shapes. The Pigeon River Gorge was processed the same way on ascending track 47 and descending track 127: the ascending run is usable where the frame covers it (61% of the area), the descending velocity is not usable because its ionosphere correction jumps in May 2026. MintPy runs on the NISAR GUNWs of 8 whole frames (tracks A47, A119, D127, D26) have 11 to 29 dates; only A47 frame 20 is clean, the others show frame-wide signals of 10 to 50 cm/yr.
+Two areas near Hot Springs (Tennessee–North Carolina border) were processed at 5 m pixels (`--resolution vvfine`) as `--stack` children of the whole-frame run of NISAR ascending track 47, frame 20, with the ionosphere correction of that frame. Two possible slides stand out, Del Rio (TN) and Jones Meadow (NC); elsewhere the velocities of ±10 cm/yr over 10 months follow slope direction rather than landslide shapes. The Pigeon River Gorge was processed the same way on ascending track 47 and descending track 127: the ascending run is usable where the frame covers it (61% of the area), the descending velocity is not usable because its ionosphere correction jumps in May 2026. MintPy runs on the NISAR GUNWs of 8 whole frames (tracks A47, A119, D127, D26) have 11 to 29 dates; only A47 frame 20 is clean, the others show frame-wide signals of 10 to 50 cm/yr, which the ionosphere correction of the GUNWs reduces in five frames but does not remove.
 
 ## Conclusion
 
-Del Rio (about -10 cm/yr over a 350 m wide slope) and Jones Meadow (about +10 cm/yr next to -5 cm/yr within 150 m) are candidates, not confirmed slides. Across both areas the velocity changes sign between opposite valley sides (correlation with the east-west slope -0.32 and -0.35), and the two runs reproduce the same pattern where they overlap (correlation 0.68). Whether this is downslope creep or an artifact of the geometry or the DEM is open; the series has 24 dates in 10 months. The descending run of the Pigeon River Gorge, meant as the second track, first needs a corrected ionosphere.
+Del Rio (about -10 cm/yr over a 350 m wide slope) and Jones Meadow (about +10 cm/yr next to -5 cm/yr within 150 m) are candidates, not confirmed slides. Across both areas the velocity changes sign between opposite valley sides (correlation with the east-west slope -0.32 and -0.35), and the two runs reproduce the same pattern where they overlap (correlation 0.68). Whether this is downslope creep or an artifact of the geometry or the DEM is open; the series has 24 dates in 10 months. The descending run of the Pigeon River Gorge, meant as the second track, has to be redone with the dates from 2026-05-30 on: the two GUNWs with 2026-05-18 are incoherent there, and so is the period across that date. The whole-frame MintPy runs, also with ionosphere correction, are too noisy for landslide velocities except A47 frame 20.
 
 ## Possible slides
 
@@ -51,7 +51,7 @@ Same color scale, background and contours as the Hot Springs images; each run ke
 
 ## Whole-frame MintPy runs (GUNW), 8 frames
 
-MintPy on the NISAR GUNW interferograms of 2 frames each of ascending tracks 47 and 119 and descending tracks 127 and 26 (frames 20 and 70 north, 19 and 71 south), with ERA5 troposphere correction, ramp removal and DEM error correction (`--stop mintpy`). Where the ASF has no GUNW connecting two parts of the series, the run uses the longest connected period (`missing_GUNW_pairs.txt`).
+MintPy on the NISAR GUNW interferograms of 2 frames each of ascending tracks 47 and 119 and descending tracks 127 and 26 (frames 20 and 70 north, 19 and 71 south), with ERA5 troposphere correction, ramp removal and DEM error correction, without ionosphere correction (`--stop mintpy`). Where the ASF has no GUNW connecting two parts of the series, the run uses the longest connected period (`missing_GUNW_pairs.txt`).
 
 ### Dates
 
@@ -97,7 +97,50 @@ Velocity of each run relative to its central reference pixel, 2nd and 98th perce
 
 - **A47 F20** (29 dates, 12 months) is the only run within about ±5 cm/yr over the whole frame.
 - **A47 F19, A119 F20, D127 F71**: frame-wide patterns of 10 to 40 cm/yr (bands, ramps, patches tens of km across), too large and smooth for deformation; with 13-15 dates over 6 months, residual atmosphere or ionosphere maps directly into velocity.
-- **D127 F70** (29 dates): below -20 cm/yr over most of the frame, with noisy points in the centre and south-west, also with the MintPy reference; the cause (unwrapping errors, ionosphere or a bad date) is not checked yet.
+- **D127 F70** (29 dates): below -20 cm/yr over most of the frame, with noisy points in the centre and south-west, also with the MintPy reference; the two pairs with 2026-05-18 are incoherent over most of the frame.
+
+## Whole-frame MintPy runs with ionosphere correction
+
+The same 8 frames, with the `ionospherePhaseScreen` layer of the GUNWs subtracted (`mintpy.ionosphericDelay.method = split_spectrum`); all other steps are as above. The runs above loaded this layer but did not apply it. The insarmaps datasets have `second_` before the dates.
+
+- **Excluded screen, all frames:** the pair across late October 2026 (A47 20261015-20261027, A119 20261020-20261101, D127 20261021-20261102, D26 20261014-20261026). Subtracting its screen raises the scatter in every frame, e.g. from 1.0 to 2.9 rad in D127 F70. It is the first pair with product version P05036; no ionosphere is corrected across that step.
+- **Start date, D127 F70:** 2026-05-30 (`mintpy.network.startDate`), which leaves 15 of 29 dates. The two pairs with 2026-05-18 have a coherence of 0.09 (frame median) and no valid connected component over most of the frame, so neither their phase nor their ionosphere screen is usable. The other frames keep their dates.
+
+Same color scale as above, -20 to +20 cm/yr. The reference is moved to a central pixel at the median velocity of each run. Made by `scripts/make_images_frames_iono.bash`.
+
+### Ascending with ionosphere correction (A47, A119)
+
+| | A47 | A119 |
+|---|---|---|
+| **F20** | [![](images/insarmaps/frame_iono_AppalachiaF20NisarA47.jpg)](http://149.165.153.50/start/36.6129/-84.3413/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_047_mintpy_2-2_second_20251219-20261214&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=36.67315&refPointLon=-84.39888) | [![](images/insarmaps/frame_iono_AppalachiaF20NisarA119.jpg)](http://149.165.153.50/start/36.6181/-82.2414/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_119_mintpy_2-2_second_20260622-20261207&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=36.57660&refPointLon=-82.18656) |
+| **F19** | [![](images/insarmaps/frame_iono_AppalachiaF19NisarA47.jpg)](http://149.165.153.50/start/34.6413/-83.5867/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_047_mintpy_2-2_second_20260617-20261214&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.72317&refPointLon=-83.43317) | [![](images/insarmaps/frame_iono_AppalachiaF19NisarA119.jpg)](http://149.165.153.50/start/34.6294/-81.4616/7.6?flyToDatasetCenter=false&startDataset=NISAR_asc_119_mintpy_2-2_second_20260622-20261207_F19&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.57541&refPointLon=-81.30004) |
+
+### Descending with ionosphere correction (D127, D26)
+
+| | D127 | D26 |
+|---|---|---|
+| **F70** | [![](images/insarmaps/frame_iono_AppalachiaF70NisarD127.jpg)](http://149.165.153.50/start/36.6653/-83.6825/7.6?flyToDatasetCenter=false&startDataset=NISAR_desc_127_mintpy_2-2_second_20260530-20261208&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=36.67515&refPointLon=-83.53890) | [![](images/insarmaps/frame_iono_AppalachiaF70NisarD26.jpg)](http://149.165.153.50/start/36.6574/-81.5339/7.6?flyToDatasetCenter=false&startDataset=NISAR_desc_026_mintpy_2-2_second_20260628-20261213_F70&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=37.00321&refPointLon=-81.33179) |
+| **F71** | [![](images/insarmaps/frame_iono_AppalachiaF71NisarD127.jpg)](http://149.165.153.50/start/34.6999/-84.2985/7.6?flyToDatasetCenter=false&startDataset=NISAR_desc_127_mintpy_2-2_second_20260623-20261208&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.89120&refPointLon=-84.71505) | [![](images/insarmaps/frame_iono_AppalachiaF71NisarD26.jpg)](http://149.165.153.50/start/34.6912/-82.3063/7.6?flyToDatasetCenter=false&startDataset=NISAR_desc_026_mintpy_2-2_second_20260628-20261213_F71&colorscale=velocity&minScale=-20&maxScale=20&background=satellite&refPointLat=34.85704&refPointLon=-81.85066) |
+
+### Effect of the correction
+
+LOS velocity in cm/yr over all valid pixels: standard deviation, and 2nd to 98th percentile relative to the median.
+
+| Run | Dates | Std. without | Std. with | Range without | Range with |
+|---|---|---|---|---|---|
+| A47 F20 | 29 | 3.2 | 3.4 | -7.8 to 5.3 | -7.6 to 6.7 |
+| A47 F19 | 15 | 6.0 | 7.3 | -11.6 to 13.7 | -13.5 to 17.6 |
+| A119 F20 | 13 | 8.8 | 7.0 | -21.3 to 16.7 | -14.2 to 14.8 |
+| A119 F19 | 13 | 5.9 | 4.8 | -7.2 to 17.2 | -9.1 to 10.0 |
+| D127 F70 | 29 without, 15 with | 18.7 | 19.7 | -38.4 to 36.5 | -45.2 to 14.7 |
+| D127 F71 | 13 | 12.5 | 9.6 | -33.0 to 19.8 | -20.3 to 20.8 |
+| D26 F70 | 11 | 16.8 | 14.4 | -32.5 to 29.8 | -34.2 to 22.2 |
+| D26 F71 | 11 | 10.9 | 8.4 | -22.1 to 20.3 | -21.9 to 14.4 |
+
+- **Five frames improve** by 14 to 23% in standard deviation (A119, D26, D127 F71). Patterns of 10 to 20 cm/yr and more remain, larger than any expected deformation.
+- **A47 F20** hardly changes and stays the cleanest frame; it is the only one with a full year of data.
+- **A47 F19** has a larger velocity scatter although the correction works: the scatter of the single dates drops from about 4 to 2-3 cm. The step across the excluded October pair stays uncorrected and, with 7 weeks of data after it, maps into velocity (correlation 0.63). With a step solved for in October, the velocity scatter is 7.7 cm/yr without and 5.7 cm/yr with the correction.
+- **D127 F70** is not a direct comparison, as the dates differ. The noisy points in the centre and south-west are gone with the May pairs; bands along the northern and southern edges remain.
 
 ## Runs
 
@@ -151,6 +194,19 @@ minsarIsce3App.bash Appalachia --flight-dir desc --platform NISAR --asf.relative
 minsarIsce3App.bash Appalachia --flight-dir desc --platform NISAR --asf.relativeOrbit 26 --asf.frame 71 --whole-frame --start-date 20251001 --end-date auto --stop mintpy
 ```
 
+The runs with ionosphere correction differ in template and dates; the correction, the excluded screen and the MintPy start date of D127 F70 are set in the templates.
+
+```
+minsarIsce3App.bash $TE/AppalachiaF20NisarA47.template --whole-frame --start-date 20251219 --end-date 20261214 --start mintpy --stop mintpy
+minsarIsce3App.bash $TE/AppalachiaF19NisarA47.template --whole-frame --start-date 20260617 --end-date 20261214 --start mintpy --stop mintpy
+minsarIsce3App.bash $TE/AppalachiaF20NisarA119.template --whole-frame --start-date 20260622 --end-date 20261207 --start mintpy --stop mintpy
+minsarIsce3App.bash $TE/AppalachiaF19NisarA119.template --whole-frame --start-date 20260622 --end-date 20261207 --start mintpy --stop mintpy
+minsarIsce3App.bash $TE/AppalachiaF70NisarD127.template --whole-frame --start-date 20260530 --end-date 20261208 --start mintpy --stop mintpy
+minsarIsce3App.bash $TE/AppalachiaF71NisarD127.template --whole-frame --start-date 20260623 --end-date 20261208 --start mintpy --stop mintpy
+minsarIsce3App.bash $TE/AppalachiaF70NisarD26.template --whole-frame --start-date 20260628 --end-date 20261213 --start mintpy --stop mintpy
+minsarIsce3App.bash $TE/AppalachiaF71NisarD26.template --whole-frame --start-date 20260628 --end-date 20261213 --start mintpy --stop mintpy
+```
+
 ## Velocity statistics
 
 Linear fit of the displacement time series over all valid pixels, LOS velocity in cm/yr, and its correlation with the DEM height and slope.
@@ -178,8 +234,10 @@ Overlap of the two runs (35.89 to 35.98 N, 82.99 to 82.91 W, 155,000 sample poin
 - **Comparison:** the two runs share the slope pattern in their overlap (correlation 0.68), so it is in the data and not noise of one phase linking. The velocity does not depend on height (correlation below 0.1), which rules out a height-dependent troposphere, but it depends on the east-west slope: slopes rising to the east have lower values. NISAR looks left, so on this ascending track it looks west from the east; these slopes face away from the satellite.
 - **Pigeon River Gorge A47:** the same slope pattern as in the Hot Springs runs, with a wide area of -5 to below -10 cm/yr on both sides of the gorge in the centre. No single landslide was picked. Its ionosphere correction comes from the 24 good dates only, unlike that of the Hot Springs runs; the good agreement with Hot Springs West shows that the slope pattern there does not depend on that choice. The agreement with Hot Springs East is weaker, cause not checked.
 - **Pigeon River Gorge D127:** the jump of May 2026 is in the ionosphere correction of the parent frame (`AppalachiaF70NisarD127`), so every `--stack` child of that frame has it. Without the correction the velocity is within about ±10 cm/yr and hardly depends on the east-west slope (0.06, against -0.28 in A47). Its correlation with A47 is 0.21. As ionosphere is then left in, this version is not good enough to decide between creep and artifact.
+- **Whole frames, ionosphere correction:** the GUNW layer explains most of the scatter of the single interferograms (e.g. 4.8 to 1.1 rad in D127 F70, 2025-11-07 to 2025-12-13), but the velocity improves much less. Over 6 months a leftover of 5 cm is 10 cm/yr, and the uncorrected October step adds to it. A longer series should help more than another correction.
 - **Open questions:**
-  - Which GUNW causes the jump of the D127 ionosphere correction (the pairs around 2026-05-18 are the first to check), and whether it also explains the values below -20 cm/yr of the D127 F70 MintPy run.
+  - Why D127 F70 loses coherence across 2026-05-18: the northern quarter of the frame stays coherent, and in the gorge 2026-04-24 to 2026-05-30 is incoherent too (0.07), so it is not only that date.
+  - Whether the October 2026 screens are biased by the change of the product version (P05023 to P05036); reprocessed GUNWs of one version would show it.
   - Downslope creep or artifact? Downslope motion on a slope facing away from the satellite (west and down) is away from it, as seen, and on slopes facing it the horizontal part is toward it; but a DEM or geolocation error would also give opposite signs on opposite slopes. The HDF-EOS5 files carry no perpendicular baseline (0), so a DEM error cannot be fitted. A descending track with a working ionosphere correction (or a longer series) would separate the two.
   - The ionosphere correction comes from a 100 m frame run whose early dates jump by up to 0.7 m; the date window removes those dates from the files, but the correction is still referenced to 2025-11-01.
   - Why the all-dates frame run has only a strip of valid data.
