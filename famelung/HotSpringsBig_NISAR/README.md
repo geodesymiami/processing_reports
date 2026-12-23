@@ -162,7 +162,7 @@ The October pair is left out in all three. With 0.5 km smoothing, by the handlin
 | left out in A47 and A119, repaired in D127 | 5.2 | 3.5 | 5.2 | 0.32 | 0.39 | 0.27 |
 | left out in all three | 5.2 | 3.5 | 4.5 | 0.32 | 0.37 | 0.26 |
 
-- **Leaving the pair out is better in this area for all three tracks:** the velocity scatter is 15 to 20% lower.
+- **Leaving the pair out is better in this area for all three tracks:** the velocity standard deviation is 14 to 21% lower.
 - **The tracks agree only weakly.** Part of the pattern they shared came from the repaired screens of A47 and A119. The repaired screen of D127 added scatter, but hardly any agreement.
 - **A47 and D127** keep a correlation of 0.5 over 5 km and more, although they look from opposite sides.
 - **It is not steady motion.** The velocities of the first and second half of the period have a correlation of 0.17 (A47), -0.29 (A119) and 0.03 (D127) without smoothing.
