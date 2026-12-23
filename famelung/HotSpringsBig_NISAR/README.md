@@ -2,11 +2,19 @@
 
 ## Summary
 
-The area 35.657 to 36.125 N, 83.296 to 82.510 W was processed with dolphin at 15 m pixels on NISAR tracks A47, A119 and D127, leaving out the failed ionosphere screen of late October 2026. For the 8 whole Appalachia frames behind it, 146 of the 148 GUNW pairs at the ASF were checked for a usable ionosphere screen: 13 are bad, one per frame in October 2026 plus 5 incoherent ones.
+The area 35.657 to 36.125 N, 83.296 to 82.510 W was processed with dolphin at 15 m pixels on NISAR tracks A47, A119 and D127, with the failed ionosphere screen of late October 2026 repaired. For the 8 whole Appalachia frames behind it, 146 of the 148 GUNW pairs at the ASF were checked for a usable ionosphere screen: 13 are bad, one per frame in October 2026 plus 5 incoherent ones.
 
 ## Conclusion
 
-The October exclusion works: the step across it is as small as its neighbours in all three runs. The velocity maps are not yet reliable, as the three tracks show unrelated patterns of 5 to 10 cm/yr; A47, with a full year, is the cleanest but covers half of the area. The time series cannot be made longer by removing more GUNWs. Not everything has been tried: the October screens can be repaired instead of excluded (tested here on the interferograms, not in a time series), and split-spectrum on the images could bridge the winter gaps of the frames A119, D127 F71 and D26, if they are coherent.
+The velocity maps are not yet reliable: the three tracks show mostly unrelated patterns of 5 to 10 cm/yr. A47, with a full year, is the cleanest but covers half of the area. Repairing the October screen removes most of its error, but in this area it gives no better velocities than leaving the screen out. The time series cannot be made longer by removing more GUNWs; split-spectrum on the images could bridge the winter gaps of the frames A119, D127 F71 and D26, if they are coherent.
+
+## Next steps
+
+1. **Winter gaps:** measure the coherence of A119 F20 between 2026-01-17 and 2026-06-22 (156 days) on a small area. If it is sufficient, run A119 with `--iono-method split` from 2025-11-06, which gives 18 dates over 13 months instead of 13 over 5.5; then D127 F71 and D26 the same way.
+2. **Landslide candidates:** pick them in A47 only, the track with a full year. Use A119 and D127 to check a candidate, not to find one.
+3. **October screen on the whole frames:** bring the repair to the MintPy runs, which leave the pair out. Try A47 F19 first, where the uncorrected October step is known to leak into the velocity.
+4. **New dates:** extend A119 and D127 when the GUNWs of 2026-12-19 and 2026-12-20 are at the ASF. A longer series helps the 6-month runs more than any further correction.
+5. **Other NISAR projects:** set `repairDate12` or `excludeDate12` for the pair from P05023 to P05036 wherever a series crosses late October 2026.
 
 ## Velocity maps
 
@@ -14,15 +22,29 @@ Line-of-sight velocity, -10 to +10 cm/yr, positive toward the satellite. The ref
 
 | A47 F20, 2025-12-19 to 2026-12-14 (29 dates) | A119 F20, 2026-06-22 to 2026-12-07 (13 dates) | D127 F70, 2026-05-30 to 2026-12-08 (15 dates) |
 |---|---|---|
-| [![](images/insarmaps/hotspringsbig_a47.jpg)](http://149.165.153.50/start/35.8910/-82.9053/10.0?flyToDatasetCenter=false&startDataset=NISAR_asc_047_dolphin_15-13-13-3-3_20251219-XXXXXXXX_N3564W08331_N3614W08331_N3614W08250_N3564W08250&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=35.98180&refPointLon=-82.98195) | [![](images/insarmaps/hotspringsbig_a119.jpg)](http://149.165.153.50/start/35.8910/-82.9053/10.0?flyToDatasetCenter=false&startDataset=NISAR_asc_119_dolphin_15-13-13-3-3_20260622-XXXXXXXX_N3564W08331_N3614W08331_N3614W08250_N3564W08250&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=35.87852&refPointLon=-82.91483) | [![](images/insarmaps/hotspringsbig_d127.jpg)](http://149.165.153.50/start/35.8910/-82.9053/10.0?flyToDatasetCenter=false&startDataset=NISAR_desc_127_dolphin_15-13-13-3-3_20260530-XXXXXXXX_N3564W08331_N3614W08331_N3614W08250_N3564W08250&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=35.90934&refPointLon=-82.85635) |
+| [![](images/insarmaps/hotspringsbig_a47.jpg)](http://149.165.153.50/start/35.8910/-82.9053/10.0?flyToDatasetCenter=false&startDataset=NISAR_asc_047_dolphin_15-13-13-3-3_20251219-XXXXXXXX_N3564W08331_N3614W08331_N3614W08250_N3564W08250&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=35.98883&refPointLon=-82.98195) | [![](images/insarmaps/hotspringsbig_a119.jpg)](http://149.165.153.50/start/35.8910/-82.9053/10.0?flyToDatasetCenter=false&startDataset=NISAR_asc_119_dolphin_15-13-13-3-3_20260622-XXXXXXXX_N3564W08331_N3614W08331_N3614W08250_N3564W08250&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=35.89420&refPointLon=-82.92347) | [![](images/insarmaps/hotspringsbig_d127.jpg)](http://149.165.153.50/start/35.8910/-82.9053/10.0?flyToDatasetCenter=false&startDataset=NISAR_desc_127_dolphin_15-13-13-3-3_20260530-XXXXXXXX_N3564W08331_N3614W08331_N3614W08250_N3564W08250&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=35.90718&refPointLon=-82.78192) |
 
-| Run | Valid | 2nd to 98th percentile about the median (cm/yr) | Std. (cm/yr) | Step across the excluded pair (cm) | Other steps (cm) |
+Statistics with the repaired October screen, as in the maps:
+
+| Run | Valid | 2nd to 98th percentile about the median (cm/yr) | Std. (cm/yr) |
+|---|---|---|---|
+| A47 | 49% | -5.5 to 5.1 | 4.3 |
+| A119 | 90% | -10.4 to 11.9 | 5.4 |
+| D127 | 89% | -9.5 to 10.9 | 5.4 |
+
+Linear fit on every 4th pixel. Correlation of the velocities between tracks: A47 with A119 -0.05, A47 with D127 0.07, A119 with D127 0.21.
+
+### October screen repaired or left out
+
+Both versions were made from the same time series.
+
+| Run | Step across October, left out (cm) | Repaired (cm) | Other steps (cm) | Velocity scatter, left out (cm/yr) | Repaired (cm/yr) |
 |---|---|---|---|---|---|
-| A47 | 49% | -5.6 to 4.8 | 4.3 | 0.6 | 0.6 to 2.1 |
-| A119 | 90% | -9.4 to 11.4 | 5.0 | 0.9 | 0.8 to 1.8 |
-| D127 | 89% | -9.0 to 10.1 | 5.3 | 1.5 | 0.9 to 2.4 |
+| A47 | 0.6 | 1.2 | 0.6 to 2.1 | 2.2 | 2.2 |
+| A119 | 0.9 | 1.4 | 0.8 to 1.8 | 4.5 | 5.2 |
+| D127 | 1.5 | 1.7 | 0.9 to 2.4 | 4.6 | 5.1 |
 
-Linear fit on every 4th pixel. The steps are the scatter (half the 16th to 84th percentile range) of the displacement change between consecutive dates. The velocities of the three tracks are uncorrelated (A47 with A119 -0.11, A47 with D127 0.01, A119 with D127 0.08).
+Scatter is half the 16th to 84th percentile range. With the repair the October step is in the range of the other steps, but larger than without any correction. In an area of 50 x 70 km the ionosphere change of this pair is probably small, so that what the repair leaves over is about as large.
 
 ## Ionospheric correction
 
@@ -54,7 +76,7 @@ To watch, but used:
 
 The October pair is left out with `excludeDate12`: no ionosphere change is applied across that step, and all dates are kept.
 
-| Frame | October pair excluded in MintPy (`mintpy.ionosphericDelay.excludeDate12`) | Also in dolphin (`dolphin.ionosphericDelay.excludeDate12`) |
+| Frame | October pair excluded in MintPy (`mintpy.ionosphericDelay.excludeDate12`) | In dolphin (`dolphin.ionosphericDelay.repairDate12`) |
 |---|---|---|
 | A47 F20 | 20261015_20261027 | HotSpringsBigNisarA47 |
 | A47 F19 | 20261015_20261027 | |
@@ -66,6 +88,8 @@ The October pair is left out with `excludeDate12`: no ionosphere change is appli
 | D26 F71 | 20261014_20261026 | |
 
 The MintPy key is in the `Appalachia*` templates. A dolphin run with `--stack` does not take it over from there; it needs the dolphin key in its own command or template.
+
+The alternative to leaving the pair out is `dolphin.ionosphericDelay.repairDate12`, which uses the screen with its error removed. It accepts only pairs from P05023 to P05036 images and is available for dolphin, not for MintPy. The three maps above use it.
 
 ### Why the October screens fail
 
@@ -81,7 +105,7 @@ Unwrapped phase, ionosphere screen and their difference for the October pair of 
 
 **The October screens can be repaired.** The curve was estimated from the other 7 frames and removed from the screen of the 8th. The scatter then falls to the level of good pairs, and in 6 of 8 frames below that without correction (rad, plane removed, `scripts/october_range_profile.py`):
 
-| Frame | No correction (as used now) | Screen as delivered | Screen repaired |
+| Frame | No correction (pair left out) | Screen as delivered | Screen repaired |
 |---|---|---|---|
 | A47 F20 | 1.5 | 2.8 | 1.1 |
 | A47 F19 | 2.4 | 3.4 | 1.9 |
@@ -114,10 +138,10 @@ The screens of the pairs before the gaps are good; only the link across the gap 
 | Method | State | Result |
 |---|---|---|
 | GUNW screens as delivered | done, dolphin | the October pair shifts all later dates |
-| GUNW screens without the October pair | done, MintPy on 8 frames and the 3 runs here | works; the ionosphere change across October stays in the data |
+| GUNW screens without the October pair | done, MintPy on 8 frames and the 3 areas here | works; the ionosphere change across October stays in the data |
 | Later start date | done, A47 F20 and D127 F70 | needed for the incoherent pairs |
 | Split-spectrum from the images (`--iono-method split`) | done for A47 F20 only | as good as the GUNW screens on some steps, worse on others; same October error |
-| October screens with the range curve removed | tested on the interferograms | works in all 8 frames; **not in the code, no time series yet** |
+| October screens with the range curve removed | done, the 3 runs here | removes the error; velocities no better than with the pair left out. Not done for the whole frames |
 | Split-spectrum across the winter gaps (A119, D127 F71, D26) | **not tried** | could add 3 to 5 dates and 6 to 8 months, if the images are coherent over 156 to 180 days |
 | Own GUNWs across the gaps | **not tried** | same condition |
 | GUNWs reprocessed with one version | not available at the ASF | would remove the October error |
@@ -167,12 +191,18 @@ Dolphin with window 13x13, strides 3x3, ministack 15, OPERA troposphere correcti
 
 ## Commands
 
-The three runs differ in the parent (track and frame), the dates and the excluded pair.
+The three runs differ in the parent (track and frame), the dates and the excluded pair; the second three redo the HDF-EOS5 file with the repaired pair.
 
 ```
 minsarIsce3App.bash 35.657:36.125,-83.296:-82.510 HotSpringsBig --stack AppalachiaF20NisarA47 --resolution vfine --start-date 20251219 --end-date 20261214 --dolphin.ionosphericDelay.excludeDate12 20261015_20261027 --sleep 200
 minsarIsce3App.bash 35.657:36.125,-83.296:-82.510 HotSpringsBig --stack AppalachiaF20NisarA119 --resolution vfine --start-date 20260622 --end-date 20261207 --dolphin.ionosphericDelay.excludeDate12 20261020_20261101
 minsarIsce3App.bash 35.657:36.125,-83.296:-82.510 HotSpringsBig --stack AppalachiaF70NisarD127 --resolution vfine --start-date 20260530 --end-date 20261208 --dolphin.ionosphericDelay.excludeDate12 20261021_20261102
+minsarIsce3App.bash $TE/HotSpringsBigNisarA47.template --stack AppalachiaF20NisarA47 --dostep dolphin_2_he5 --dolphin.ionosphericDelay.excludeDate12 no --dolphin.ionosphericDelay.repairDate12 20261015_20261027
+minsarIsce3App.bash $TE/HotSpringsBigNisarA119.template --stack AppalachiaF20NisarA119 --dostep dolphin_2_he5 --dolphin.ionosphericDelay.excludeDate12 no --dolphin.ionosphericDelay.repairDate12 20261020_20261101
+minsarIsce3App.bash $TE/HotSpringsBigNisarD127.template --stack AppalachiaF70NisarD127 --dostep dolphin_2_he5 --dolphin.ionosphericDelay.excludeDate12 no --dolphin.ionosphericDelay.repairDate12 20261021_20261102
+minsarIsce3App.bash $TE/HotSpringsBigNisarA47.template --stack AppalachiaF20NisarA47 --start ingest_insarmaps --end upload
+minsarIsce3App.bash $TE/HotSpringsBigNisarA119.template --stack AppalachiaF20NisarA119 --start ingest_insarmaps --end upload
+minsarIsce3App.bash $TE/HotSpringsBigNisarD127.template --stack AppalachiaF70NisarD127 --start ingest_insarmaps --end upload
 ```
 
 ## Detailed conclusions
@@ -181,8 +211,8 @@ minsarIsce3App.bash 35.657:36.125,-83.296:-82.510 HotSpringsBig --stack Appalach
 - **A119:** covers nearly the whole area, but with patches beyond ±10 cm/yr and a texture that follows the slopes. It has 5.5 months of data.
 - **D127:** a band below -10 cm/yr across the centre and one along the eastern edge, where the frame ends.
 - **Comparison:** the tracks look from different directions, so equal velocities are not expected, but A47 and A119 are both ascending and should be similar. They are not, so the broad patterns are mostly not ground motion. Over 6 months a leftover of 5 cm is 10 cm/yr.
-- **Other frames:** the 8 whole-frame MintPy runs with the same exclusion are in [Appalachia_landslides](../Appalachia_landslides/README.md#whole-frame-mintpy-runs-with-ionosphere-correction).
+- **Other frames:** the 8 whole-frame MintPy runs, with the October pair left out, are in [Appalachia_landslides](../Appalachia_landslides/README.md#whole-frame-mintpy-runs-with-ionosphere-correction).
 - **Open questions:**
-  - How much the repaired October screens improve the velocities; the step is late in the series, so it affects the short runs most.
+  - Whether the repair improves the whole-frame velocities, where the ionosphere change across October is larger than in this area.
   - Whether the images are coherent across the winter gaps, which decides if split-spectrum can lengthen five frames.
   - Whether other NISAR projects have the same October error: it follows the product version, so any frame with images on both sides of the change is likely affected.
