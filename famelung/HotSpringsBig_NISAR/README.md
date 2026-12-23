@@ -1,0 +1,188 @@
+# HotSpringsBig: NISAR on three tracks at 15 m (vfine), and the ionosphere correction of the 8 Appalachia frames
+
+## Summary
+
+The area 35.657 to 36.125 N, 83.296 to 82.510 W was processed with dolphin at 15 m pixels on NISAR tracks A47, A119 and D127, leaving out the failed ionosphere screen of late October 2026. For the 8 whole Appalachia frames behind it, 146 of the 148 GUNW pairs at the ASF were checked for a usable ionosphere screen: 13 are bad, one per frame in October 2026 plus 5 incoherent ones.
+
+## Conclusion
+
+The October exclusion works: the step across it is as small as its neighbours in all three runs. The velocity maps are not yet reliable, as the three tracks show unrelated patterns of 5 to 10 cm/yr; A47, with a full year, is the cleanest but covers half of the area. The time series cannot be made longer by removing more GUNWs. Not everything has been tried: the October screens can be repaired instead of excluded (tested here on the interferograms, not in a time series), and split-spectrum on the images could bridge the winter gaps of the frames A119, D127 F71 and D26, if they are coherent.
+
+## Velocity maps
+
+Line-of-sight velocity, -10 to +10 cm/yr, positive toward the satellite. The reference is moved to a central pixel at the median velocity of each run. Made by `scripts/make_images.bash`.
+
+| A47 F20, 2025-12-19 to 2026-12-14 (29 dates) | A119 F20, 2026-06-22 to 2026-12-07 (13 dates) | D127 F70, 2026-05-30 to 2026-12-08 (15 dates) |
+|---|---|---|
+| [![](images/insarmaps/hotspringsbig_a47.jpg)](http://149.165.153.50/start/35.8910/-82.9053/10.0?flyToDatasetCenter=false&startDataset=NISAR_asc_047_dolphin_15-13-13-3-3_20251219-XXXXXXXX_N3564W08331_N3614W08331_N3614W08250_N3564W08250&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=35.98180&refPointLon=-82.98195) | [![](images/insarmaps/hotspringsbig_a119.jpg)](http://149.165.153.50/start/35.8910/-82.9053/10.0?flyToDatasetCenter=false&startDataset=NISAR_asc_119_dolphin_15-13-13-3-3_20260622-XXXXXXXX_N3564W08331_N3614W08331_N3614W08250_N3564W08250&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=35.87852&refPointLon=-82.91483) | [![](images/insarmaps/hotspringsbig_d127.jpg)](http://149.165.153.50/start/35.8910/-82.9053/10.0?flyToDatasetCenter=false&startDataset=NISAR_desc_127_dolphin_15-13-13-3-3_20260530-XXXXXXXX_N3564W08331_N3614W08331_N3614W08250_N3564W08250&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=35.90934&refPointLon=-82.85635) |
+
+| Run | Valid | 2nd to 98th percentile about the median (cm/yr) | Std. (cm/yr) | Step across the excluded pair (cm) | Other steps (cm) |
+|---|---|---|---|---|---|
+| A47 | 49% | -5.6 to 4.8 | 4.3 | 0.6 | 0.6 to 2.1 |
+| A119 | 90% | -9.4 to 11.4 | 5.0 | 0.9 | 0.8 to 1.8 |
+| D127 | 89% | -9.0 to 10.1 | 5.3 | 1.5 | 0.9 to 2.4 |
+
+Linear fit on every 4th pixel. The steps are the scatter (half the 16th to 84th percentile range) of the displacement change between consecutive dates. The velocities of the three tracks are uncorrelated (A47 with A119 -0.11, A47 with D127 0.01, A119 with D127 0.08).
+
+## Ionospheric correction
+
+Each GUNW has an ionosphere screen (`ionospherePhaseScreen`), which is subtracted from the time series. The GUNWs form a chain of consecutive dates, so one bad screen shifts all later dates.
+
+### Which GUNWs are bad
+
+Checked: the 127 pairs in the 8 project directories and 19 of the 21 further pairs at the ASF (state 2026-12-23); the other two are duplicate versions of D127 F70 pairs that are in use. For each pair, the scatter of the unwrapped phase was compared without and with the screen subtracted, after removing a plane (as the processing does). Values of the 127 pairs: [data/gunw_pairs_8frames.csv](data/gunw_pairs_8frames.csv), made by `scripts/gunw_iono_check.py`. The 16 early pairs of A119, D127 F71 and D26, not used in the runs, are good (0.4 to 1.4 rad with the screen). For good pairs the scatter with the screen is typically 0.9 rad (1 rad is 1.9 cm).
+
+| Frame | Bad pair | What is wrong | Handling |
+|---|---|---|---|
+| A47 F20 | **20261015_20261027** | screen: 1.5 rad without, 2.8 with | excluded |
+| A47 F19 | **20261015_20261027** | screen: 2.4 rad without, 3.4 with | excluded |
+| A119 F20 | **20261020_20261101** | screen: 0.7 rad without, 3.0 with | excluded |
+| A119 F19 | **20261020_20261101** | screen: 1.0 rad without, 3.0 with | excluded |
+| D127 F70 | **20261021_20261102** | screen: 1.1 rad without, 3.3 with | excluded |
+| D127 F71 | **20261021_20261102** | screen: 1.2 rad without, 2.9 with | excluded |
+| D26 F70 | **20261014_20261026** | screen: 0.9 rad without, 2.9 with | excluded |
+| D26 F71 | **20261014_20261026** | screen: 1.0 rad without, 2.9 with | excluded |
+| D127 F70 | **20260424_20260518**, **20260518_20260530** | incoherent (0.09) except the northern quarter; interferogram and screen unusable | start 2026-05-30 |
+| A47 F20 | **20251101_20251125**, **20251125_20251207**, **20251207_20251219** | incoherent (0.07 to 0.08); interferogram and screen unusable | start 2025-12-19 |
+
+To watch, but used:
+
+- **D127 F70, 20260530_20260611:** the screen removes half of the total signal (11.5 to 6.0 rad), but with a plane removed the scatter rises from 1.8 to 2.4 rad. It is the first pair of the D127 series.
+- **D127 F71, 20260717_20260822 and 20260822_20260903:** the screen halves the scatter, but 3.3 and 4.0 rad remain, the largest values of all used pairs.
+
+### Settings
+
+The October pair is left out with `excludeDate12`: no ionosphere change is applied across that step, and all dates are kept.
+
+| Frame | October pair excluded in MintPy (`mintpy.ionosphericDelay.excludeDate12`) | Also in dolphin (`dolphin.ionosphericDelay.excludeDate12`) |
+|---|---|---|
+| A47 F20 | 20261015_20261027 | HotSpringsBigNisarA47 |
+| A47 F19 | 20261015_20261027 | |
+| A119 F20 | 20261020_20261101 | HotSpringsBigNisarA119 |
+| A119 F19 | 20261020_20261101 | |
+| D127 F70 | 20261021_20261102, with `mintpy.network.startDate = 20260530` | HotSpringsBigNisarD127 |
+| D127 F71 | 20261021_20261102 | |
+| D26 F70 | 20261014_20261026 | |
+| D26 F71 | 20261014_20261026 | |
+
+The MintPy key is in the `Appalachia*` templates. A dolphin run with `--stack` does not take it over from there; it needs the dolphin key in its own command or template.
+
+### Why the October screens fail
+
+![](images/october_screens.png)
+
+Unwrapped phase, ionosphere screen and their difference for the October pair of all 8 frames. The difference shows the same stripes along the flight direction everywhere, strongest at near range.
+
+- It is the only pair in each frame that joins images of two product versions, P05023 and P05036. Pairs within P05036 are fine.
+- The error is in the images, not in the GUNW processing: a split-spectrum estimate made directly from the A47 F20 images fails at the same step (1.4 cm without, 5.8 cm with).
+- As a function of slant range the error is the same curve in all frames and tracks:
+
+![](images/october_range_profile.png)
+
+**The October screens can be repaired.** The curve was estimated from the other 7 frames and removed from the screen of the 8th. The scatter then falls to the level of good pairs, and in 6 of 8 frames below that without correction (rad, plane removed, `scripts/october_range_profile.py`):
+
+| Frame | No correction (as used now) | Screen as delivered | Screen repaired |
+|---|---|---|---|
+| A47 F20 | 1.5 | 2.8 | 1.1 |
+| A47 F19 | 2.4 | 3.4 | 1.9 |
+| A119 F20 | 0.7 | 3.0 | 0.8 |
+| A119 F19 | 1.0 | 3.0 | 0.8 |
+| D127 F70 | 1.1 | 3.3 | 1.0 |
+| D127 F71 | 1.2 | 2.9 | 1.1 |
+| D26 F70 | 0.9 | 2.9 | 0.8 |
+| D26 F71 | 1.0 | 2.9 | 1.1 |
+
+### Longest possible time series
+
+Longest period with an ionosphere correction from GUNWs. A gap is a period that no GUNW at the ASF spans.
+
+| Frame | Dates used | Period used | Dates left out | Can it be longer? |
+|---|---|---|---|---|
+| A47 F20 | 29 of 32 | 20251219-20261214 | 3 before 2025-12-19, incoherent | no |
+| A47 F19 | 15 of 16 | 20260617-20261214 | 20251219, gap of 180 days | only by one isolated date |
+| A119 F20 | 13 of 19 | 20260622-20261207 | 5 dates 20251106-20260117, gap of 156 days; 20261219, no GUNW yet | with split-spectrum, untested |
+| A119 F19 | 13 of 19 | 20260622-20261207 | as A119 F20 | with split-spectrum, untested |
+| D127 F70 | 15 of 30 | 20260530-20261208 | 14 dates 20251026-20260518, separated by incoherent pairs; 20261220, no GUNW yet | no; 20251026-20260424 (13 dates) is good as a separate series |
+| D127 F71 | 13 of 19 | 20260623-20261208 | 5 dates 20251026-20260118, gap of 156 days; 20261220, no GUNW yet | with split-spectrum, untested |
+| D26 F70 | 11 of 14 | 20260628-20261213 | 3 dates 20251112-20251230, gap of 180 days | with split-spectrum, untested |
+| D26 F71 | 11 of 14 | 20260628-20261213 | as D26 F70 | with split-spectrum, untested |
+
+The screens of the pairs before the gaps are good; only the link across the gap is missing.
+
+### What was tried
+
+| Method | State | Result |
+|---|---|---|
+| GUNW screens as delivered | done, dolphin | the October pair shifts all later dates |
+| GUNW screens without the October pair | done, MintPy on 8 frames and the 3 runs here | works; the ionosphere change across October stays in the data |
+| Later start date | done, A47 F20 and D127 F70 | needed for the incoherent pairs |
+| Split-spectrum from the images (`--iono-method split`) | done for A47 F20 only | as good as the GUNW screens on some steps, worse on others; same October error |
+| October screens with the range curve removed | tested on the interferograms | works in all 8 frames; **not in the code, no time series yet** |
+| Split-spectrum across the winter gaps (A119, D127 F71, D26) | **not tried** | could add 3 to 5 dates and 6 to 8 months, if the images are coherent over 156 to 180 days |
+| Own GUNWs across the gaps | **not tried** | same condition |
+| GUNWs reprocessed with one version | not available at the ASF | would remove the October error |
+
+### ASF previews of the bad GUNWs
+
+The preview image of the ASF (Vertex, "Visualizations") shows only the interferogram, on which the October pairs look fine. The ionosphere screen is on page 9 of the QA report PDF (Vertex, "Metadata" or the link below); the images here are that page: left the screen, right its uncertainty. The images link to the scene in Vertex; the QA report needs an Earthdata login.
+
+A good pair for comparison:
+
+| | |
+|---|---|
+| **D127 F70, 20261009-20261021**<br>[![](images/asf/F70D127_20261009_20261021_qa.jpg)](https://search.asf.alaska.edu/#/?searchType=List%20Search&searchList=NISAR_L2_PR_GUNW_032_127_D_070_033_4000_SH_20261009T002649_20261009T002723_20261021T002649_20261021T002724_P05023_N_F_J_001&resultsLoaded=true&granule=NISAR_L2_PR_GUNW_032_127_D_070_033_4000_SH_20261009T002649_20261009T002723_20261021T002649_20261021T002724_P05023_N_F_J_001)<br>[QA report](https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GUNW_PROVISIONAL_V1/NISAR_L2_PR_GUNW_032_127_D_070_033_4000_SH_20261009T002649_20261009T002723_20261021T002649_20261021T002724_P05023_N_F_J_001/NISAR_L2_PR_GUNW_032_127_D_070_033_4000_SH_20261009T002649_20261009T002723_20261021T002649_20261021T002724_P05023_N_F_J_001_QA_REPORT.pdf), [interferogram preview](https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/NISAR_L2_GUNW_PROVISIONAL_V1/NISAR_L2_PR_GUNW_032_127_D_070_033_4000_SH_20261009T002649_20261009T002723_20261021T002649_20261021T002724_P05023_N_F_J_001/NISAR_L2_PR_GUNW_032_127_D_070_033_4000_SH_20261009T002649_20261009T002723_20261021T002649_20261021T002724_P05023_N_F_J_001_LATLON.png) |  |
+
+**October 2026, failed screens.** Narrow stripes along the flight direction. The uncertainty is normal, so it does not reveal the error.
+
+| | |
+|---|---|
+| **A47 F20, 20261015-20261027**<br>[![](images/asf/F20A47_20261015_20261027_qa.jpg)](https://search.asf.alaska.edu/#/?searchType=List%20Search&searchList=NISAR_L2_PR_GUNW_033_047_A_020_034_4000_SH_20261015T104726_20261015T104801_20261027T104726_20261027T104801_P05036_N_F_J_001&resultsLoaded=true&granule=NISAR_L2_PR_GUNW_033_047_A_020_034_4000_SH_20261015T104726_20261015T104801_20261027T104726_20261027T104801_P05036_N_F_J_001)<br>[QA report](https://nisar.asf.earthdatacloud.nasa.gov/NISAR/L2_L_GUNW/NISAR_L2_PR_GUNW_033_047_A_020_034_4000_SH_20261015T104726_20261015T104801_20261027T104726_20261027T104801_P05036_N_F_J_001/NISAR_L2_PR_GUNW_033_047_A_020_034_4000_SH_20261015T104726_20261015T104801_20261027T104726_20261027T104801_P05036_N_F_J_001_QA_REPORT.pdf), [interferogram preview](https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/L2_L_GUNW/NISAR_L2_PR_GUNW_033_047_A_020_034_4000_SH_20261015T104726_20261015T104801_20261027T104726_20261027T104801_P05036_N_F_J_001/NISAR_L2_PR_GUNW_033_047_A_020_034_4000_SH_20261015T104726_20261015T104801_20261027T104726_20261027T104801_P05036_N_F_J_001_LATLON.png) | **A47 F19, 20261015-20261027**<br>[![](images/asf/F19A47_20261015_20261027_qa.jpg)](https://search.asf.alaska.edu/#/?searchType=List%20Search&searchList=NISAR_L2_PR_GUNW_033_047_A_019_034_4000_SH_20261015T104652_20261015T104727_20261027T104653_20261027T104727_P05036_N_F_J_001&resultsLoaded=true&granule=NISAR_L2_PR_GUNW_033_047_A_019_034_4000_SH_20261015T104652_20261015T104727_20261027T104653_20261027T104727_P05036_N_F_J_001)<br>[QA report](https://nisar.asf.earthdatacloud.nasa.gov/NISAR/L2_L_GUNW/NISAR_L2_PR_GUNW_033_047_A_019_034_4000_SH_20261015T104652_20261015T104727_20261027T104653_20261027T104727_P05036_N_F_J_001/NISAR_L2_PR_GUNW_033_047_A_019_034_4000_SH_20261015T104652_20261015T104727_20261027T104653_20261027T104727_P05036_N_F_J_001_QA_REPORT.pdf), [interferogram preview](https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/L2_L_GUNW/NISAR_L2_PR_GUNW_033_047_A_019_034_4000_SH_20261015T104652_20261015T104727_20261027T104653_20261027T104727_P05036_N_F_J_001/NISAR_L2_PR_GUNW_033_047_A_019_034_4000_SH_20261015T104652_20261015T104727_20261027T104653_20261027T104727_P05036_N_F_J_001_LATLON.png) |
+| **A119 F20, 20261020-20261101**<br>[![](images/asf/F20A119_20261020_20261101_qa.jpg)](https://search.asf.alaska.edu/#/?searchType=List%20Search&searchList=NISAR_L2_PR_GUNW_033_119_A_020_034_4000_SH_20261020T103907_20261020T103942_20261101T103907_20261101T103942_P05036_N_F_J_001&resultsLoaded=true&granule=NISAR_L2_PR_GUNW_033_119_A_020_034_4000_SH_20261020T103907_20261020T103942_20261101T103907_20261101T103942_P05036_N_F_J_001)<br>[QA report](https://nisar.asf.earthdatacloud.nasa.gov/NISAR/L2_L_GUNW/NISAR_L2_PR_GUNW_033_119_A_020_034_4000_SH_20261020T103907_20261020T103942_20261101T103907_20261101T103942_P05036_N_F_J_001/NISAR_L2_PR_GUNW_033_119_A_020_034_4000_SH_20261020T103907_20261020T103942_20261101T103907_20261101T103942_P05036_N_F_J_001_QA_REPORT.pdf), [interferogram preview](https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/L2_L_GUNW/NISAR_L2_PR_GUNW_033_119_A_020_034_4000_SH_20261020T103907_20261020T103942_20261101T103907_20261101T103942_P05036_N_F_J_001/NISAR_L2_PR_GUNW_033_119_A_020_034_4000_SH_20261020T103907_20261020T103942_20261101T103907_20261101T103942_P05036_N_F_J_001_LATLON.png) | **A119 F19, 20261020-20261101**<br>[![](images/asf/F19A119_20261020_20261101_qa.jpg)](https://search.asf.alaska.edu/#/?searchType=List%20Search&searchList=NISAR_L2_PR_GUNW_033_119_A_019_034_4000_SH_20261020T103833_20261020T103908_20261101T103833_20261101T103908_P05036_N_F_J_001&resultsLoaded=true&granule=NISAR_L2_PR_GUNW_033_119_A_019_034_4000_SH_20261020T103833_20261020T103908_20261101T103833_20261101T103908_P05036_N_F_J_001)<br>[QA report](https://nisar.asf.earthdatacloud.nasa.gov/NISAR/L2_L_GUNW/NISAR_L2_PR_GUNW_033_119_A_019_034_4000_SH_20261020T103833_20261020T103908_20261101T103833_20261101T103908_P05036_N_F_J_001/NISAR_L2_PR_GUNW_033_119_A_019_034_4000_SH_20261020T103833_20261020T103908_20261101T103833_20261101T103908_P05036_N_F_J_001_QA_REPORT.pdf), [interferogram preview](https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/L2_L_GUNW/NISAR_L2_PR_GUNW_033_119_A_019_034_4000_SH_20261020T103833_20261020T103908_20261101T103833_20261101T103908_P05036_N_F_J_001/NISAR_L2_PR_GUNW_033_119_A_019_034_4000_SH_20261020T103833_20261020T103908_20261101T103833_20261101T103908_P05036_N_F_J_001_LATLON.png) |
+| **D127 F70, 20261021-20261102**<br>[![](images/asf/F70D127_20261021_20261102_qa.jpg)](https://search.asf.alaska.edu/#/?searchType=List%20Search&searchList=NISAR_L2_PR_GUNW_033_127_D_070_034_4000_SH_20261021T002649_20261021T002724_20261102T002649_20261102T002724_P05036_N_F_J_001&resultsLoaded=true&granule=NISAR_L2_PR_GUNW_033_127_D_070_034_4000_SH_20261021T002649_20261021T002724_20261102T002649_20261102T002724_P05036_N_F_J_001)<br>[QA report](https://nisar.asf.earthdatacloud.nasa.gov/NISAR/L2_L_GUNW/NISAR_L2_PR_GUNW_033_127_D_070_034_4000_SH_20261021T002649_20261021T002724_20261102T002649_20261102T002724_P05036_N_F_J_001/NISAR_L2_PR_GUNW_033_127_D_070_034_4000_SH_20261021T002649_20261021T002724_20261102T002649_20261102T002724_P05036_N_F_J_001_QA_REPORT.pdf), [interferogram preview](https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/L2_L_GUNW/NISAR_L2_PR_GUNW_033_127_D_070_034_4000_SH_20261021T002649_20261021T002724_20261102T002649_20261102T002724_P05036_N_F_J_001/NISAR_L2_PR_GUNW_033_127_D_070_034_4000_SH_20261021T002649_20261021T002724_20261102T002649_20261102T002724_P05036_N_F_J_001_LATLON.png) | **D127 F71, 20261021-20261102**<br>[![](images/asf/F71D127_20261021_20261102_qa.jpg)](https://search.asf.alaska.edu/#/?searchType=List%20Search&searchList=NISAR_L2_PR_GUNW_033_127_D_071_034_4000_SH_20261021T002723_20261021T002757_20261102T002723_20261102T002758_P05036_N_F_J_001&resultsLoaded=true&granule=NISAR_L2_PR_GUNW_033_127_D_071_034_4000_SH_20261021T002723_20261021T002757_20261102T002723_20261102T002758_P05036_N_F_J_001)<br>[QA report](https://nisar.asf.earthdatacloud.nasa.gov/NISAR/L2_L_GUNW/NISAR_L2_PR_GUNW_033_127_D_071_034_4000_SH_20261021T002723_20261021T002757_20261102T002723_20261102T002758_P05036_N_F_J_001/NISAR_L2_PR_GUNW_033_127_D_071_034_4000_SH_20261021T002723_20261021T002757_20261102T002723_20261102T002758_P05036_N_F_J_001_QA_REPORT.pdf), [interferogram preview](https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/L2_L_GUNW/NISAR_L2_PR_GUNW_033_127_D_071_034_4000_SH_20261021T002723_20261021T002757_20261102T002723_20261102T002758_P05036_N_F_J_001/NISAR_L2_PR_GUNW_033_127_D_071_034_4000_SH_20261021T002723_20261021T002757_20261102T002723_20261102T002758_P05036_N_F_J_001_LATLON.png) |
+| **D26 F70, 20261014-20261026**<br>[![](images/asf/F70D26_20261014_20261026_qa.jpg)](https://search.asf.alaska.edu/#/?searchType=List%20Search&searchList=NISAR_L2_PR_GUNW_033_026_D_070_034_4000_SH_20261014T001829_20261014T001904_20261026T001830_20261026T001904_P05036_N_F_J_001&resultsLoaded=true&granule=NISAR_L2_PR_GUNW_033_026_D_070_034_4000_SH_20261014T001829_20261014T001904_20261026T001830_20261026T001904_P05036_N_F_J_001)<br>[QA report](https://nisar.asf.earthdatacloud.nasa.gov/NISAR/L2_L_GUNW/NISAR_L2_PR_GUNW_033_026_D_070_034_4000_SH_20261014T001829_20261014T001904_20261026T001830_20261026T001904_P05036_N_F_J_001/NISAR_L2_PR_GUNW_033_026_D_070_034_4000_SH_20261014T001829_20261014T001904_20261026T001830_20261026T001904_P05036_N_F_J_001_QA_REPORT.pdf), [interferogram preview](https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/L2_L_GUNW/NISAR_L2_PR_GUNW_033_026_D_070_034_4000_SH_20261014T001829_20261014T001904_20261026T001830_20261026T001904_P05036_N_F_J_001/NISAR_L2_PR_GUNW_033_026_D_070_034_4000_SH_20261014T001829_20261014T001904_20261026T001830_20261026T001904_P05036_N_F_J_001_LATLON.png) | **D26 F71, 20261014-20261026**<br>[![](images/asf/F71D26_20261014_20261026_qa.jpg)](https://search.asf.alaska.edu/#/?searchType=List%20Search&searchList=NISAR_L2_PR_GUNW_033_026_D_071_034_4000_SH_20261014T001903_20261014T001938_20261026T001903_20261026T001938_P05036_N_F_J_001&resultsLoaded=true&granule=NISAR_L2_PR_GUNW_033_026_D_071_034_4000_SH_20261014T001903_20261014T001938_20261026T001903_20261026T001938_P05036_N_F_J_001)<br>[QA report](https://nisar.asf.earthdatacloud.nasa.gov/NISAR/L2_L_GUNW/NISAR_L2_PR_GUNW_033_026_D_071_034_4000_SH_20261014T001903_20261014T001938_20261026T001903_20261026T001938_P05036_N_F_J_001/NISAR_L2_PR_GUNW_033_026_D_071_034_4000_SH_20261014T001903_20261014T001938_20261026T001903_20261026T001938_P05036_N_F_J_001_QA_REPORT.pdf), [interferogram preview](https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/L2_L_GUNW/NISAR_L2_PR_GUNW_033_026_D_071_034_4000_SH_20261014T001903_20261014T001938_20261026T001903_20261026T001938_P05036_N_F_J_001/NISAR_L2_PR_GUNW_033_026_D_071_034_4000_SH_20261014T001903_20261014T001938_20261026T001903_20261026T001938_P05036_N_F_J_001_LATLON.png) |
+
+**Incoherent pairs.** Meaningless fringes and an uncertainty of 3 to 4 rad.
+
+| | |
+|---|---|
+| **A47 F20, 20251101-20251125**<br>[![](images/asf/F20A47_20251101_20251125_qa.jpg)](https://search.asf.alaska.edu/#/?searchType=List%20Search&searchList=NISAR_L2_PR_GUNW_004_047_A_020_006_4000_SH_20251101T104727_20251101T104802_20251125T104728_20251125T104803_P05023_N_F_J_001&resultsLoaded=true&granule=NISAR_L2_PR_GUNW_004_047_A_020_006_4000_SH_20251101T104727_20251101T104802_20251125T104728_20251125T104803_P05023_N_F_J_001)<br>[QA report](https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GUNW_PROVISIONAL_V1/NISAR_L2_PR_GUNW_004_047_A_020_006_4000_SH_20251101T104727_20251101T104802_20251125T104728_20251125T104803_P05023_N_F_J_001/NISAR_L2_PR_GUNW_004_047_A_020_006_4000_SH_20251101T104727_20251101T104802_20251125T104728_20251125T104803_P05023_N_F_J_001_QA_REPORT.pdf), [interferogram preview](https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/NISAR_L2_GUNW_PROVISIONAL_V1/NISAR_L2_PR_GUNW_004_047_A_020_006_4000_SH_20251101T104727_20251101T104802_20251125T104728_20251125T104803_P05023_N_F_J_001/NISAR_L2_PR_GUNW_004_047_A_020_006_4000_SH_20251101T104727_20251101T104802_20251125T104728_20251125T104803_P05023_N_F_J_001_LATLON.png) | **A47 F20, 20251125-20251207**<br>[![](images/asf/F20A47_20251125_20251207_qa.jpg)](https://search.asf.alaska.edu/#/?searchType=List%20Search&searchList=NISAR_L2_PR_GUNW_006_047_A_020_007_4000_SH_20251125T104728_20251125T104803_20251207T104728_20251207T104803_P05023_N_F_J_001&resultsLoaded=true&granule=NISAR_L2_PR_GUNW_006_047_A_020_007_4000_SH_20251125T104728_20251125T104803_20251207T104728_20251207T104803_P05023_N_F_J_001)<br>[QA report](https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GUNW_PROVISIONAL_V1/NISAR_L2_PR_GUNW_006_047_A_020_007_4000_SH_20251125T104728_20251125T104803_20251207T104728_20251207T104803_P05023_N_F_J_001/NISAR_L2_PR_GUNW_006_047_A_020_007_4000_SH_20251125T104728_20251125T104803_20251207T104728_20251207T104803_P05023_N_F_J_001_QA_REPORT.pdf), [interferogram preview](https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/NISAR_L2_GUNW_PROVISIONAL_V1/NISAR_L2_PR_GUNW_006_047_A_020_007_4000_SH_20251125T104728_20251125T104803_20251207T104728_20251207T104803_P05023_N_F_J_001/NISAR_L2_PR_GUNW_006_047_A_020_007_4000_SH_20251125T104728_20251125T104803_20251207T104728_20251207T104803_P05023_N_F_J_001_LATLON.png) |
+| **A47 F20, 20251207-20251219**<br>[![](images/asf/F20A47_20251207_20251219_qa.jpg)](https://search.asf.alaska.edu/#/?searchType=List%20Search&searchList=NISAR_L2_PR_GUNW_007_047_A_020_008_4000_SH_20251207T104728_20251207T104803_20251219T104729_20251219T104804_P05023_N_F_J_001&resultsLoaded=true&granule=NISAR_L2_PR_GUNW_007_047_A_020_008_4000_SH_20251207T104728_20251207T104803_20251219T104729_20251219T104804_P05023_N_F_J_001)<br>[QA report](https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GUNW_PROVISIONAL_V1/NISAR_L2_PR_GUNW_007_047_A_020_008_4000_SH_20251207T104728_20251207T104803_20251219T104729_20251219T104804_P05023_N_F_J_001/NISAR_L2_PR_GUNW_007_047_A_020_008_4000_SH_20251207T104728_20251207T104803_20251219T104729_20251219T104804_P05023_N_F_J_001_QA_REPORT.pdf), [interferogram preview](https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/NISAR_L2_GUNW_PROVISIONAL_V1/NISAR_L2_PR_GUNW_007_047_A_020_008_4000_SH_20251207T104728_20251207T104803_20251219T104729_20251219T104804_P05023_N_F_J_001/NISAR_L2_PR_GUNW_007_047_A_020_008_4000_SH_20251207T104728_20251207T104803_20251219T104729_20251219T104804_P05023_N_F_J_001_LATLON.png) | **D127 F70, 20260424-20260518**<br>[![](images/asf/F70D127_20260424_20260518_qa.jpg)](https://search.asf.alaska.edu/#/?searchType=List%20Search&searchList=NISAR_L2_PR_GUNW_018_127_D_070_020_4000_SH_20260424T002655_20260424T002730_20260518T002654_20260518T002729_P05023_N_F_J_001&resultsLoaded=true&granule=NISAR_L2_PR_GUNW_018_127_D_070_020_4000_SH_20260424T002655_20260424T002730_20260518T002654_20260518T002729_P05023_N_F_J_001)<br>[QA report](https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GUNW_PROVISIONAL_V1/NISAR_L2_PR_GUNW_018_127_D_070_020_4000_SH_20260424T002655_20260424T002730_20260518T002654_20260518T002729_P05023_N_F_J_001/NISAR_L2_PR_GUNW_018_127_D_070_020_4000_SH_20260424T002655_20260424T002730_20260518T002654_20260518T002729_P05023_N_F_J_001_QA_REPORT.pdf), [interferogram preview](https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/NISAR_L2_GUNW_PROVISIONAL_V1/NISAR_L2_PR_GUNW_018_127_D_070_020_4000_SH_20260424T002655_20260424T002730_20260518T002654_20260518T002729_P05023_N_F_J_001/NISAR_L2_PR_GUNW_018_127_D_070_020_4000_SH_20260424T002655_20260424T002730_20260518T002654_20260518T002729_P05023_N_F_J_001_LATLON.png) |
+| **D127 F70, 20260518-20260530**<br>[![](images/asf/F70D127_20260518_20260530_qa.jpg)](https://search.asf.alaska.edu/#/?searchType=List%20Search&searchList=NISAR_L2_PR_GUNW_020_127_D_070_021_4000_SH_20260518T002654_20260518T002729_20260530T002654_20260530T002728_P05023_N_F_J_001&resultsLoaded=true&granule=NISAR_L2_PR_GUNW_020_127_D_070_021_4000_SH_20260518T002654_20260518T002729_20260530T002654_20260530T002728_P05023_N_F_J_001)<br>[QA report](https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GUNW_PROVISIONAL_V1/NISAR_L2_PR_GUNW_020_127_D_070_021_4000_SH_20260518T002654_20260518T002729_20260530T002654_20260530T002728_P05023_N_F_J_001/NISAR_L2_PR_GUNW_020_127_D_070_021_4000_SH_20260518T002654_20260518T002729_20260530T002654_20260530T002728_P05023_N_F_J_001_QA_REPORT.pdf), [interferogram preview](https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/NISAR_L2_GUNW_PROVISIONAL_V1/NISAR_L2_PR_GUNW_020_127_D_070_021_4000_SH_20260518T002654_20260518T002729_20260530T002654_20260530T002728_P05023_N_F_J_001/NISAR_L2_PR_GUNW_020_127_D_070_021_4000_SH_20260518T002654_20260518T002729_20260530T002654_20260530T002728_P05023_N_F_J_001_LATLON.png) |  |
+
+**To watch.**
+
+| | |
+|---|---|
+| **D127 F70, 20260530-20260611**<br>[![](images/asf/F70D127_20260530_20260611_qa.jpg)](https://search.asf.alaska.edu/#/?searchType=List%20Search&searchList=NISAR_L2_PR_GUNW_021_127_D_070_022_4000_SH_20260530T002654_20260530T002728_20260611T002653_20260611T002728_P05023_N_F_J_001&resultsLoaded=true&granule=NISAR_L2_PR_GUNW_021_127_D_070_022_4000_SH_20260530T002654_20260530T002728_20260611T002653_20260611T002728_P05023_N_F_J_001)<br>[QA report](https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GUNW_PROVISIONAL_V1/NISAR_L2_PR_GUNW_021_127_D_070_022_4000_SH_20260530T002654_20260530T002728_20260611T002653_20260611T002728_P05023_N_F_J_001/NISAR_L2_PR_GUNW_021_127_D_070_022_4000_SH_20260530T002654_20260530T002728_20260611T002653_20260611T002728_P05023_N_F_J_001_QA_REPORT.pdf), [interferogram preview](https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/NISAR_L2_GUNW_PROVISIONAL_V1/NISAR_L2_PR_GUNW_021_127_D_070_022_4000_SH_20260530T002654_20260530T002728_20260611T002653_20260611T002728_P05023_N_F_J_001/NISAR_L2_PR_GUNW_021_127_D_070_022_4000_SH_20260530T002654_20260530T002728_20260611T002653_20260611T002728_P05023_N_F_J_001_LATLON.png) |  |
+
+## Runs
+
+| Project | Pixels | Dates | Run time (wrapped, unwrap, timeseries, he5) | Peak memory |
+|---|---|---|---|---|
+| HotSpringsBigNisarA47 | 3647 x 4867 | 29 | 43 min, 7 min, 4 min, 8 min | 81 GB |
+| HotSpringsBigNisarA119 | 3647 x 4867 | 13 | 25 min, 4 min, 2 min, 5 min | 58 GB |
+| HotSpringsBigNisarD127 | 3647 x 4867 | 15 | 30 min, 5 min, 2 min, 5 min | 72 GB |
+
+Dolphin with window 13x13, strides 3x3, ministack 15, OPERA troposphere correction, GUNW ionosphere correction, linear deramp. The peak memory is the largest single process, during unwrapping.
+
+## Commands
+
+The three runs differ in the parent (track and frame), the dates and the excluded pair.
+
+```
+minsarIsce3App.bash 35.657:36.125,-83.296:-82.510 HotSpringsBig --stack AppalachiaF20NisarA47 --resolution vfine --start-date 20251219 --end-date 20261214 --dolphin.ionosphericDelay.excludeDate12 20261015_20261027 --sleep 200
+minsarIsce3App.bash 35.657:36.125,-83.296:-82.510 HotSpringsBig --stack AppalachiaF20NisarA119 --resolution vfine --start-date 20260622 --end-date 20261207 --dolphin.ionosphericDelay.excludeDate12 20261020_20261101
+minsarIsce3App.bash 35.657:36.125,-83.296:-82.510 HotSpringsBig --stack AppalachiaF70NisarD127 --resolution vfine --start-date 20260530 --end-date 20261208 --dolphin.ionosphericDelay.excludeDate12 20261021_20261102
+```
+
+## Detailed conclusions
+
+- **A47:** broad patches of about ±5 cm/yr, 5 to 10 km wide. No data south-east of the frame edge; the red line along it is an edge artifact.
+- **A119:** covers nearly the whole area, but with patches beyond ±10 cm/yr and a texture that follows the slopes. It has 5.5 months of data.
+- **D127:** a band below -10 cm/yr across the centre and one along the eastern edge, where the frame ends.
+- **Comparison:** the tracks look from different directions, so equal velocities are not expected, but A47 and A119 are both ascending and should be similar. They are not, so the broad patterns are mostly not ground motion. Over 6 months a leftover of 5 cm is 10 cm/yr.
+- **Other frames:** the 8 whole-frame MintPy runs with the same exclusion are in [Appalachia_landslides](../Appalachia_landslides/README.md#whole-frame-mintpy-runs-with-ionosphere-correction).
+- **Open questions:**
+  - How much the repaired October screens improve the velocities; the step is late in the series, so it affects the short runs most.
+  - Whether the images are coherent across the winter gaps, which decides if split-spectrum can lengthen five frames.
+  - Whether other NISAR projects have the same October error: it follows the product version, so any frame with images on both sides of the change is likely affected.

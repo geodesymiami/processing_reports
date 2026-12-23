@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Reference moved to a central pixel at the median velocity of each run.
+set -eo pipefail
+if [[ "$1" == "-h" || "$1" == "--help" ]]; then
+  cat <<'H'
+usage: make_images.bash [-h]
+
+Insarmaps screenshots of the 3 HotSpringsBig runs, one color scale (cm/yr).
+
+options:
+  -h, --help     show this help
+
+Examples:
+  make_images.bash
+H
+  exit 0
+fi
+SCALE=10
+OUT="$(cd "$(dirname "$0")/.." && pwd)/images/insarmaps"
+export PLAYWRIGHT_BROWSERS_PATH=$SCRATCHDIR/pw_browsers
+AREA=N3564W08331_N3614W08331_N3614W08250_N3564W08250
+# name  dataset  reference lat/lon
+RUNS="
+a47  NISAR_asc_047_dolphin_15-13-13-3-3_20251219-XXXXXXXX_$AREA  35.98180 -82.98195
+a119 NISAR_asc_119_dolphin_15-13-13-3-3_20260622-XXXXXXXX_$AREA  35.87852 -82.91483
+d127 NISAR_desc_127_dolphin_15-13-13-3-3_20260530-XXXXXXXX_$AREA 35.90934 -82.85635
+"
+: > "$OUT/urls.txt"
+pids=()
+while read -r name dataset lat lon; do
+  [[ -z "$name" ]] && continue
+  url="http://149.165.153.50/start/35.8910/-82.9053/10.0?flyToDatasetCenter=false&startDataset=$dataset&colorscale=velocity&minScale=-$SCALE&maxScale=$SCALE&background=satellite&refPointLat=$lat&refPointLon=$lon"
+  echo "$name $url" >> "$OUT/urls.txt"
+  $SCRATCHDIR/pw_venv/bin/python $MINSAR_HOME/minsar/utils/insarmaps_screenshot.py "$url" "$OUT/hotspringsbig_$name.jpg" --size 1200x1440 --wait 50 &
+  pids+=($!)
+done <<< "$RUNS"
+for pid in "${pids[@]}"; do wait "$pid"; done
