@@ -49,6 +49,14 @@ Black box: Hot Springs area (AOI). Darker: covered by both tracks. Red: intersta
 
 The 72 common days of last winter have only 5 ascending images and were not processed.
 
+## Possible Landslides
+
+D127, 2026-05-30 to 2026-12-08, line-of-sight velocity, -22.4 to +22.4 cm/yr. Profile A–A′ (35.993 N, 82.612 W, 300 m wide): east and vertical motion from A47 + D127, 2026-06-05 to 2026-12-02. Click to open in insarmaps.
+
+[![](images/insarmaps/hotspringsbig_possible_landslide_1.jpg)](http://149.165.153.50/overlay/tg851601/HotSpringsBig/dolphin_vfine_ms15_A47_D127_20260530-20261208#/start/35.9914/-82.6085/15.6599?startDataset=NISAR_desc_127_dolphin_15-13-13-3-3_20260530-XXXXXXXX_N3564W08331_N3614W08331_N3614W08250_N3564W08250&pointLat=36.00749&pointLon=-82.60574&refPointLat=36.07529&refPointLon=-82.72187&pixelSize=8.4&opacity=93&background=satellite&minScale=-22.36391454935074&maxScale=22.36391454935074&profile=35.99340%2C-82.61341%2C35.99292%2C-82.61002&profileWidth=300&startDate=20260623&endDate=20261208)
+
+The slope at A–A′ moves east, downhill, at up to about 20 cm/yr along the profile. The two tracks do not agree well yet (see Detailed conclusions), so this is a candidate, not a confirmed landslide.
+
 ## Commands
 
 The four runs differ in the parent track and frame, the dates and the October pair left out.
