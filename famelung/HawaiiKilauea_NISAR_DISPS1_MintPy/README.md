@@ -20,33 +20,13 @@ DISP-S1 and Sentinel-1 MintPy agree: vertical and horizontal velocities have a c
 
 NISAR looks to the left and Sentinel-1 to the right, so their line-of-sight maps are not expected to be the same. Vertical and horizontal can be compared directly.
 
-## Velocity maps
+## Vertical displacement and vectors along A–A′
 
-Scale -10 to +10 cm/yr in all maps, reference point 19.304, -155.338 (marker). Each map covers the full period of its data. Click to open in insarmaps.
-
-### Vertical, up positive
+The maps show the vertical displacement, up positive, over the full period of each data set, scale -12.5 to +12.5 cm, reference point 19.304, -155.338 (marker). The arrows below each map show the vertical and east-west displacement along A–A′ (19.391 N, 155.344 to 155.225 W) on the topography. The arrow scale differs: 20 cm for NISAR, 5 cm for the two Sentinel-1 results. Click to open in insarmaps.
 
 | NISAR | DISP-S1 | Sentinel-1 MintPy |
 |---|---|---|
-| [![](images/insarmaps/nisar_vert.jpg)](http://149.165.153.50/start/19.3400/-155.2775/12.2?flyToDatasetCenter=false&startDataset=NISAR_vert_072_151_mintpy_1-1_20260420-20261216_N1928W15536_N1940W15536_N1940W15520_N1928W15520&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=19.304&refPointLon=-155.338) | [![](images/insarmaps/disps1_vert.jpg)](http://149.165.153.50/start/19.3400/-155.2775/12.2?flyToDatasetCenter=false&startDataset=S1_vert_087_124_disps1_20260417-20261120_N1928W15535_N1940W15535_N1940W15520_N1928W15520&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=19.304&refPointLon=-155.338) | [![](images/insarmaps/mintpy_vert.jpg)](http://149.165.153.50/start/19.3400/-155.2775/12.2?flyToDatasetCenter=false&startDataset=S1_vert_087_124_mintpy_4-16_20260417-XXXXXXXX_N1897W15621_N1973W15621_N1973W15454_N1897W15454&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=19.304&refPointLon=-155.338) |
-
-### Horizontal, **west** positive
-
-| NISAR | DISP-S1 | Sentinel-1 MintPy |
-|---|---|---|
-| [![](images/insarmaps/nisar_horz.jpg)](http://149.165.153.50/start/19.3400/-155.2775/12.2?flyToDatasetCenter=false&startDataset=NISAR_horz_072_151_mintpy_1-1_20260420-20261216_N1928W15536_N1940W15536_N1940W15520_N1928W15520&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=19.304&refPointLon=-155.338) | [![](images/insarmaps/disps1_horz.jpg)](http://149.165.153.50/start/19.3400/-155.2775/12.2?flyToDatasetCenter=false&startDataset=S1_horz_087_124_disps1_20260417-20261120_N1928W15535_N1940W15535_N1940W15520_N1928W15520&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=19.304&refPointLon=-155.338) | [![](images/insarmaps/mintpy_horz.jpg)](http://149.165.153.50/start/19.3400/-155.2775/12.2?flyToDatasetCenter=false&startDataset=S1_horz_087_124_mintpy_4-16_20260417-XXXXXXXX_N1897W15621_N1973W15621_N1973W15454_N1897W15454&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=19.304&refPointLon=-155.338) |
-
-### Ascending, line of sight, toward the satellite positive (NISAR A151, Sentinel-1 A124)
-
-| NISAR | DISP-S1 | Sentinel-1 MintPy |
-|---|---|---|
-| [![](images/insarmaps/nisar_asc.jpg)](http://149.165.153.50/start/19.3400/-155.2775/12.2?flyToDatasetCenter=false&startDataset=NISAR_asc_151_mintpy_1-1_20260425-20261221&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=19.304&refPointLon=-155.338) | [![](images/insarmaps/disps1_asc.jpg)](http://149.165.153.50/start/19.3400/-155.2775/12.2?flyToDatasetCenter=false&startDataset=S1_asc_124_dispS1_20260414-XXXXXXXX_N1928W15535_N1940W15535_N1940W15520_N1928W15520&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=19.304&refPointLon=-155.338) | [![](images/insarmaps/mintpy_asc.jpg)](http://149.165.153.50/start/19.3400/-155.2775/12.2?flyToDatasetCenter=false&startDataset=S1_asc_124_mintpy_4-16_20260414-XXXXXXXX_N1946W15599_N1946W15508_N1896W15508_N1896W15599&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=19.304&refPointLon=-155.338) |
-
-### Descending, line of sight, toward the satellite positive (NISAR D72, Sentinel-1 D87)
-
-| NISAR | DISP-S1 | Sentinel-1 MintPy |
-|---|---|---|
-| [![](images/insarmaps/nisar_desc.jpg)](http://149.165.153.50/start/19.3400/-155.2775/12.2?flyToDatasetCenter=false&startDataset=NISAR_desc_072_mintpy_1-1_20260420-20261216&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=19.304&refPointLon=-155.338) | [![](images/insarmaps/disps1_desc.jpg)](http://149.165.153.50/start/19.3400/-155.2775/12.2?flyToDatasetCenter=false&startDataset=S1_desc_087_dispS1_20260417-20261120_N1928W15535_N1940W15535_N1940W15520_N1928W15520&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=19.304&refPointLon=-155.338) | [![](images/insarmaps/mintpy_desc.jpg)](http://149.165.153.50/start/19.3400/-155.2775/12.2?flyToDatasetCenter=false&startDataset=S1_desc_087_mintpy_4-16_20260417-XXXXXXXX_N1973W15621_N1973W15454_N1897W15454_N1897W15621&colorscale=velocity&minScale=-10&maxScale=10&background=satellite&refPointLat=19.304&refPointLon=-155.338) |
+| [![](images/insarmaps/nisar_vectors.jpg)](http://149.165.153.50/start/19.3334/-155.2766/11.9091?startDataset=NISAR_vert_072_151_mintpy_1-1_20260420-20261216_N1928W15536_N1940W15536_N1940W15520_N1928W15520&flyToDatasetCenter=false&refPointLat=19.30402&refPointLon=-155.33778&colorscale=displacement&pixelSize=7&background=satellite&contours=true&minScale=-12.5&maxScale=12.5&profile=19.39102%2C-155.34414%2C19.39083%2C-155.22514) | [![](images/insarmaps/disps1_vectors.jpg)](http://149.165.153.50/start/19.3334/-155.2766/11.9091?startDataset=S1_vert_087_124_disps1_20260417-20261120_N1928W15535_N1940W15535_N1940W15520_N1928W15520&flyToDatasetCenter=false&refPointLat=19.30402&refPointLon=-155.33778&colorscale=displacement&pixelSize=7&background=satellite&contours=true&minScale=-12.5&maxScale=12.5&profile=19.39102%2C-155.34414%2C19.39083%2C-155.22514) | [![](images/insarmaps/mintpy_vectors.jpg)](http://149.165.153.50/start/19.3334/-155.2766/11.9091?startDataset=S1_vert_087_124_mintpy_4-16_20260417-XXXXXXXX_N1897W15621_N1973W15621_N1973W15454_N1897W15454&flyToDatasetCenter=false&refPointLat=19.30402&refPointLon=-155.33778&colorscale=displacement&pixelSize=7&background=satellite&contours=true&minScale=-12.5&maxScale=12.5&profile=19.39102%2C-155.34414%2C19.39083%2C-155.22514) |
 
 ## Comparison
 
@@ -58,8 +38,6 @@ Velocities in the common period, 2026-04-25 to 2026-11-21, on a common 80 m grid
 | Horizontal | 0.88, 1.1 | 0.22, 2.9 | 0.36, 2.3 |
 | Vertical, south of 19.36 N | 0.86, 1.3 | 0.01, 3.4 | 0.12, 3.4 |
 | Horizontal, south of 19.36 N | 0.89, 1.0 | 0.36, 2.3 | 0.43, 2.1 |
-
-![](images/timeseries.png)
 
 ## Commands
 
@@ -88,7 +66,8 @@ horzvert_timeseries.bash HawaiiKilauea2026SenA124 HawaiiKilauea2026SenD87 --mint
 
 ## Detailed conclusions
 
-- **DISP-S1 and Sentinel-1 MintPy** show the same pattern and nearly the same time series, date by date. They use the same images, so errors they share, such as the atmosphere, do not show in this comparison. Their horizontal velocities differ by 1.2 cm/yr on average.
+- **DISP-S1 and Sentinel-1 MintPy** show the same pattern. They use the same images, so errors they share, such as the atmosphere, do not show in this comparison. Their horizontal velocities differ by 1.2 cm/yr on average.
+- **Vectors along A–A′:** where both Sentinel-1 results have data, their arrows are similar, mostly to the east with a few cm. NISAR is dominated by a large downward motion about 4 to 5.5 km from A. DISP-S1 has data in only part of that stretch and does not show it there; Sentinel-1 MintPy has no data there.
 - **Subsidence south of the caldera:** 5.4 (DISP-S1) and 5.8 cm/yr (MintPy) at 19.372, -155.285. NISAR has 1.8 cm/yr there.
 - **Southeast:** both Sentinel-1 results have 6 cm/yr of horizontal motion to the east at 19.300, -155.215, NISAR 2 cm/yr.
 - **NISAR southwest of the caldera:** a sharply bounded area drops by about 20 cm in September 2026, in both tracks. The Sentinel-1 results have only few pixels there and do not show it. It can be an unwrapping error or a change of the surface; this was not checked.
@@ -99,4 +78,4 @@ horzvert_timeseries.bash HawaiiKilauea2026SenA124 HawaiiKilauea2026SenD87 --mint
 - **Sign of horizontal:** positive is west in all three results (default `--horz-az-angle 90`).
 - **Open:** the cause of the NISAR patches (unwrapping, ionosphere or surface change), and whether NISAR agrees better without the ramp removal or with a coherence mask.
 
-The numbers and the time series figure are from `scripts/compare_kilauea.py`.
+The numbers are from `scripts/compare_kilauea.py`.
