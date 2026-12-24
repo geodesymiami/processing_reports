@@ -39,6 +39,21 @@ Velocities in the common period, 2026-04-25 to 2026-11-21, on a common 80 m grid
 | Vertical, south of 19.36 N | 0.86, 1.3 | 0.01, 3.4 | 0.12, 3.4 |
 | Horizontal, south of 19.36 N | 0.89, 1.0 | 0.36, 2.3 | 0.43, 2.1 |
 
+## Profile comparison, descending, April to mid-October 2026
+
+Both views show the same profile A–A′ (19.369 N, 155.388 W to 19.368 N, 155.222 W), zoom and colour scale, ±9.7 cm/yr, and the same date window, 2026-04-17 to 2026-10-15 (NISAR shows 2026-04-20 to 2026-10-17, the nearest dates it has). Both are descending line-of-sight velocities. The NISAR result is the dolphin run `HawaiiNisarD72`, with the ionosphere correction and no ramp removed; DISP-S1 is the new descending run `HawaiiKilaueaOct2026DISPS1SenD87`. Click to open in insarmaps.
+
+| NISAR (dolphin, D72) | DISP-S1 (D87) |
+|---|---|
+| [![](images/insarmaps/nisar_desc_profile.jpg)](http://149.165.153.50/start/19.3430/-155.2982/11.7731?startDataset=NISAR_desc_072_dolphin_25-25_10-10_20251022-XXXXXXXX_N1916W15607_N1981W15607_N1981W15478_N1916W15478&flyToDatasetCenter=false&pointLat=19.37437&pointLon=-155.38478&refPointLat=19.34690&refPointLon=-155.35437&colorscale=velocity&pixelSize=4.5&minScale=-9.694712609052658&maxScale=9.694712609052658&profile=19.36922%2C-155.38751%2C19.36767%2C-155.22194&startDate=20260417&endDate=20261015) | [![](images/insarmaps/disps1_desc_profile.jpg)](http://149.165.153.50/start/19.3430/-155.2982/11.7731?startDataset=S1_desc_087_dispS1_20260417-20261015_N1928W15535_N1940W15535_N1940W15520_N1928W15520&flyToDatasetCenter=false&pointLat=19.37437&pointLon=-155.38478&refPointLat=19.34690&refPointLon=-155.35437&colorscale=velocity&pixelSize=4.5&minScale=-9.694712609052658&maxScale=9.694712609052658&profile=19.36922%2C-155.38751%2C19.36767%2C-155.22194&startDate=20260417&endDate=20261015) |
+
+Commands for the DISP-S1 runs. They differ only in the flight direction and track:
+
+```
+minsarIsce3App.bash 19.28:19.4,-155.355:-155.200 HawaiiKilaueaOct2026 --flight-dir asc --data-type disp-s1 --start-date 20260414 --end-date 20261018
+minsarIsce3App.bash 19.28:19.4,-155.355:-155.200 HawaiiKilaueaOct2026 --flight-dir desc --data-type disp-s1 --start-date 20260414 --end-date 20261018
+```
+
 ## Commands
 
 The runs differ in the satellite and data type, the flight direction, the end date, and the NISAR pair whose ionosphere is excluded or repaired.
@@ -76,6 +91,7 @@ horzvert_timeseries.bash HawaiiKilauea2026SenA124 HawaiiKilauea2026SenD87 --mint
 - **NISAR ionosphere:** the GUNWs 2026-10-10 to 2026-10-22 (A151) and 2026-10-17 to 2026-10-29 (D72) mix two product versions, which makes their ionosphere screens wrong. They were repaired with a correction derived from Appalachia frames; an error in it would shift all later dates.
 - **Last NISAR date:** A151 2026-12-21 has no ERA5 correction yet, which also affects vertical and horizontal on 2026-12-16.
 - **Sign of horizontal:** positive is west in all three results (default `--horz-az-angle 90`).
+- **Profile A–A′, descending:** both show subsidence of about 5 cm/yr between 7 and 10 km along the line, which is where the caldera's southwest edge lies. NISAR reaches about 10 cm/yr there, twice the DISP-S1 value. DISP-S1 has no data west of 3.5 km. NISAR's trend across the whole line is smoother, and it has a large gradient over the whole frame that DISP-S1 does not cover; that gradient was not checked.
 - **Open:** the cause of the NISAR patches (unwrapping, ionosphere or surface change), and whether NISAR agrees better without the ramp removal or with a coherence mask.
 
 The numbers are from `scripts/compare_kilauea.py`, relative to 19.359, -155.353.
