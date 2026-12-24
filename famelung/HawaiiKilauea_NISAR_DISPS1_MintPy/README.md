@@ -6,7 +6,7 @@ Ascending, descending, vertical and horizontal time series of the area south of 
 
 ## Conclusion
 
-DISP-S1 and Sentinel-1 MintPy agree: vertical and horizontal velocities have a correlation of 0.9 and differ by 1.1 to 1.3 cm/yr. NISAR does not agree with either (correlation 0.2 to 0.4) and should not be interpreted yet. Both Sentinel-1 results show subsidence of about 5 cm/yr just south of the caldera.
+DISP-S1 and Sentinel-1 MintPy agree: vertical and horizontal velocities have a correlation of 0.9 and differ by 1.1 to 1.3 cm/yr. NISAR does not agree with either (correlation 0.2 to 0.4) and should not be interpreted yet. Both Sentinel-1 results show subsidence of about 6 cm/yr just south of the caldera.
 
 ## Data
 
@@ -22,15 +22,15 @@ NISAR looks to the left and Sentinel-1 to the right, so their line-of-sight maps
 
 ## Vertical displacement and vectors along A–A′
 
-The maps show the vertical displacement, up positive, over the full period of each data set, scale -12.5 to +12.5 cm, reference point 19.304, -155.338 (marker). The arrows below each map show the vertical and east-west displacement along A–A′ (19.391 N, 155.344 to 155.225 W) on the topography. The arrow scale differs: 20 cm for NISAR, 5 cm for the two Sentinel-1 results. Click to open in insarmaps.
+The maps show the vertical displacement, up positive, over the full period of each data set, scale -5 to +5 cm, reference point 19.359, -155.353 (marker). The arrows below each map show the vertical and east-west displacement along A–A′ (19.350 N, 155.363 W to 19.352 N, 155.200 W) on the topography. The arrow scale differs: 5 cm for DISP-S1, 2 cm for NISAR and Sentinel-1 MintPy. Click to open in insarmaps.
 
 | NISAR | DISP-S1 | Sentinel-1 MintPy |
 |---|---|---|
-| [![](images/insarmaps/nisar_vectors.jpg)](http://149.165.153.50/start/19.3334/-155.2766/11.9091?startDataset=NISAR_vert_072_151_mintpy_1-1_20260420-20261216_N1928W15536_N1940W15536_N1940W15520_N1928W15520&flyToDatasetCenter=false&refPointLat=19.30402&refPointLon=-155.33778&colorscale=displacement&pixelSize=7&background=satellite&contours=true&minScale=-12.5&maxScale=12.5&profile=19.39102%2C-155.34414%2C19.39083%2C-155.22514) | [![](images/insarmaps/disps1_vectors.jpg)](http://149.165.153.50/start/19.3334/-155.2766/11.9091?startDataset=S1_vert_087_124_disps1_20260417-20261120_N1928W15535_N1940W15535_N1940W15520_N1928W15520&flyToDatasetCenter=false&refPointLat=19.30402&refPointLon=-155.33778&colorscale=displacement&pixelSize=7&background=satellite&contours=true&minScale=-12.5&maxScale=12.5&profile=19.39102%2C-155.34414%2C19.39083%2C-155.22514) | [![](images/insarmaps/mintpy_vectors.jpg)](http://149.165.153.50/start/19.3334/-155.2766/11.9091?startDataset=S1_vert_087_124_mintpy_4-16_20260417-XXXXXXXX_N1897W15621_N1973W15621_N1973W15454_N1897W15454&flyToDatasetCenter=false&refPointLat=19.30402&refPointLon=-155.33778&colorscale=displacement&pixelSize=7&background=satellite&contours=true&minScale=-12.5&maxScale=12.5&profile=19.39102%2C-155.34414%2C19.39083%2C-155.22514) |
+| [![](images/insarmaps/nisar_vectors.jpg)](http://149.165.153.50/start/19.3424/-155.2826/11.9515?startDataset=NISAR_vert_072_151_mintpy_1-1_20260420-20261216_N1928W15536_N1940W15536_N1940W15520_N1928W15520&flyToDatasetCenter=false&refPointLat=19.35890&refPointLon=-155.35300&colorscale=displacement&pixelSize=7&background=satellite&contours=true&minScale=-5&maxScale=5&profile=19.34980%2C-155.36334%2C19.35214%2C-155.20036) | [![](images/insarmaps/disps1_vectors.jpg)](http://149.165.153.50/start/19.3424/-155.2826/11.9515?startDataset=S1_vert_087_124_disps1_20260417-20261120_N1928W15535_N1940W15535_N1940W15520_N1928W15520&flyToDatasetCenter=false&refPointLat=19.35890&refPointLon=-155.35300&colorscale=displacement&pixelSize=7&background=satellite&contours=true&minScale=-5&maxScale=5&profile=19.34980%2C-155.36334%2C19.35214%2C-155.20036) | [![](images/insarmaps/mintpy_vectors.jpg)](http://149.165.153.50/start/19.3424/-155.2826/11.9515?startDataset=S1_vert_087_124_mintpy_4-16_20260417-XXXXXXXX_N1897W15621_N1973W15621_N1973W15454_N1897W15454&flyToDatasetCenter=false&refPointLat=19.35890&refPointLon=-155.35300&colorscale=displacement&pixelSize=7&background=satellite&contours=true&minScale=-5&maxScale=5&profile=19.34980%2C-155.36334%2C19.35214%2C-155.20036) |
 
 ## Comparison
 
-Velocities in the common period, 2026-04-25 to 2026-11-21, on a common 80 m grid. Standard deviation of the difference in cm/yr.
+Velocities in the common period, 2026-04-25 to 2026-11-21, on a common 80 m grid. Standard deviation of the difference in cm/yr. Neither number depends on the reference point.
 
 | | DISP-S1 and Sentinel-1 MintPy | NISAR and DISP-S1 | NISAR and Sentinel-1 MintPy |
 |---|---|---|---|
@@ -66,10 +66,10 @@ horzvert_timeseries.bash HawaiiKilauea2026SenA124 HawaiiKilauea2026SenD87 --mint
 
 ## Detailed conclusions
 
-- **DISP-S1 and Sentinel-1 MintPy** show the same pattern. They use the same images, so errors they share, such as the atmosphere, do not show in this comparison. Their horizontal velocities differ by 1.2 cm/yr on average.
-- **Vectors along A–A′:** where both Sentinel-1 results have data, their arrows are similar, mostly to the east with a few cm. NISAR is dominated by a large downward motion about 4 to 5.5 km from A. DISP-S1 has data in only part of that stretch and does not show it there; Sentinel-1 MintPy has no data there.
-- **Subsidence south of the caldera:** 5.4 (DISP-S1) and 5.8 cm/yr (MintPy) at 19.372, -155.285. NISAR has 1.8 cm/yr there.
-- **Southeast:** both Sentinel-1 results have 6 cm/yr of horizontal motion to the east at 19.300, -155.215, NISAR 2 cm/yr.
+- **DISP-S1 and Sentinel-1 MintPy** show the same pattern. They use the same images, so errors they share, such as the atmosphere, do not show in this comparison. Their horizontal velocities differ by 0.6 cm/yr in the median.
+- **Vectors along A–A′:** the two Sentinel-1 results agree: downward motion up to about 6 km from A, motion to the west and down at 6 to 9 km, and small motion to the east farther along. NISAR moves down along most of the line, most strongly at 11 to 14 km, where the Sentinel-1 results do not show it to this extent.
+- **Subsidence south of the caldera:** 5.7 (DISP-S1) and 5.9 cm/yr (MintPy) at 19.372, -155.285. NISAR has 7.1 cm/yr there, but this is no agreement: relative to this reference point its whole area subsides, by 4.8 cm/yr in the median, against uplift of 0.4 to 0.6 cm/yr in the Sentinel-1 results.
+- **Southeast:** both Sentinel-1 results have 3 cm/yr of horizontal motion to the east at 19.300, -155.215, NISAR 0.4 cm/yr.
 - **NISAR southwest of the caldera:** a sharply bounded area drops by about 20 cm in September 2026, in both tracks. The Sentinel-1 results have only few pixels there and do not show it. It can be an unwrapping error or a change of the surface; this was not checked.
 - **NISAR elsewhere:** south of 19.36 N, away from the caldera, the vertical velocities also have no correlation with Sentinel-1. The linear ramp removed only from NISAR can explain part of the broad differences, not the patches.
 - **NISAR covers more:** it has data in the vegetated and caldera areas where Sentinel-1 has none, but no pixels were masked, so its unreliable areas are included.
@@ -78,4 +78,4 @@ horzvert_timeseries.bash HawaiiKilauea2026SenA124 HawaiiKilauea2026SenD87 --mint
 - **Sign of horizontal:** positive is west in all three results (default `--horz-az-angle 90`).
 - **Open:** the cause of the NISAR patches (unwrapping, ionosphere or surface change), and whether NISAR agrees better without the ramp removal or with a coherence mask.
 
-The numbers are from `scripts/compare_kilauea.py`.
+The numbers are from `scripts/compare_kilauea.py`, relative to 19.359, -155.353.

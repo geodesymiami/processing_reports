@@ -10,7 +10,7 @@ import numpy as np
 from pyproj import Transformer
 
 GRID = 'HDFEOS/GRIDS/timeseries/'
-REF = (19.304, -155.338)
+REF = (19.3589, -155.3530)
 START, END = '20260425', '20261121'
 COMPONENTS = ('asc', 'desc', 'vert', 'horz')
 PRODUCTS = {
