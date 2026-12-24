@@ -91,7 +91,7 @@ horzvert_timeseries.bash HawaiiKilauea2026SenA124 HawaiiKilauea2026SenD87 --mint
 - **NISAR ionosphere:** the GUNWs 2026-10-10 to 2026-10-22 (A151) and 2026-10-17 to 2026-10-29 (D72) mix two product versions, which makes their ionosphere screens wrong. They were repaired with a correction derived from Appalachia frames; an error in it would shift all later dates.
 - **Last NISAR date:** A151 2026-12-21 has no ERA5 correction yet, which also affects vertical and horizontal on 2026-12-16.
 - **Sign of horizontal:** positive is west in all three results (default `--horz-az-angle 90`).
-- **Profile A–A′, descending:** both show subsidence of about 5 cm/yr between 7 and 10 km along the line, which is where the caldera's southwest edge lies. NISAR reaches about 10 cm/yr there, twice the DISP-S1 value. DISP-S1 has no data west of 3.5 km. NISAR's trend across the whole line is smoother, and it has a large gradient over the whole frame that DISP-S1 does not cover; that gradient was not checked.
+- **Profile A–A′, descending:** both show subsidence of about 5 cm/yr between 7 and 10 km along the line. NISAR reaches about 10 cm/yr there, twice the DISP-S1 value. DISP-S1 has no data west of 3.5 km. NISAR's trend across the whole line is smoother, and it has a large gradient over the whole frame that DISP-S1 does not cover; that gradient was not checked.
 - **Open:** the cause of the NISAR patches (unwrapping, ionosphere or surface change), and whether NISAR agrees better without the ramp removal or with a coherence mask.
 
 The numbers are from `scripts/compare_kilauea.py`, relative to 19.359, -155.353.
